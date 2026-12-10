@@ -295,7 +295,7 @@ function ContactForm({ content, defaultProduct }: ContactSectionProps) {
                       {content.contact.fields.countryCode}
                     </option>
                     {content.contact.countryCodes.map((country) => (
-                      <option key={country.value} value={country.value}>
+                      <option key={country.iso} value={country.value}>
                         {country.label}
                       </option>
                     ))}

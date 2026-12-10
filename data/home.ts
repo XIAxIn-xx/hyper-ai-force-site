@@ -52,7 +52,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     field: {
-      eyebrow: "06 / PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Inspection Project", description: "Connecting robotic inspection, the RSP platform and on-site operations in a logistics park environment.", outcome: "The project brings remote site visibility, inspection records and coordinated task management into one operating workflow.", cta: "View Case Study", imageAlt: "Robot at the GLP logistics park, a still from the existing site deployment video"
+      eyebrow: "06 / PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Inspection Project", description: "Connecting robotic inspection, the RSP platform and on-site operations in a logistics park environment.", outcome: "The project brings remote site visibility, inspection records and coordinated task management into one operating workflow.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
     },
     philosophy: {
       title: "Our Philosophy", pillars: [

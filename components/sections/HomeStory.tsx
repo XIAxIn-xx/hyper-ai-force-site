@@ -110,7 +110,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
           <div className={styles.caseImage}>
             <BackgroundVideo src={videos.glpField} poster="/images/generated/glp-case-study-a-poster-20261123.jpg" label={copy.field.imageAlt} className={styles.caseVideo} />
           </div>
-          <article className={styles.caseCopy}><p className={styles.eyebrow}>GLP</p><h3>{copy.field.name}</h3><p>{copy.field.description}</p><p className={styles.outcome}>{copy.field.outcome}</p><Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></article>
+          <article className={styles.caseCopy}><p className={styles.eyebrow}>Global Logistic Properties</p><h3>{copy.field.name}</h3><p>{copy.field.description}</p><p className={styles.outcome}>{copy.field.outcome}</p><Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></article>
         </div>
       </div>
     </section>
