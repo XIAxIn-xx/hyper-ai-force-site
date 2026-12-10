@@ -1,11 +1,12 @@
 import type { Locale } from "@/data/hyper";
 
 // Add an approved local /downloads/ URL only when the document is ready.
+// Titles are unused in the UI while files are pending; cards show the localized category name instead.
 export type Resource = { id: string; category: "product" | "technical" | "manual"; title: string; product: string; language: string; version: string | null; updated: string | null; href: string | null };
 export const resources: Resource[] = [
-  { id: "ese-product", category: "product", title: "ese", product: "—", language: "—", version: null, updated: null, href: null },
-  { id: "ese-technical", category: "technical", title: "ese", product: "—", language: "—", version: null, updated: null, href: null },
-  { id: "ese-manual", category: "manual", title: "ese", product: "—", language: "—", version: null, updated: null, href: null }
+  { id: "ese-product", category: "product", title: "", product: "—", language: "—", version: null, updated: null, href: null },
+  { id: "ese-technical", category: "technical", title: "", product: "—", language: "—", version: null, updated: null, href: null },
+  { id: "ese-manual", category: "manual", title: "", product: "—", language: "—", version: null, updated: null, href: null }
 ];
 export const resourceCopy: Record<Locale, { product: string; technical: string; manual: string; pending: string; download: string; productLabel: string; language: string; version: string; updated: string }> = {
   en: { product: "Product literature", technical: "Technical documentation", manual: "Operating manuals", pending: "Coming soon", download: "Download", productLabel: "Product", language: "Language", version: "Version", updated: "Updated" },

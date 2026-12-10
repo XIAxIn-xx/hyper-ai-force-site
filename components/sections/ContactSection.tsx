@@ -263,7 +263,7 @@ function ContactForm({ content, defaultProduct }: ContactSectionProps) {
           <div className="mt-10 grid gap-4 text-sm text-slate-600">
             <div className="flex items-center gap-3">
               <Mail className="h-5 w-5 text-[var(--brand-link-light)]" />
-              <a href="mailto:contact@haiforce.ai" className="hover:text-[var(--brand-link-light)]">contact@haiforce.ai</a>
+              <a href="mailto:contact@haif.ai" className="hover:text-[var(--brand-link-light)]">contact@haif.ai</a>
             </div>
             <div className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-[var(--brand-link-light)]" />
@@ -283,29 +283,27 @@ function ContactForm({ content, defaultProduct }: ContactSectionProps) {
                 {fieldError("company")}
               </div>
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="grid gap-1">
-                <Input name="email" type="email" required placeholder={content.contact.fields.email} aria-label={content.contact.fields.email} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
-                {fieldError("email")}
-              </div>
-              <div className="grid gap-1">
-                <div className="flex gap-2">
-                  <Select name="countryCode" required defaultValue="" aria-label={content.contact.fields.countryCode} className="w-[42%] shrink-0" aria-invalid={Boolean(errors.countryCode)} aria-describedby={errors.countryCode ? "countryCode-error" : undefined}>
-                    <option value="" disabled>
-                      {content.contact.fields.countryCode}
+            <div className="grid gap-1">
+              <Input name="email" type="email" required placeholder={content.contact.fields.email} aria-label={content.contact.fields.email} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
+              {fieldError("email")}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-[minmax(13.5rem,0.95fr)_1.05fr]">
+              <div className="grid gap-1 min-w-0">
+                <Select name="countryCode" required defaultValue="" aria-label={content.contact.fields.countryCode} className="w-full min-w-0" aria-invalid={Boolean(errors.countryCode)} aria-describedby={errors.countryCode ? "countryCode-error" : undefined}>
+                  <option value="" disabled>
+                    {content.contact.fields.countryCode}
+                  </option>
+                  {content.contact.countryCodes.map((country) => (
+                    <option key={country.iso} value={country.value}>
+                      {country.label}
                     </option>
-                    {content.contact.countryCodes.map((country) => (
-                      <option key={country.iso} value={country.value}>
-                        {country.label}
-                      </option>
-                    ))}
-                  </Select>
-                  <Input name="phone" type="tel" inputMode="tel" required placeholder={content.contact.fields.phone} aria-label={content.contact.fields.phone} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} />
-                </div>
-                <div className="grid gap-1">
-                  {fieldError("countryCode")}
-                  {fieldError("phone")}
-                </div>
+                  ))}
+                </Select>
+                {fieldError("countryCode")}
+              </div>
+              <div className="grid gap-1 min-w-0">
+                <Input name="phone" type="tel" inputMode="tel" required placeholder={content.contact.fields.phone} aria-label={content.contact.fields.phone} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} />
+                {fieldError("phone")}
               </div>
             </div>
             <Select name="interest" aria-label={content.contact.fields.interest} value={interest} onChange={(event) => setInterest(event.target.value)}>

@@ -60,8 +60,8 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
       {section === "about" && <AboutSection content={content} />}
       {section === "contact" && <ContactSection content={content} />}
       {section === "resources" && <section className="section-shell grid gap-6 py-16 md:grid-cols-3">
-        {resources.map(item => <article key={item.id} className="titanium-card rounded-xl p-6">
-          <p className="text-sm text-[var(--brand-link-light)]">{resource[item.category]}</p><h2 className="mt-4 text-2xl font-semibold">{item.title}</h2>
+        {resources.map(item => <article key={item.id} className="titanium-card resource-card rounded-xl p-6 transition-[transform,box-shadow,border-color] duration-300">
+          <h2 className="text-2xl font-semibold tracking-tight">{resource[item.category]}</h2>
           <dl className="my-7 space-y-3 text-sm text-slate-600">{[[resource.productLabel, item.product], [resource.language, item.language], [resource.version, item.version || "—"], [resource.updated, item.updated || "—"]].map(([label, value]) => <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {item.href ? <a href={item.href} download data-analytics-event="file_download" data-resource={item.id} className="inline-flex min-h-11 items-center rounded-md brand-button px-5 font-medium">{resource.download}</a> : <button type="button" disabled className="min-h-11 rounded-md border border-slate-500 px-5 text-sm text-slate-600">{resource.pending}</button>}
         </article>)}

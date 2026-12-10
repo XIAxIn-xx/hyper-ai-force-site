@@ -149,7 +149,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "contact@haiforce.ai";
+  const toEmail = process.env.CONTACT_TO_EMAIL || "contact@haif.ai";
   const fromEmail = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !fromEmail || !turnstileSecret) {
