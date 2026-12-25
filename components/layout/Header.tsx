@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { HyperContent } from "@/data/hyper";
-import { productPath, type ProductSlug } from "@/data/products";
+import { productModels, productPath, productSlugs, type ProductSlug } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 type HeaderProps = {
@@ -138,12 +138,12 @@ export function Header({ content, home = false }: HeaderProps) {
       {productsOpen && <div id={submenuId} className={cn(
         mobile ? "ml-2 mt-1 border-l border-white/15 pl-3" : "metallic-surface metallic-edge absolute left-0 top-full w-44 whitespace-nowrap rounded-lg p-1.5 shadow-xl"
       )}>
-        {(["force-01", "force-05"] as const).map(slug => {
+        {productSlugs.map(slug => {
           const href = productPath(locale, slug);
           return <Link prefetch key={slug} href={href} aria-current={pathname === href ? "page" : undefined}
             onClick={() => { setOpen(false); setProductsOpen(false); }}
             className={cn("flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-brand", pathname === href ? "text-brand" : "text-slate-300")}>
-            {slug === "force-01" ? "FORCE 01" : "FORCE 05"}
+            {productModels[slug]}
           </Link>;
         })}
       </div>}

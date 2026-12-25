@@ -1,3 +1,5 @@
+import { ScanLayer } from "@/components/site/ScanLayer";
+import { SignalField } from "@/components/site/SignalField";
 import Link from "next/link";
 import Image from "next/image";
 import { imageSrc } from "@/lib/media";
@@ -40,13 +42,14 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
     <Header content={content} />
     <main id="main-content">
       <section className="interior-hero pb-12 pt-32 text-white md:pb-16 md:pt-40">
+          <SignalField orbital={!legal && !heroImage} />
         <div className="section-shell">
           <nav aria-label={locale === "en" ? "Breadcrumb" : locale === "zh-cn" ? "面包屑导航" : "麵包屑導覽"} className="mb-7 flex gap-3 text-sm text-slate-400"><Link href={localizedPath(locale)} className="hover:text-orange-200">{copy.home}</Link><span aria-hidden="true">/</span><span aria-current="page">{copy[section]}</span></nav>
           <div className={`interior-hero-presentation ${heroImage ? "has-media" : ""}`}><div>
           <p className="text-sm font-semibold tracking-[0.16em] text-orange-300">{brandName}</p>
           <h1 className="mt-4 text-4xl font-bold md:text-6xl">{copy[section]}</h1>
           {descriptions[locale][section] && <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{descriptions[locale][section]}</p>}
-          </div>{heroImage && <div className="interior-hero-image"><Image unoptimized src={imageSrc(heroImage.src)} alt={copy[section]} width={heroImage.width} height={heroImage.height} sizes="(max-width: 600px) calc(100vw - 32px), 50vw" priority /></div>}</div>
+          </div>{heroImage && <div className="interior-hero-image scan-host"><Image unoptimized src={imageSrc(heroImage.src)} alt={copy[section]} width={heroImage.width} height={heroImage.height} sizes="(max-width: 600px) calc(100vw - 32px), 50vw" priority /><ScanLayer /></div>}</div>
           {!legal && <div className="interior-route-index"><span aria-hidden="true">{String(["products", "technology", "solutions", "applications", "collaboration", "about", "resources", "contact"].indexOf(section) + 1).padStart(2, "0")} / {brandName}</span><a href="#route-content">{editorial[locale].index}<span aria-hidden="true">↓</span></a></div>}
         </div>
       </section>

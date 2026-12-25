@@ -196,29 +196,6 @@ const content = {
         resourceKey: "media.rspPlatform",
         mediaPlaceholderText: "Approved real media can replace this asset through the field above.",
         connection: null
-      },
-      {
-        number: "04",
-        label: "Core Capability · Modular Payloads",
-        title: "Flexible Payload Integration for Expanded Sensing Capabilities",
-        description:
-          "The modular backpack supports flexible integration of sensors and mission payloads for different inspection scenarios, enabling reliable data acquisition, real-time transmission, and seamless platform connectivity.",
-        capabilities: [
-          "Modular Payload Integration",
-          "Multi-Sensor Compatibility",
-          "Scenario-Based Configuration",
-          "Data Collection and Platform Sync"
-        ],
-        layout: "media-right",
-        mediaType: "image",
-        mediaSrc: "/images/capabilities/backpack-sensors.png",
-        poster: null,
-        mediaAlt: "Hardware backpack and sensor payloads",
-        mediaNote: "Modular Backpack and Sensor Payloads",
-        mediaSlots: [],
-        resourceKey: "media.hardwareIntegration",
-        mediaPlaceholderText: "Approved real media can replace this asset through the field above.",
-        connection: null
       }
     ],
     applications: {
@@ -312,7 +289,7 @@ const content = {
         interest: "Interest / Product category",
         message: "Message"
       },
-      options: ["FORCE 01", "FORCE 05", 
+      options: ["FORCE 01", "FORCE 05", "FORCE 06", 
         "Autonomous Patrol",
         "Ultra-range Teleoperation",
         "RSP",
@@ -449,24 +426,6 @@ const content = {
         resourceKey: "media.rspPlatform",
         mediaPlaceholderText: "可通過上方字段替換為已確認的真實素材。",
         connection: null
-      },
-      {
-        number: "04",
-        label: "核心能力 · 模塊化拓展",
-        title: "靈活搭載，按需感知",
-        description:
-          "模塊化背包支援多類型傳感器與任務載荷的靈活集成，可根據不同巡檢場景快速配置，實現環境數據採集、即時傳輸與平台協同，持續拓展機器人的感知與作業能力。",
-        capabilities: ["模塊化任務載荷集成", "多類型傳感器兼容", "場景化靈活配置", "數據採集與平台同步"],
-        layout: "media-right",
-        mediaType: "image",
-        mediaSrc: "/images/capabilities/backpack-sensors.png",
-        poster: null,
-        mediaAlt: "硬件背包與傳感器載荷",
-        mediaNote: "模塊化背包與傳感器",
-        mediaSlots: [],
-        resourceKey: "media.hardwareIntegration",
-        mediaPlaceholderText: "可通過上方字段替換為已確認的真實素材。",
-        connection: null
       }
     ],
     applications: {
@@ -561,7 +520,7 @@ const content = {
         interest: "感興趣的產品 / 方案",
         message: "需求描述"
       },
-      options: ["FORCE 01 原力一號", "FORCE 05 原力五號", "自主巡航", "超遠距遙操", "RSP", "背包與傳感器", "其他"],
+      options: ["FORCE 01 原力一號", "FORCE 05 原力五號", "FORCE 06", "自主巡航", "超遠距遙操", "RSP", "背包與傳感器", "其他"],
       countryCodes: countryCodesZhHk,
       privacy: "我同意超流智能使用以上資料回覆此查詢。",
       captcha: "安全驗證"
@@ -691,24 +650,6 @@ const content = {
         resourceKey: "media.rspPlatform",
         mediaPlaceholderText: "可通过上方字段替换为已确认的真实素材。",
         connection: null
-      },
-      {
-        number: "04",
-        label: "核心能力 · 模块化拓展",
-        title: "灵活搭载，按需感知",
-        description:
-          "模块化背包支持多类型传感器与任务载荷的灵活集成，可根据不同巡检场景快速配置，实现环境数据采集、实时传输与平台协同，持续拓展机器人的感知与作业能力。",
-        capabilities: ["模块化任务载荷集成", "多类型传感器兼容", "场景化灵活配置", "数据采集与平台同步"],
-        layout: "media-right",
-        mediaType: "image",
-        mediaSrc: "/images/capabilities/backpack-sensors.png",
-        poster: null,
-        mediaAlt: "硬件背包与传感器载荷",
-        mediaNote: "模块化背包与传感器",
-        mediaSlots: [],
-        resourceKey: "media.hardwareIntegration",
-        mediaPlaceholderText: "可通过上方字段替换为已确认的真实素材。",
-        connection: null
       }
     ],
     applications: {
@@ -803,7 +744,7 @@ const content = {
         interest: "感兴趣的产品 / 方案",
         message: "需求描述"
       },
-      options: ["FORCE 01 原力一号", "FORCE 05 原力五号", "自主巡航", "超远距遥操", "RSP", "背包与传感器", "其他"],
+      options: ["FORCE 01 原力一号", "FORCE 05 原力五号", "FORCE 06", "自主巡航", "超远距遥操", "RSP", "背包与传感器", "其他"],
       countryCodes: countryCodesZhCn,
       privacy: "我同意超流智能使用以上信息回复本次咨询。",
       captcha: "安全验证"

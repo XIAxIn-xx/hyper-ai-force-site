@@ -1,3 +1,4 @@
+import { SignalField } from "@/components/site/SignalField";
 import { FieldVideo } from "@/components/site/FieldVideo";
 import Link from "next/link";
 import { localizedPath } from "@/lib/site";
@@ -25,6 +26,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
       <Header content={content} productSlug={slug} />
       <main id="main-content">
         <section className="interior-hero pb-16 pt-28 text-white md:pb-24 md:pt-36">
+          <SignalField />
           <div className="section-shell">
             <Link href={localizedPath(locale, "products")} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-slate-300 hover:text-orange-200"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{copy.back}</Link>
             <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-14">

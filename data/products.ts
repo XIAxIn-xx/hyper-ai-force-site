@@ -1,6 +1,13 @@
 import type { Locale } from "@/data/hyper";
 
-export type ProductSlug = "force-01" | "force-05";
+export const productSlugs = ["force-01", "force-05", "force-06"] as const;
+export type ProductSlug = (typeof productSlugs)[number];
+export const productModels: Record<ProductSlug, string> = {
+  "force-01": "FORCE 01", "force-05": "FORCE 05", "force-06": "FORCE 06"
+};
+export function isProductSlug(value: string | null): value is ProductSlug {
+  return productSlugs.some(slug => slug === value);
+}
 export type Product = {
   slug: ProductSlug;
   model: string;
@@ -16,7 +23,7 @@ export type Product = {
   payloads: string[];
 };
 
-function sceneViews(locale: Locale, slug: ProductSlug): Product["views"] {
+function sceneViews(locale: Locale, slug: Exclude<ProductSlug, "force-06">): Product["views"] {
   const scenes = slug === "force-01" ? [
     { file: "villa", labels: ["Villa patrol · Legged", "别墅巡逻 · 点足版", "別墅巡邏 · 點足版"], width: 1672, height: 941, weight: 15.5 },
     { file: "warehouse", labels: ["Warehouse · Wheeled-leg", "仓库巡检 · 轮足版", "倉庫巡檢 · 輪足版"], width: 1672, height: 941, weight: 22.5 },

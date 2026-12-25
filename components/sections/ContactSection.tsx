@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import Link from "next/link";
+import { isProductSlug, productModels } from "@/data/products";
 import { labels, localizedPath } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
@@ -70,7 +71,7 @@ function ContactProductSync({ defaultProduct, onProduct }: { defaultProduct?: st
 function ContactForm({ content, defaultProduct }: ContactSectionProps) {
   const locale = content.lang === "en" ? "en" : content.lang === "zh-CN" ? "zh-cn" : "zh-hk";
   const [requestedProduct, setRequestedProduct] = useState<string | null>(defaultProduct ?? null);
-  const requestedModel = requestedProduct === "force-01" ? "FORCE 01" : requestedProduct === "force-05" ? "FORCE 05" : "";
+  const requestedModel = isProductSlug(requestedProduct) ? productModels[requestedProduct] : "";
   const initialInterest = requestedModel ? content.contact.options.find((option) => option.startsWith(requestedModel)) ?? "" : "";
   const [interest, setInterest] = useState<string>(initialInterest);
   useEffect(() => { setInterest(initialInterest); }, [initialInterest]);

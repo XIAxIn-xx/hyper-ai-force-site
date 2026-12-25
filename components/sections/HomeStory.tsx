@@ -1,3 +1,5 @@
+import { ScanLayer } from "@/components/site/ScanLayer";
+import { SceneSwitcher } from "./SceneSwitcher";
 import { sphereStory } from "@/data/sphereScenes";
 import { imageSrc, videos } from "@/lib/media";
 import Image from "next/image";
@@ -45,8 +47,9 @@ export function HomeStory({ locale }: { locale: Locale }) {
             const view = product.views[product.slug === "force-05" ? 3 : 0];
             return <Reveal key={product.slug} delay={0.08 + index * 0.08} className={styles.product}>
               <article>
-              <Link href={productPath(locale, product.slug)} className={`${styles.productImage} metallic-edge metallic-hover`} aria-label={item.cta}>
+              <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={item.cta}>
                 <Image unoptimized src={imageSrc(view.src)} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
+                <ScanLayer />
               </Link>
               <div className={styles.productDetails}>
                 <p className={styles.category}>{item.category}</p>
@@ -64,12 +67,10 @@ export function HomeStory({ locale }: { locale: Locale }) {
     <section id="home-applications" className={`${styles.section} ${styles.paper}`}>
       <div className="section-shell">
         <SectionIntro {...copy.applications} />
-        <div className={styles.applicationGrid}>
-          {copy.applications.items.map((base, index) => { const story = index === 0 ? sphereStory(locale, "street") : index === 3 ? sphereStory(locale, "solar") : null; const item = story ?? base; return <Reveal key={item.title} delay={0.06 + index * 0.06}><Link href={localizedPath(locale, "applications")} className={styles.application}>
-            <div className={styles.applicationImage}><Image unoptimized {...applicationImages[index]} src={imageSrc(applicationImages[index].src)} alt={item.title} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} /></div>
-            <div className={styles.applicationCopy}><span className={styles.index}>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><ArrowUpRight className={styles.applicationArrow} size={20} aria-hidden="true" /></div>
-          </Link></Reveal>; })}
-        </div>
+        <SceneSwitcher scenes={copy.applications.items.map((base, index) => {
+          const item = index === 0 ? sphereStory(locale, "street") : index === 3 ? sphereStory(locale, "solar") : base;
+          return { title: item.title, body: item.body, ...applicationImages[index] };
+        })} />
         <Link href={localizedPath(locale, "applications")} className={`${styles.textLink} ${styles.sectionLink}`}>{copy.applications.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
     </section>

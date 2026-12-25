@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { force06Image, force06Model, getForce06 } from "@/data/force06";
 import type { Locale } from "@/data/hyper";
 import { getProducts, productPath } from "@/data/products";
 import { localizedPath } from "@/lib/site";
@@ -8,11 +10,25 @@ import { Reveal } from "@/components/sections/Reveal";
 
 export function ProductsSection({ locale }: { locale: Locale }) {
   const copy = getProducts(locale);
+  const force06 = getForce06(locale);
   return <div className="product-editorial">
     <section id="products" className="product-editorial-intro"><div className="section-shell">
       <p className="editorial-kicker">{copy.eyebrow}</p><h2>{copy.title}</h2><p className="editorial-intro">{copy.copy}</p>
       <nav className="product-editorial-nav" aria-label={copy.eyebrow}>{copy.items.map(product => <a key={product.slug} href={`#${product.slug}`}>{product.model}<span aria-hidden="true">↓</span></a>)}</nav>
     </div></section>
+    <section className="product-catalogue-chapter">
+      <div className="section-shell grid items-center gap-7 md:grid-cols-2 md:gap-12">
+        <Image className="h-auto w-full rounded-md" unoptimized src={force06Image("platform")} alt={force06Model} width={1804} height={800} />
+        <div className="product-catalogue-heading">
+          <div>
+            <p className="editorial-kicker">{force06.category}</p>
+            <h2>{force06Model}</h2>
+            <p className="mt-4 text-lg">{force06.tagline}</p>
+            <Link className="editorial-link mt-4" href={productPath(locale, "force-06")}>{force06.learn}<span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </div>
+    </section>
     {copy.items.map((product, index) => <section id={product.slug} key={product.slug} className={`product-catalogue-chapter ${index % 2 ? "product-catalogue-dark" : ""}`}>
       <div className="section-shell">
         <Reveal><div className="product-catalogue-heading"><div><p className="editorial-kicker">0{index + 1} / {product.category}</p><h2>{product.model}</h2>{locale !== "en" && <p className="mt-3 text-xl font-medium">{product.name}</p>}</div><Link className="editorial-link" href={productPath(locale, product.slug)}>{copy.learnMore}<span aria-hidden="true">↗</span></Link></div></Reveal>
