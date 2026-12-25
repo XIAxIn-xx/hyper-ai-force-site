@@ -120,15 +120,6 @@ export function HomeStory({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    <section id="home-philosophy" className={`${styles.philosophy} ${styles.dark} ${styles.techGrid}`} aria-labelledby="home-philosophy-title">
-      <div className="section-shell">
-        <Reveal className={styles.philosophyTop}><div><p className={styles.eyebrow}>{copy.philosophy.eyebrow}</p><h2 id="home-philosophy-title">{copy.philosophy.title}</h2></div><p>AI Force Be With You.</p></Reveal>
-        <div className={styles.pillars}>{copy.philosophy.pillars.map((pillar, index) => <Reveal key={pillar.word} delay={0.06 + index * 0.08}><article><h3>{pillar.word}</h3><p className={styles.pillarLabel}>{pillar.label}</p><p>{pillar.verbs}</p></article></Reveal>)}</div>
-        <Reveal delay={0.1} className={styles.philosophyStatement}><p className={styles.brandLines}>{copy.philosophy.lines.map(line => <span key={line}>{line}</span>)}</p><p className={styles.brandBody}>{copy.philosophy.body}</p></Reveal>
-        <div className={styles.missionGrid}>{[{ label: copy.philosophy.missionLabel, ...copy.philosophy.mission }, { label: copy.philosophy.visionLabel, ...copy.philosophy.vision }].map((item, index) => <Reveal key={item.label} delay={0.08 + index * 0.08}><article><p className={styles.eyebrow}>{item.label}</p><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}</div>
-      </div>
-    </section>
-
     <section id="home-cooperation" className={`${styles.section} ${styles.cooperation}`}>
       <div className={`section-shell metallic-surface metallic-edge metallic-hover ${styles.cooperationPanel}`}>
         <SectionIntro {...copy.cooperation} />
