@@ -1,3 +1,4 @@
+import { ModelStudio } from "@/components/products/ModelStudio";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -24,6 +25,7 @@ export function Force06Page({ locale }: { locale: Locale }) {
                 <Image src={force06Image("platform")} unoptimized priority alt={force06Model} width={1804} height={800} />
               </div>
               <figcaption><span>{force06Model} / 01</span><span>{copy.caption}</span></figcaption>
+              <div className="mt-4"><ModelStudio slug="force-06" locale={locale} /></div>
             </figure>
             <div className={styles.heroCopy}>
               <p className={styles.category}>{copy.category}</p>

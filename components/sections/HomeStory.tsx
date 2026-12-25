@@ -1,3 +1,6 @@
+import { HomeRail } from "./HomeRail";
+import { force06Image, force06Model, getForce06 } from "@/data/force06";
+import { ModelStudio } from "@/components/products/ModelStudio";
 import { ScanLayer } from "@/components/site/ScanLayer";
 import { SceneSwitcher } from "./SceneSwitcher";
 import { sphereStory } from "@/data/sphereScenes";
@@ -30,11 +33,22 @@ function SectionIntro({ eyebrow, title, body }: { eyebrow: string; title: string
 
 export function HomeStory({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
-  const products = getProducts(locale).items;
+  const cargo = getForce06(locale);
+  const products = [...getProducts(locale).items.map((product, index) => ({
+    ...copy.products.items[index], slug: product.slug, model: product.model,
+    view: product.views[product.slug === "force-05" ? 3 : 0]
+  })), {
+    slug: "force-06" as const, model: force06Model, category: cargo.category, cta: cargo.learn,
+    body: locale === "en" ? "Carry up to 200 kg across rough terrain and supply up to 5 kW of power to tools on site." :
+      locale === "zh-cn" ? "在崎岖地形上运送最多 200 kg 物资，为现场设备提供最高 5 kW 电力。" : "在崎嶇地形上運送最多 200 kg 物資，為現場設備提供最高 5 kW 電力。",
+    view: { src: force06Image("cargo"), width: 768, height: 512, label: cargo.applications[3][0] }
+  }];
   const casePath = `${localizedPath(locale, "applications")}#case-study`;
   const contactPath = localizedPath(locale, "contact");
 
   return <div className={styles.home}>
+    <HomeRail top={locale === "en" ? "Back to top" : locale === "zh-cn" ? "回到顶部" : "回到頂部"}
+      chapters={(["products","applications","technology","value","field","cooperation"] as const).map(key => [key, copy[key].eyebrow])} />
     <section id="home-products" aria-labelledby="home-products-title" className={`${styles.section} ${styles.light}`}>
       <div className="section-shell">
         <Reveal className={styles.intro}>
@@ -43,19 +57,19 @@ export function HomeStory({ locale }: { locale: Locale }) {
         </Reveal>
         <div className={styles.productGrid}>
           {products.map((product, index) => {
-            const item = copy.products.items[index];
-            const view = product.views[product.slug === "force-05" ? 3 : 0];
+            const {view} = product;
             return <Reveal key={product.slug} delay={0.08 + index * 0.08} className={styles.product}>
               <article>
-              <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={item.cta}>
+              <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
                 <Image unoptimized src={imageSrc(view.src)} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
                 <ScanLayer />
+                {product.slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
               </Link>
               <div className={styles.productDetails}>
-                <p className={styles.category}>{item.category}</p>
+                <p className={styles.category}>{product.category}</p>
                 <h3 className={styles.productName}>{product.model}</h3>
-                <p className={styles.body}>{product.slug === "force-05" ? sphereStory(locale, "parking").body : item.body}</p>
-                <Link href={productPath(locale, product.slug)} className={styles.textLink}>{item.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+                <p className={styles.body}>{product.body}</p>
+                <div className={styles.productActions}><ModelStudio slug={product.slug} locale={locale} /><Link href={productPath(locale, product.slug)} className={styles.textLink}>{product.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
               </div>
               </article>
             </Reveal>;
@@ -82,7 +96,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
           <Reveal><figure className={`${styles.systemFigure} metallic-surface metallic-brushed metallic-edge metallic-hover`}>
             <Image unoptimized src={imageSrc("/images/capabilities/rsp-platform.png")} alt={copy.technology.imageAlt} width={2560} height={1440} sizes="(max-width: 1023px) calc(100vw - 32px), 660px" className={styles.systemImage} />
             <figcaption>RSP <span aria-hidden="true">/</span> {locale === "en" ? "Hyper AIForce" : "超流智能"}</figcaption>
-            <div className={styles.systemConnection} aria-hidden="true"><span>FORCE 01 / FORCE 05</span><span>↔</span><span>RSP</span><span>↔</span><span>{locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"}</span></div>
+            <div className={styles.systemConnection} aria-hidden="true"><span>FORCEO1 / FORCEO5</span><span>↔</span><span>RSP</span><span>↔</span><span>{locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"}</span></div>
           </figure></Reveal>
           <div className={styles.capabilities}>
             {copy.technology.items.map((item, index) => <Reveal key={item.title} delay={0.08 + index * 0.07}><article><span className={styles.index}>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}

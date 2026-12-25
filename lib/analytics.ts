@@ -1,3 +1,4 @@
+import { isProductSlug, productModels, productSlugs } from "@/data/products";
 import { resources } from "@/data/resources";
 import { labels, localeFromPath, localizedPath, sections } from "@/lib/site";
 
@@ -27,10 +28,11 @@ let lastPage = "";
 let transientUntil = 0;
 function pageIdentity(path: string) {
   const locale = localeFromPath(path);
-  const approved = ["", ...sections, "products/force-01", "products/force-05"];
+  const approved = ["", ...sections, ...productSlugs.map(slug => "products/" + slug)];
   const route = approved.find(route => localizedPath(locale, route) === path);
   if (route === undefined) return null;
-  const name = route === "" ? labels[locale].home : route === "products/force-01" ? "FORCE 01" : route === "products/force-05" ? "FORCE 05" : labels[locale][route as typeof sections[number]];
+  const slug = route.split("/")[1];
+  const name = route === "" ? labels[locale].home : isProductSlug(slug) ? productModels[slug] : labels[locale][route as typeof sections[number]];
   const brand = locale === "en" ? "Hyper AIForce" : "超流智能";
   return { page_location: window.location.origin + path, page_title: `${name} | ${brand}`, page_referrer: "" };
 }
@@ -88,7 +90,7 @@ export function trackEvent(name: "inquiry_click" | "contact_submit_success" | "f
   if (!allowed || Date.now() >= transientUntil || !prepared || !/^G-[A-Z0-9]+$/.test(ANALYTICS_ID)) return;
   const data = pageIdentity(window.location.pathname);
   if (!data) return;
-  const product = value === "force-01" || value === "force-05" ? value : undefined;
+  const product = isProductSlug(value ?? null) ? value : undefined;
   const resource = resources.find(item => item.id === value && item.href);
   // Resource IDs come only from the published resource catalogue.
   analyticsWindow().gtag?.("event", name, { ...data, ...(product ? { product_id: product } : {}), ...(resource ? { resource_id: resource.id } : {}) });

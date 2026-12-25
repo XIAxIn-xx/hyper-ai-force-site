@@ -16,9 +16,10 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
   const [shown, setShown] = useState(true);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced) { setShown(true); return; }
     const el = ref.current;
     if (!el) return;
+    if (el.querySelector(":scope > article")) el.dataset.glow = "";
     const rect = el.getBoundingClientRect();
     const belowFold = rect.top > window.innerHeight * 0.86;
     if (!belowFold) {
@@ -42,12 +43,19 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
     <div
       ref={ref}
       className={className}
+      data-reveal=""
+      onPointerMove={event => {
+        if (reduced || event.pointerType !== "mouse") return;
+        const el = event.currentTarget;
+        if (!el.matches("[data-glow]")) return;
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--glow-x", (event.clientX - rect.left) + "px");
+        el.style.setProperty("--glow-y", (event.clientY - rect.top) + "px");
+      }}
       style={{
         opacity: shown ? 1 : 0,
         transform: shown ? "translate3d(0,0,0)" : `translate3d(0,${y}px,0)`,
-        transition: reduced
-          ? undefined
-          : `opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`
+        transition: `opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`
       }}
     >
       {children}

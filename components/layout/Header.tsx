@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { labels, localeFromPath, localizedPath } from "@/lib/site";
-import { ChevronDown, Globe2, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe2, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -136,14 +137,17 @@ export function Header({ content, home = false }: HeaderProps) {
         </button>
       </div>
       {productsOpen && <div id={submenuId} className={cn(
-        mobile ? "ml-2 mt-1 border-l border-white/15 pl-3" : "metallic-surface metallic-edge absolute left-0 top-full w-44 whitespace-nowrap rounded-lg p-1.5 shadow-xl"
+        mobile ? "ml-2 mt-1 border-l border-white/15 pl-3" : "metallic-surface metallic-edge absolute left-0 top-full w-72 whitespace-nowrap rounded-lg p-1.5 shadow-xl"
       )}>
         {productSlugs.map(slug => {
           const href = productPath(locale, slug);
           return <Link prefetch key={slug} href={href} aria-current={pathname === href ? "page" : undefined}
             onClick={() => { setOpen(false); setProductsOpen(false); }}
             className={cn("flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-brand", pathname === href ? "text-brand" : "text-slate-300")}>
-            {productModels[slug]}
+            <span className="model-thumb">
+              <Image alt="" width={84} height={52} unoptimized src={slug === "force-01" ? "/images/products/scenes-v2/force-01-villa.webp" : slug === "force-05" ? "/images/products/force05-20261109/force-05-parking.webp" : "/images/products/force-06/cargo.webp"} />
+            </span>
+            {productModels[slug]}<ArrowUpRight className="ml-auto" size={15} aria-hidden="true" />
           </Link>;
         })}
       </div>}

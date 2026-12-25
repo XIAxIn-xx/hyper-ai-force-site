@@ -16,13 +16,13 @@ type HomeCopy = {
 
 export const homeCopy: Record<Locale, HomeCopy> = {
   en: {
-    seo: { title: "Hyper AIForce | Robotic Platforms for Real-World Operations", description: "Explore FORCE 01 and FORCE 05 robotic platforms for remote observation, inspection and operations. Discover applications, technology and deployment partnerships with Hyper AIForce." },
+    seo: { title: "Hyper AIForce | Robotic Platforms for Real-World Operations", description: "Explore FORCEO1, FORCEO5 and FORCEO6 robotic platforms for remote observation, inspection and operations. Discover applications, technology and deployment partnerships with Hyper AIForce." },
     hero: { title: "Extend Your Reach.\nStay in Control.", body: "Robotic platforms for ultra-range teleoperation — operating robots across distant sites beyond visual line of sight (BVLOS), subject to network coverage and deployment configuration.", primary: "Explore Our Robots", secondary: "Contact Sales" },
     products: {
-      eyebrow: "01 / OUR ROBOTS", title: "Two Platforms.\nOne Purpose.", body: "Robotic platforms for remote observation, inspection and site operations.", cta: "Explore Our Robots",
+      eyebrow: "01 / OUR ROBOTS", title: "Three Platforms.\nOne Purpose.", body: "Robotic platforms for remote observation, inspection and site operations.", cta: "Explore Our Robots",
       items: [
-        { category: "Quadruped Robotic Platform", body: "A versatile quadruped robotic platform built for remote observation, inspection, and operations across challenging environments.", cta: "Explore FORCE 01" },
-        { category: "Spherical Robotic Platform", body: "A spherical robotic platform offering a different approach to mobile exploration and remote observation.", cta: "Explore FORCE 05" }
+        { category: "Quadruped Robotic Platform", body: "A versatile quadruped robotic platform built for remote observation, inspection, and operations across challenging environments.", cta: "Explore FORCEO1" },
+        { category: "Spherical Robotic Platform", body: "A spherical robotic platform offering a different approach to mobile exploration and remote observation.", cta: "Explore FORCEO5" }
       ]
     },
     applications: {
@@ -66,7 +66,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       visionLabel: "OUR VISION", vision: { title: "A World Without Boundaries.", body: "A future where distance and danger no longer define the limits of human capability." }
     },
     cooperation: {
-      eyebrow: "07 / WORK WITH US", title: "Deployment.\nIntegration. Partnership.", body: "Discuss robotic platform requirements, system integration and project delivery with Hyper AIForce.", cta: "Discuss Your Project", secondary: "Contact Us",
+      eyebrow: "06 / WORK WITH US", title: "Deployment.\nIntegration. Partnership.", body: "Discuss robotic platform requirements, system integration and project delivery with Hyper AIForce.", cta: "Discuss Your Project", secondary: "Contact Us",
       items: [
         { title: "Direct Purchase", body: "Robotic platforms and supporting systems for long-term operations." },
         { title: "Integration & Partnership", body: "Collaboration opportunities for integrators, distributors, and technology partners." },
@@ -75,11 +75,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     }
   },
   "zh-cn": {
-    seo: { title: "超流智能 | 面向真实作业的机器人平台", description: "探索 FORCE 01 与 FORCE 05 机器人平台，了解远程观察、巡检与作业的应用场景、技术体系及部署合作方式。" },
+    seo: { title: "超流智能 | 面向真实作业的机器人平台", description: "探索 FORCEO1、FORCEO5 与 FORCEO6 机器人平台，了解远程观察、巡检与作业的应用场景、技术体系及部署合作方式。" },
     hero: { title: "延伸你的触达，\n掌握每一次行动。", body: "面向复杂环境的机器人平台，支持超远距遥操（Ultra-range Teleoperation），即通过网络跨场地、超出操作员直接视线范围操控机器人（BVLOS，Beyond Visual Line of Sight）。具体范围取决于通信覆盖与部署配置。", primary: "探索机器人产品", secondary: "联系销售" },
-    products: { eyebrow: "01 / 机器人产品", title: "两大平台，\n同一使命。", body: "以智能机器人平台延伸人的触达，支持多样环境中的现场作业。", cta: "探索机器人产品", items: [
-      { category: "四足机器人平台", body: "面向复杂环境的通用四足机器人平台，支持远程观察、巡检与现场作业。", cta: "探索 FORCE 01" },
-      { category: "球形机器人平台", body: "以球形移动平台，为移动探索与远程观察提供另一种方式。", cta: "探索 FORCE 05" }
+    products: { eyebrow: "01 / 机器人产品", title: "三大平台，\n同一使命。", body: "以智能机器人平台延伸人的触达，支持多样环境中的现场作业。", cta: "探索机器人产品", items: [
+      { category: "四足机器人平台", body: "面向复杂环境的通用四足机器人平台，支持远程观察、巡检与现场作业。", cta: "探索 FORCEO1" },
+      { category: "球形机器人平台", body: "以球形移动平台，为移动探索与远程观察提供另一种方式。", cta: "探索 FORCEO5" }
     ] },
     applications: { eyebrow: "02 / 应用场景", title: "为真实世界而打造。", body: "从公共安全到工业作业，在移动能力、现场视野与人员安全至关重要的环境中，延伸人的在场能力。", cta: "探索应用场景", items: [
       { title: "公共安全与应急响应", body: "支持在危险或不确定环境中的远程观察与态势感知。" },
@@ -107,18 +107,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       missionLabel: "我们的使命", mission: { title: "延伸人类能力。", body: "通过智能机器人，延伸人的感知与行动范围。" },
       visionLabel: "我们的愿景", vision: { title: "一个没有边界的世界。", body: "让距离与危险，不再定义人类能力的边界。" }
     },
-    cooperation: { eyebrow: "07 / 携手合作", title: "部署、集成\n与项目合作。", body: "围绕机器人选型、系统集成与项目交付，建立清晰的合作路径。", cta: "沟通项目需求", secondary: "联系我们", items: [
+    cooperation: { eyebrow: "06 / 携手合作", title: "部署、集成\n与项目合作。", body: "围绕机器人选型、系统集成与项目交付，建立清晰的合作路径。", cta: "沟通项目需求", secondary: "联系我们", items: [
       { title: "直接采购", body: "为长期作业提供机器人平台与配套系统。" },
       { title: "集成与合作", body: "面向集成商、经销商及技术伙伴的合作机会。" },
       { title: "RaaS — 机器人即服务", body: "通过服务模式，灵活部署机器人。" }
     ] }
   },
   "zh-hk": {
-    seo: { title: "超流智能 | 面向真實作業的機械人平台", description: "探索 FORCE 01 與 FORCE 05 機械人平台，了解遠端觀察、巡檢與作業的應用場景、技術體系及部署合作方式。" },
+    seo: { title: "超流智能 | 面向真實作業的機械人平台", description: "探索 FORCEO1、FORCEO5 與 FORCEO6 機械人平台，了解遠端觀察、巡檢與作業的應用場景、技術體系及部署合作方式。" },
     hero: { title: "延伸你的觸達，\n掌握每一次行動。", body: "面向複雜環境的機械人平台，支援超遠距遙操（Ultra-range Teleoperation），即透過網絡跨場地、超出操作員直接視線範圍操控機械人（BVLOS，Beyond Visual Line of Sight）。具體範圍取決於通訊覆蓋與部署配置。", primary: "探索機械人產品", secondary: "聯絡銷售" },
-    products: { eyebrow: "01 / 機械人產品", title: "兩大平台，\n同一使命。", body: "以智能機械人平台延伸人的觸達，支援多樣環境中的現場作業。", cta: "探索機械人產品", items: [
-      { category: "四足機械人平台", body: "面向複雜環境的通用四足機械人平台，支援遠端觀察、巡檢與現場作業。", cta: "探索 FORCE 01" },
-      { category: "球形機械人平台", body: "以球形移動平台，為移動探索與遠端觀察提供另一種方式。", cta: "探索 FORCE 05" }
+    products: { eyebrow: "01 / 機械人產品", title: "三大平台，\n同一使命。", body: "以智能機械人平台延伸人的觸達，支援多樣環境中的現場作業。", cta: "探索機械人產品", items: [
+      { category: "四足機械人平台", body: "面向複雜環境的通用四足機械人平台，支援遠端觀察、巡檢與現場作業。", cta: "探索 FORCEO1" },
+      { category: "球形機械人平台", body: "以球形移動平台，為移動探索與遠端觀察提供另一種方式。", cta: "探索 FORCEO5" }
     ] },
     applications: { eyebrow: "02 / 應用場景", title: "為真實世界而打造。", body: "從公共安全到工業作業，在移動能力、現場視野與人員安全至關重要的環境中，延伸人的在場能力。", cta: "探索應用場景", items: [
       { title: "公共安全與應急響應", body: "支援在危險或不確定環境中的遠端觀察與態勢感知。" },
@@ -146,7 +146,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       missionLabel: "我們的使命", mission: { title: "延伸人類能力。", body: "透過智能機械人，延伸人的感知與行動範圍。" },
       visionLabel: "我們的願景", vision: { title: "一個沒有邊界的世界。", body: "讓距離與危險，不再定義人類能力的邊界。" }
     },
-    cooperation: { eyebrow: "07 / 攜手合作", title: "部署、整合\n與項目合作。", body: "圍繞機器人選型、系統整合與項目交付，建立清晰的合作路徑。", cta: "溝通項目需求", secondary: "聯絡我們", items: [
+    cooperation: { eyebrow: "06 / 攜手合作", title: "部署、整合\n與項目合作。", body: "圍繞機器人選型、系統整合與項目交付，建立清晰的合作路徑。", cta: "溝通項目需求", secondary: "聯絡我們", items: [
       { title: "直接採購", body: "為長期作業提供機械人平台與配套系統。" },
       { title: "整合與合作", body: "面向整合商、經銷商及技術夥伴的合作機會。" },
       { title: "RaaS — 機械人即服務", body: "透過服務模式，靈活部署機械人。" }

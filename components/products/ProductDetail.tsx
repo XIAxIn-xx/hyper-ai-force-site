@@ -1,3 +1,4 @@
+import { ModelStudio } from "@/components/products/ModelStudio";
 import { SignalField } from "@/components/site/SignalField";
 import { FieldVideo } from "@/components/site/FieldVideo";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
             <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-14">
               <div className="order-2 md:order-1">
                 <ProductFigure product={product} index={slug === "force-05" ? 5 : 0} locale={locale} priority />
+                <div className="mt-4"><ModelStudio slug={slug} locale={locale} /></div>
               </div>
               <div className="order-1 md:order-2">
                 <p className="text-sm font-semibold tracking-[0.16em] text-orange-300">{product.category}</p>
@@ -62,7 +64,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
         {slug === "force-01" && (
           <section className="interior-hero py-16 text-white" aria-labelledby="field-video-title">
             <div className="section-shell">
-              <h2 id="field-video-title" className="text-3xl font-bold md:text-4xl">{["FORCE 01 in action", "FORCE 01 实拍演示", "FORCE 01 實拍演示"][language]}</h2>
+              <h2 id="field-video-title" className="text-3xl font-bold md:text-4xl">{["FORCEO1 in action", "FORCEO1 实拍演示", "FORCEO1 實拍演示"][language]}</h2>
               <div className="mt-10 grid gap-8 md:grid-cols-2">
                 <figure>
                   <FieldVideo file="stairs" label={["Stair climbing", "楼梯攀爬", "樓梯攀爬"][language]} />

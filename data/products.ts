@@ -3,7 +3,7 @@ import type { Locale } from "@/data/hyper";
 export const productSlugs = ["force-01", "force-05", "force-06"] as const;
 export type ProductSlug = (typeof productSlugs)[number];
 export const productModels: Record<ProductSlug, string> = {
-  "force-01": "FORCE 01", "force-05": "FORCE 05", "force-06": "FORCE 06"
+  "force-01": "FORCEO1", "force-05": "FORCEO5", "force-06": "FORCEO6"
 };
 export function isProductSlug(value: string | null): value is ProductSlug {
   return productSlugs.some(slug => slug === value);
@@ -57,12 +57,12 @@ type Catalogue = {
 
 const catalogues: Record<Locale, Catalogue> = {
   en: {
-    eyebrow: "FORCE SERIES", title: "Two forms. Your presence on site.",
+    eyebrow: "FORCE SERIES", title: "Three platforms for field operations.",
     copy: "Send your physical avatar to observe, inspect and respond. Choose the form that fits your site and your task.",
     learnMore: "Explore Product", demo: "Request a Demo", back: "All Products",
     variants: "Choose a variant", views: "Product views", benefits: "See clearly. Act remotely.",
     specs: "Key Specifications", weight: "Estimated combined weight", payloads: "Configure for your task",
-    applications: "Where your presence matters", related: "Explore the other FORCE robot",
+    applications: "Where your presence matters", related: "Explore another FORCE robot",
     scenarios: [
       {
         label: "Public Safety & Site Patrol",
@@ -83,7 +83,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ],
     items: [
       {
-        slug: "force-01", model: "FORCE 01", name: "FORCE 01", category: "Panoramic Ultra-range Teleoperation Robot",
+        slug: "force-01", model: "FORCEO1", name: "FORCEO1", category: "Panoramic Ultra-range Teleoperation Robot",
         tagline: "Reach the scene. See the whole picture.",
         description: "A legged or wheeled-leg robot with an integrated panoramic backpack for ultra-range teleoperation. Operate across distant sites beyond visual line of sight (BVLOS), using live video and motion control. Operating distance depends on network coverage and configuration.",
         views: sceneViews("en", "force-01"),
@@ -106,7 +106,7 @@ const catalogues: Record<Locale, Catalogue> = {
         payloads: ["Panoramic ultra-range teleoperation backpack", "Optional thermal imaging", "Additional sensing modules", "Task-specific integration"]
       },
       {
-        slug: "force-05", model: "FORCE 05", name: "FORCE 05", category: "Spherical Mobile Inspection Robot",
+        slug: "force-05", model: "FORCEO5", name: "FORCEO5", category: "Spherical Mobile Inspection Robot",
         tagline: "Roll closer. Explore from a safe distance.",
         description: "A spherical robot for inspection and remote observation in demanding environments. Internal pendulum drive and active flywheel stabilization support controlled rolling and on-site sensing.",
         views: sceneViews("en", "force-05"),
@@ -131,7 +131,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ]
   },
   "zh-cn": {
-    eyebrow: "原力系列", title: "两种形态，同一个物理分身",
+    eyebrow: "原力系列", title: "三种平台，适配不同现场任务",
     copy: "替你抵达现场、看清情况、及时介入。根据场地与任务，选择适合你的原力机器人。",
     learnMore: "了解产品", demo: "预约演示", back: "全部产品", variants: "选择版本", views: "产品视角",
     benefits: "看清现场，远程行动", specs: "关键参数", weight: "组合重量估算", payloads: "按任务配置",
@@ -156,7 +156,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ],
     items: [
       {
-        slug: "force-01", model: "FORCE 01", name: "原力一号", category: "360°全景超远距遥操机器人",
+        slug: "force-01", model: "FORCEO1", name: "原力一号", category: "360°全景超远距遥操机器人",
         tagline: "灵活抵达，全景掌握。",
         description: "点足或轮足本体，集成全景遥操背包，支持超远距遥操（Ultra-range Teleoperation）。通过网络跨场地开展 BVLOS（Beyond Visual Line of Sight，超视距）观察与移动控制，靠近目标、核查异常。操作范围取决于通信覆盖与配置。",
         views: sceneViews("zh-cn", "force-01"),
@@ -179,7 +179,7 @@ const catalogues: Record<Locale, Catalogue> = {
         payloads: ["全景遥操背包", "热成像选配", "感知模块扩展", "场景化集成"]
       },
       {
-        slug: "force-05", model: "FORCE 05", name: "原力五号", category: "球形移动巡检机器人",
+        slug: "force-05", model: "FORCEO5", name: "原力五号", category: "球形移动巡检机器人",
         tagline: "滚动深入，替你探查。",
         description: "面向复杂环境的球形移动机器人，以内部重摆驱动与飞轮主动稳定，实现稳定滚动、现场感知和远程探查。",
         views: sceneViews("zh-cn", "force-05"),
@@ -204,7 +204,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ]
   },
   "zh-hk": {
-    eyebrow: "原力系列", title: "兩種形態，同一個物理分身",
+    eyebrow: "原力系列", title: "三種平台，適配不同現場任務",
     copy: "替你抵達現場、看清情況、及時介入。根據場地與任務，選擇適合你的原力機器人。",
     learnMore: "了解產品", demo: "預約演示", back: "全部產品", variants: "選擇版本", views: "產品視角",
     benefits: "看清現場，遠程行動", specs: "關鍵參數", weight: "組合重量估算", payloads: "按任務配置",
@@ -229,7 +229,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ],
     items: [
       {
-        slug: "force-01", model: "FORCE 01", name: "原力一號", category: "360°全景超遠距遙操機器人",
+        slug: "force-01", model: "FORCEO1", name: "原力一號", category: "360°全景超遠距遙操機器人",
         tagline: "靈活抵達，全景掌握。",
         description: "點足或輪足本體，集成全景遙操背包，支援超遠距遙操（Ultra-range Teleoperation）。透過網絡跨場地進行 BVLOS（Beyond Visual Line of Sight，超視距）觀察與移動控制，靠近目標、核查異常。操作範圍取決於通訊覆蓋與配置。",
         views: sceneViews("zh-hk", "force-01"),
@@ -252,7 +252,7 @@ const catalogues: Record<Locale, Catalogue> = {
         payloads: ["全景遙操背包", "熱成像選配", "感知模組擴展", "場景化集成"]
       },
       {
-        slug: "force-05", model: "FORCE 05", name: "原力五號", category: "球形移動巡檢機器人",
+        slug: "force-05", model: "FORCEO5", name: "原力五號", category: "球形移動巡檢機器人",
         tagline: "滾動深入，替你探查。",
         description: "面向複雜環境的球形移動機器人，以內部重擺驅動與飛輪主動穩定，實現穩定滾動、現場感知和遠程探查。",
         views: sceneViews("zh-hk", "force-05"),

@@ -89,7 +89,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       <div className="section-shell home-hero-content">
         <div className="hero-message">
           <p className="signal-label"><ZhText>{eyebrow}</ZhText></p>
-          <h1>{locale === "en" ? title : title.replace("的", "的\n").split("\n").map(line => <span key={line}><ZhText>{line}</ZhText></span>)}</h1>
+          <h1>{locale === "en" ? title.split(" ").map((word,i) => <em key={i} style={{ animationDelay: (i * 65 + 80) + "ms" }}>{word}{" "}</em>) : title.replace("的", "的\n").split("\n").map(line => <span key={line}><ZhText>{line}</ZhText></span>)}</h1>
           <p className="hero-summary"><ZhText>{subtitle}</ZhText></p>
           <div className="hero-actions">
             <Button asChild size="lg"><Link prefetch href={localizedPath(locale, "contact")} data-analytics-event="inquiry_click">{primaryCta}<ArrowRight size={17} /></Link></Button>
