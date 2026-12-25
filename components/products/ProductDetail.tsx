@@ -1,3 +1,4 @@
+import { LabField, SpecValue } from "@/components/site/LabVisuals";
 import { ModelStudio } from "@/components/products/ModelStudio";
 import { SignalField } from "@/components/site/SignalField";
 import { FieldVideo } from "@/components/site/FieldVideo";
@@ -27,6 +28,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
       <Header content={content} productSlug={slug} />
       <main id="main-content">
         <section className="interior-hero pb-16 pt-28 text-white md:pb-24 md:pt-36">
+          <LabField />
           <SignalField />
           <div className="section-shell">
             <Link href={localizedPath(locale, "products")} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-slate-300 hover:text-orange-200"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{copy.back}</Link>
@@ -42,7 +44,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
                 <h2 className="mt-8 text-2xl font-semibold leading-snug md:text-3xl">{product.tagline}</h2>
                 <p className="zh-copy mt-5 text-base leading-8 text-slate-300">{product.description}</p>
                 <dl className="my-8 grid grid-cols-3 gap-3 border-y border-white/10 py-6">
-                  {product.highlights.map((item) => <div key={item.label}><dt className="text-xs leading-5 text-slate-400">{item.label}</dt><dd className="mt-2 text-xl font-bold">{item.value}</dd></div>)}
+                  {product.highlights.map((item) => <div key={item.label}><dt className="text-xs leading-5 text-slate-400">{item.label}</dt><dd className="mt-2 text-xl font-bold"><SpecValue value={item.value}/></dd></div>)}
                 </dl>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild size="lg"><a href="#contact" data-analytics-event="inquiry_click" data-product={slug}>{copy.demo}<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a></Button>

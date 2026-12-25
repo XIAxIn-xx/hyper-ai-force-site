@@ -1,5 +1,6 @@
 "use client";
 
+import { LabField, FrameScope } from "@/components/site/LabVisuals";
 import { imageSrc, videos } from "@/lib/media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -85,11 +86,13 @@ export function HeroSection({ content }: HeroSectionProps) {
         <ScanLayer paused={!playing} />
       </div>
       <div className="hero-shade absolute inset-0" />
+      <LabField paused={!playing} />
       <SignalField paused={!playing} />
+      <FrameScope video={videoRef} playing={playing} chapter={chapter} />
       <div className="section-shell home-hero-content">
         <div className="hero-message">
           <p className="signal-label"><ZhText>{eyebrow}</ZhText></p>
-          <h1>{locale === "en" ? title.split(" ").map((word,i) => <em key={i} style={{ animationDelay: (i * 65 + 80) + "ms" }}>{word}{" "}</em>) : title.replace("的", "的\n").split("\n").map(line => <span key={line}><ZhText>{line}</ZhText></span>)}</h1>
+          <h1>{locale === "en" ? title : title.replace("的", "的\n").split("\n").map(line => <span key={line}><ZhText>{line}</ZhText></span>)}</h1>
           <p className="hero-summary"><ZhText>{subtitle}</ZhText></p>
           <div className="hero-actions">
             <Button asChild size="lg"><Link prefetch href={localizedPath(locale, "contact")} data-analytics-event="inquiry_click">{primaryCta}<ArrowRight size={17} /></Link></Button>

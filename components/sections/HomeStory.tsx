@@ -1,3 +1,8 @@
+import { SpecDiagram } from "@/components/site/SpecDiagram";
+import { InstrumentReadout, SystemFlow } from "@/components/site/LabVisuals";
+import { FlickeringGrid } from "@/components/ui/lab/FlickeringGrid";
+import { GlowingEffect } from "@/components/ui/lab/GlowingEffect";
+import { Spotlight } from "@/components/ui/lab/Spotlight";
 import { HomeRail } from "./HomeRail";
 import { force06Image, force06Model, getForce06 } from "@/data/force06";
 import { ModelStudio } from "@/components/products/ModelStudio";
@@ -35,10 +40,10 @@ export function HomeStory({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
   const cargo = getForce06(locale);
   const products = [...getProducts(locale).items.map((product, index) => ({
-    ...copy.products.items[index], slug: product.slug, model: product.model,
+    ...copy.products.items[index], slug: product.slug, model: product.model, highlights: product.highlights,
     view: product.views[product.slug === "force-05" ? 3 : 0]
   })), {
-    slug: "force-06" as const, model: force06Model, category: cargo.category, cta: cargo.learn,
+    slug: "force-06" as const, model: force06Model, category: cargo.category, highlights: cargo.highlights.map(([label,value]) => ({label,value})), cta: cargo.learn,
     body: locale === "en" ? "Carry up to 200 kg across rough terrain and supply up to 5 kW of power to tools on site." :
       locale === "zh-cn" ? "在崎岖地形上运送最多 200 kg 物资，为现场设备提供最高 5 kW 电力。" : "在崎嶇地形上運送最多 200 kg 物資，為現場設備提供最高 5 kW 電力。",
     view: { src: force06Image("cargo"), width: 768, height: 512, label: cargo.applications[3][0] }
@@ -62,13 +67,15 @@ export function HomeStory({ locale }: { locale: Locale }) {
               <article>
               <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
                 <Image unoptimized src={imageSrc(view.src)} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
-                <ScanLayer />
+                <ScanLayer index={index} />
+                <span className="scan-reticle" aria-hidden="true"><i/>0{index+1} / 03</span>
                 {product.slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
               </Link>
               <div className={styles.productDetails}>
                 <p className={styles.category}>{product.category}</p>
-                <h3 className={styles.productName}>{product.model}</h3>
+                <div className="instrument-heading"><h3 className={styles.productName}>{product.model}</h3><SpecDiagram slug={product.slug}/></div>
                 <p className={styles.body}>{product.body}</p>
+                <InstrumentReadout items={product.highlights} />
                 <div className={styles.productActions}><ModelStudio slug={product.slug} locale={locale} /><Link href={productPath(locale, product.slug)} className={styles.textLink}>{product.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
               </div>
               </article>
@@ -96,7 +103,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
           <Reveal><figure className={`${styles.systemFigure} metallic-surface metallic-brushed metallic-edge metallic-hover`}>
             <Image unoptimized src={imageSrc("/images/capabilities/rsp-platform.png")} alt={copy.technology.imageAlt} width={2560} height={1440} sizes="(max-width: 1023px) calc(100vw - 32px), 660px" className={styles.systemImage} />
             <figcaption>RSP <span aria-hidden="true">/</span> {locale === "en" ? "Hyper AIForce" : "超流智能"}</figcaption>
-            <div className={styles.systemConnection} aria-hidden="true"><span>FORCEO1 / FORCEO5</span><span>↔</span><span>RSP</span><span>↔</span><span>{locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"}</span></div>
+            <SystemFlow operator={locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"} />
           </figure></Reveal>
           <div className={styles.capabilities}>
             {copy.technology.items.map((item, index) => <Reveal key={item.title} delay={0.08 + index * 0.07}><article><span className={styles.index}>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}
@@ -114,6 +121,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
             const Icon = valueIcons[index];
             return <Reveal key={item.label} delay={0.06 + index * 0.08} className={styles.value}>
               <article>
+              <GlowingEffect spread={48} proximity={65} inactiveZone={.05} />
               <div className={styles.valueLabel}><span>0{index + 1} / {item.label}</span><Icon size={26} strokeWidth={1.5} aria-hidden="true" /></div>
               <h3>{item.title}</h3><p>{item.body}</p>
               </article>
@@ -136,6 +144,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
     </section>
 
     <section id="home-cooperation" className={`${styles.section} ${styles.cooperation}`}>
+      <div className="lab-end" aria-hidden="true"><FlickeringGrid color="#7acfff" squareSize={3} gridGap={9} maxOpacity={.38} /><Spotlight /></div>
       <div className={`section-shell metallic-surface metallic-edge metallic-hover ${styles.cooperationPanel}`}>
         <SectionIntro {...copy.cooperation} />
         <div className={styles.cooperationGrid}>{copy.cooperation.items.map((item, index) => <Reveal key={item.title} delay={0.06 + index * 0.07}><article><span className={styles.index}>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}</div>

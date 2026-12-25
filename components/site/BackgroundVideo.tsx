@@ -1,5 +1,7 @@
 "use client";
 
+import { Ripple } from "@/components/ui/lab/Ripple";
+import { Magnetic } from "@/components/ui/lab/Magnetic";
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 
@@ -27,10 +29,10 @@ export function BackgroundVideo({ src, poster, className, label = "GLP" }: {
         setFailed(false);
         document.querySelectorAll("video").forEach(video => { if (video !== event.currentTarget) video.pause(); });
       }} onError={() => { setFailed(true); setActive(false); }} />
-    {!active && <button type="button" aria-label={`${label} · 播放`}
+    {!active && <Magnetic className="lab-play" strength={.4} range={115}><button type="button" aria-label={`${label} · 播放`}
       onClick={() => { setFailed(false); setActive(true); }}
-      className="absolute right-5 top-5 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/70 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
-      <Play size={20} aria-hidden="true" />
-    </button>}
+      className="relative inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-black/70 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
+      <Ripple mainCircleSize={72} mainCircleOpacity={.45} numCircles={4} aria-hidden="true" /><Play size={20} aria-hidden="true" />
+    </button></Magnetic>}
   </>;
 }

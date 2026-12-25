@@ -1,3 +1,4 @@
+import { LabField, SpecValue } from "@/components/site/LabVisuals";
 import { ModelStudio } from "@/components/products/ModelStudio";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +18,7 @@ export function Force06Page({ locale }: { locale: Locale }) {
     <Header content={content} />
     <main id="main-content">
       <section className={styles.hero} aria-labelledby="force-06-title">
+        <LabField />
         <div className={styles.shell}>
           <Link className={styles.back} href={localizedPath(locale, "products")}><ArrowLeft size={16} aria-hidden="true" />{copy.back}</Link>
           <div className={styles.heroGrid}>
@@ -32,7 +34,7 @@ export function Force06Page({ locale }: { locale: Locale }) {
               <h1 id="force-06-title">{force06Model}</h1>
               <p className={styles.tagline}>{copy.tagline}</p>
               <p className={styles.description}>{copy.description}</p>
-              <dl className={styles.metrics}>{copy.highlights.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              <dl className={styles.metrics}>{copy.highlights.map(([label, value]) => <div key={label}><dt>{label}</dt><dd><SpecValue value={value}/></dd></div>)}</dl>
               <div className={styles.actions}>
                 <Link href={localizedPath(locale, "contact") + "?product=force-06"} data-analytics-event="inquiry_click" data-product="force-06">{copy.demo}<ArrowRight size={15} aria-hidden="true" /></Link>
                 <a href="#specifications">{copy.specs}</a>

@@ -1,3 +1,4 @@
+import { GlowingEffect } from "@/components/ui/lab/GlowingEffect";
 import { sphereStory } from "@/data/sphereScenes";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export function EditorialSections({ locale, section }: { locale: Locale; section
         <div className="editorial-section-heading"><p className="editorial-kicker">{timeline ? copy.process : copy.scope}</p><span aria-hidden="true">01 — 03</span></div>
         <div className="editorial-chapters">
           {page.chapters.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}>
-            <article className="editorial-chapter"><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article>
+            <article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article>
           </Reveal>)}
         </div>
         {section === "technology" && <div className="editorial-system" aria-label={page.title}>
@@ -54,6 +55,6 @@ export function ProductAssessment({ locale }: { locale: Locale }) {
   const copy = editorial[locale];
   return <section id="selection" className="editorial-assessment"><div className="section-shell">
     <div className="editorial-selection-heading"><p className="editorial-kicker">{copy.scope}</p><h2>{copy.productTitle}</h2><p className="editorial-intro">{copy.productIntro}</p></div>
-    <div className="editorial-chapters">{copy.productSteps.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}><article className="editorial-chapter"><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article></Reveal>)}</div>
+    <div className="editorial-chapters">{copy.productSteps.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}><article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article></Reveal>)}</div>
   </div></section>;
 }

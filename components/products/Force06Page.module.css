@@ -116,3 +116,6 @@
   .page > :global(.site-header) nav + div { display: flex; }
   .page > :global(.site-header) nav + div + div { display: none; }
 }
+
+.hero { position:relative; isolation:isolate; }
+.hero .shell { position:relative; }

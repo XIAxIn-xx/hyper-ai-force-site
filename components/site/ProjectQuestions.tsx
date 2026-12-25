@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import { Expandable, ExpandableContent } from "@/components/ui/lab/Expandable";
+import { useReducedMotion } from "framer-motion";
 import type { Locale } from "@/data/hyper";
 
 const copy = {
@@ -20,5 +25,21 @@ const copy = {
 
 export function ProjectQuestions({ locale }: { locale: Locale }) {
   const content = copy[locale];
-  return <section className="editorial-faq"><div className="section-shell editorial-faq-grid"><div><p className="editorial-kicker">{content.label}</p><h2>{content.title}</h2></div><div>{content.items.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>;
+  const reduced = useReducedMotion();
+  return <section className="editorial-faq"><div className="section-shell editorial-faq-grid">
+    <div><p className="editorial-kicker">{content.label}</p><h2>{content.title}</h2></div>
+    <div>{content.items.map(([question, answer], index) =>
+      <Question key={question} question={question} answer={answer} index={index} reduced={!!reduced} />
+    )}</div>
+  </div></section>;
+}
+
+function Question({question,answer,index,reduced}:{question:string;answer:string;index:number;reduced:boolean}) {
+  const [expanded,setExpanded] = useState(false);
+  return <Expandable className="lab-question" expanded={expanded} transitionDuration={reduced?0:.35}>
+    <button type="button" aria-expanded={expanded} aria-controls={`answer-${index}`} onClick={() => setExpanded(!expanded)}>
+      {question}<span aria-hidden="true">+</span>
+    </button>
+    <ExpandableContent id={`answer-${index}`} aria-hidden={!expanded} preset="slide-up"><p>{answer}</p></ExpandableContent>
+  </Expandable>;
 }

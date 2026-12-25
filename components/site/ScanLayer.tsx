@@ -14,7 +14,7 @@ float luma(vec2 p) {
 void main() {
   vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
   float scan = (px.x + (px.y-size.y*.5)*.11)/size.x - sweep;
-  float amount = .78 * fade * (1. - smoothstep(.0,.20,abs(scan)));
+  float amount = .94 * fade * (1. - smoothstep(.02,.37,abs(scan+.07)));
   if (amount < .003) discard;
   vec2 uv = (px/size-.5)*crop+.5;
   vec2 d = 1.65*crop/size;
@@ -27,12 +27,12 @@ void main() {
   vec3 orange = vec3(1.,.46,.16);
   vec3 ice = vec3(.63,.88,1.);
   vec3 base = texture2D(frame,uv).rgb;
-  vec3 color = mix(base,vec3(.022,.075,.13),.70);
-  color += ice*(edge*.88+dots*(.14+.5*luma(uv))) + orange*(beam+.6*edge*dots);
+  vec3 color = mix(base,vec3(.012,.066,.12),.88);
+  color += ice*(edge*1.12+dots*(.26+.72*luma(uv))) + orange*(1.45*beam+.75*edge*dots+.19*exp(-abs(scan)*60.));
   gl_FragColor = vec4(color, amount);
 }`;
 
-export function ScanLayer({ paused = false }: { paused?: boolean }) {
+export function ScanLayer({ paused = false, index }: { paused?: boolean; index?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
@@ -74,6 +74,7 @@ export function ScanLayer({ paused = false }: { paused?: boolean }) {
     const size = uniform("size"), crop = uniform("crop");
     const sweep = uniform("sweep"), fade = uniform("fade");
     let visible = false, uploaded = false, raf = 0, last = 0, start = 0, moved = 0;
+    let timer = 0;
     const wake = () => {
       if (!raf && visible && !reduced.matches && !document.hidden) raf = requestAnimationFrame(draw);
     };
@@ -102,11 +103,13 @@ export function ScanLayer({ paused = false }: { paused?: boolean }) {
       }
       const progress = (innerHeight - rect.top) / (innerHeight + rect.height);
       const travel = video ? .28 - rect.top / innerHeight * 1.4 : (progress - .12) * 3.4;
-      const intro = Math.min(1, (now - start) / 1900);
+      const elapsed = now - start;
+      const intro = Math.min(1, Math.max(0,elapsed-1150) / 2400);
+      const cycle = index === undefined ? 0 : (elapsed - 410 * index) % 9400;
       const opening = video && rect.top > -8 && !paused;
-      const line = opening ? -.25 + intro * 1.55 : travel;
-      const intensity = paused ? 0 : opening ? 1 : Math.min(1, Math.max(0, 1.35 - (now - moved) / 640));
-      const scanning = intensity > 0 && line > -.24 && line < 1.24;
+      const line = index !== undefined ? -.42 + cycle/2350*1.94 : opening ? -.45 + intro * 1.96 : travel;
+      const intensity = paused ? 0 : index !== undefined ? 1 : opening ? 1 : Math.min(1, Math.max(0, 1.35 - (now - moved) / 640));
+      const scanning = intensity > 0 && line > -.46 && line < 1.46;
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (scanning) {
         if (!uploaded || video) {
@@ -120,7 +123,11 @@ export function ScanLayer({ paused = false }: { paused?: boolean }) {
         gl.uniform1f(fade, intensity);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      if (scanning || (opening && intro < 1)) wake();
+      if ((scanning && !opening) || (opening && intro < 1) || (index !== undefined && cycle < 2400)) wake();
+      else if (index !== undefined) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(wake, 9400 - cycle);
+      }
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -132,6 +139,7 @@ export function ScanLayer({ paused = false }: { paused?: boolean }) {
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", wake);
     return () => {
+      window.clearTimeout(timer);
       cancelAnimationFrame(raf);
       observer.disconnect();
       media.removeEventListener(video ? "loadeddata" : "load", wake);
@@ -141,6 +149,6 @@ export function ScanLayer({ paused = false }: { paused?: boolean }) {
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [paused]);
+  }, [paused, index]);
   return <canvas className="scan-layer" aria-hidden="true" ref={ref} />;
 }

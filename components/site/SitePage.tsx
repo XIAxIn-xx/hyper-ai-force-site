@@ -1,3 +1,4 @@
+import { LabField } from "@/components/site/LabVisuals";
 import { ScanLayer } from "@/components/site/ScanLayer";
 import { SignalField } from "@/components/site/SignalField";
 import Link from "next/link";
@@ -42,6 +43,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
     <Header content={content} />
     <main id="main-content">
       <section className="interior-hero pb-12 pt-32 text-white md:pb-16 md:pt-40">
+          {!legal && <LabField />}
           <SignalField orbital={!legal && !heroImage} />
         <div className="section-shell">
           <nav aria-label={locale === "en" ? "Breadcrumb" : locale === "zh-cn" ? "面包屑导航" : "麵包屑導覽"} className="mb-7 flex gap-3 text-sm text-slate-400"><Link href={localizedPath(locale)} className="hover:text-orange-200">{copy.home}</Link><span aria-hidden="true">/</span><span aria-current="page">{copy[section]}</span></nav>
