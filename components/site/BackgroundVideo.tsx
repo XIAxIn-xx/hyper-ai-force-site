@@ -10,6 +10,7 @@ export function BackgroundVideo({ src, poster, className, label = "GLP" }: {
   src: string; poster?: string; className?: string; label?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
   const [active, setActive] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -17,12 +18,16 @@ export function BackgroundVideo({ src, poster, className, label = "GLP" }: {
     if (!video) return;
     const pause = () => { if (document.hidden) video.pause(); };
     const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); });
+    const posterObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); posterObserver.disconnect(); }
+    }, { rootMargin: "500px" });
+    posterObserver.observe(video);
     observer.observe(video);
     document.addEventListener("visibilitychange", pause);
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", pause); };
+    return () => { posterObserver.disconnect(); observer.disconnect(); document.removeEventListener("visibilitychange", pause); };
   }, []);
   return <>
-    <video ref={ref} src={active ? src : undefined} poster={poster}
+    <video ref={ref} src={active ? src : undefined} poster={near ? poster : undefined}
       muted playsInline controls={active} autoPlay={active} preload="none" aria-label={label}
       className={className}
       onPlay={(event) => {

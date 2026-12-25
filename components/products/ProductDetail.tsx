@@ -59,7 +59,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
           <div className="section-shell">
             <h2 className="text-3xl font-bold md:text-4xl">{copy.benefits}</h2>
             <div className="product-benefit-sequence mt-10">
-              {product.benefits.map((benefit, index) => <Reveal key={benefit.title}><article className={`product-benefit-row ${index % 2 ? "product-benefit-reverse" : ""} ${slug === "force-05" && index > 0 ? "sphere-text-benefit" : ""}`}>{(slug !== "force-05" || index === 0) && <ProductFigure product={product} index={slug === "force-05" ? 4 : index + 1} locale={locale} />}<div><p className="editorial-kicker">0{index + 1} / {product.model}</p><h3>{benefit.title}</h3><p>{benefit.description}</p></div></article></Reveal>)}
+              {product.benefits.map((benefit, index) => <Reveal key={benefit.title}><article className={`product-benefit-row ${index % 2 ? "product-benefit-reverse" : ""} ${slug === "force-05" && index > 0 ? "sphere-text-benefit" : ""}`}>{(slug !== "force-05" || index === 0) && <ProductFigure product={product} index={slug === "force-05" ? 4 : index + 1} locale={locale} />}<div><p className="editorial-kicker">{product.model}</p><h3>{benefit.title}</h3><p>{benefit.description}</p></div></article></Reveal>)}
             </div>
           </div>
         </section>

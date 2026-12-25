@@ -19,8 +19,8 @@ const thumbnails: Record<string, string> = {
 };
 export function imageSrc(src: string, thumbnail = false) { return (thumbnail ? thumbnails[src] : images[src]) ?? images[src] ?? src; }
 export const videos = {
-  "heroDesktop": "/videos/optimized/heroDesktop-149af0196981.mp4",
-  "heroMobile": "/videos/optimized/heroMobile-5fe238c26956.mp4",
+  "heroDesktop": "/videos/optimized/heroDesktop-b46cc181c381.mp4",
+  "heroMobile": "/videos/optimized/heroMobile-76bdcdc8807c.mp4",
   "patrol": "/videos/field/gravel-web.mp4",
   "caseStudy": "/videos/optimized/glp-case-study-b-20261123.mp4",
   "glpField": "/videos/optimized/glp-case-study-a-20261123.mp4"

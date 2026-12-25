@@ -10,19 +10,22 @@ export function HomeRail({ chapters, top }: { chapters: [string, string][]; top:
   const { scrollYProgress } = useScroll();
   useEffect(() => {
     const sections = chapters.map(([key]) => document.getElementById("home-" + key)!);
-    const update = () => {
-      const line = innerHeight * .43;
-      setActive(sections.findIndex(el => {
-        const rect = el.getBoundingClientRect();
-        return rect.top <= line && rect.bottom > line;
-      }));
+    let observer: IntersectionObserver;
+    const observe = () => {
+      observer?.disconnect();
+      const line = Math.round(innerHeight * .43);
+      observer = new IntersectionObserver(entries => {
+        const current = entries.find(entry => entry.isIntersecting);
+        setActive(previous => current ? sections.indexOf(current.target as HTMLElement)
+          : entries.some(entry => entry.target === sections[previous]) ? -1 : previous);
+      }, { rootMargin: `-${line}px 0px -${innerHeight-line-1}px 0px` });
+      sections.forEach(section => observer.observe(section));
     };
-    update();
-    window.addEventListener("scroll", update, { passive:true });
-    window.addEventListener("resize", update);
+    observe();
+    window.addEventListener("resize", observe);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
     };
   }, [chapters]);
   return <>

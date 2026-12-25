@@ -32,6 +32,6 @@ export function ChapterNavigation({ locale, section }: { locale: Locale; section
     return () => observer.disconnect();
   }, [section]);
   return <nav className="editorial-chapter-nav" aria-label={editorial[locale].index}><div className="section-shell">
-    {anchors.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setActive(id)}><span aria-hidden="true">0{index + 1}</span>{words[index]}</a>)}
+    {anchors.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setActive(id)}>{words[index]}</a>)}
   </div>{!reduced && <motion.div aria-hidden="true" className="editorial-reading-progress" style={{ scaleX: scrollYProgress }} />}</nav>;
 }

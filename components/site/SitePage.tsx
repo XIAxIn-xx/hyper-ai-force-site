@@ -52,7 +52,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
           <h1 className="mt-4 text-4xl font-bold md:text-6xl">{copy[section]}</h1>
           {descriptions[locale][section] && <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{descriptions[locale][section]}</p>}
           </div>{heroImage && <div className="interior-hero-image scan-host"><Image unoptimized src={imageSrc(heroImage.src)} alt={copy[section]} width={heroImage.width} height={heroImage.height} sizes="(max-width: 600px) calc(100vw - 32px), 50vw" priority /><ScanLayer /></div>}</div>
-          {!legal && <div className="interior-route-index"><span aria-hidden="true">{String(["products", "technology", "solutions", "applications", "collaboration", "about", "resources", "contact"].indexOf(section) + 1).padStart(2, "0")} / {brandName}</span><a href="#route-content">{editorial[locale].index}<span aria-hidden="true">↓</span></a></div>}
+          {!legal && <div className="interior-route-index"><span aria-hidden="true">{brandName}</span><a href="#route-content">{editorial[locale].index}<span aria-hidden="true">↓</span></a></div>}
         </div>
       </section>
       {!legal && section !== "products" && <ChapterNavigation locale={locale} section={section} />}

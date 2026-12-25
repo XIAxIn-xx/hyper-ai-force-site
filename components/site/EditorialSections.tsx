@@ -21,7 +21,7 @@ export function EditorialSections({ locale, section }: { locale: Locale; section
     <section id="perspective" className="editorial-feature">
       <div className="section-shell editorial-feature-grid">
         <Reveal className="editorial-feature-copy">
-          <p className="editorial-kicker">{labels[locale][section]} / 01</p>
+          <p className="editorial-kicker">{labels[locale][section]}</p>
           <h2>{page.title}</h2>
           <p className="editorial-intro">{page.intro}</p>
           <a className="editorial-link" href="#assessment">{copy.scope}<span aria-hidden="true">↓</span></a>
@@ -35,14 +35,14 @@ export function EditorialSections({ locale, section }: { locale: Locale; section
     </section>
     <section id="assessment" className={`editorial-assessment ${timeline ? "editorial-timeline" : ""}`}>
       <div className="section-shell">
-        <div className="editorial-section-heading"><p className="editorial-kicker">{timeline ? copy.process : copy.scope}</p><span aria-hidden="true">01 — 03</span></div>
+        <div className="editorial-section-heading"><p className="editorial-kicker">{timeline ? copy.process : copy.scope}</p></div>
         <div className="editorial-chapters">
           {page.chapters.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}>
-            <article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article>
+            <article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><h3>{chapter.title}</h3><p>{chapter.body}</p></article>
           </Reveal>)}
         </div>
         {section === "technology" && <div className="editorial-system" aria-label={page.title}>
-          {page.chapters.map((chapter, index) => <div key={chapter.title}><span className="editorial-system-node" aria-hidden="true">0{index + 1}</span><span>{chapter.title}</span></div>)}
+          {page.chapters.map((chapter, index) => <div key={chapter.title}><span className="editorial-system-node" aria-hidden="true">•</span><span>{chapter.title}</span></div>)}
           <Link href={localizedPath(locale, "solutions")}>RSP <span aria-hidden="true">↗</span></Link>
         </div>}
         <div className="editorial-next"><Link className="editorial-link" href={localizedPath(locale, page.target)}>{labels[locale][page.target as Section]}<span aria-hidden="true">↗</span></Link><Link className="editorial-cta" href={section === "contact" ? "#contact" : localizedPath(locale, "contact")} data-analytics-event="inquiry_click">{copy.next}<span aria-hidden="true">↗</span></Link></div>
@@ -55,6 +55,6 @@ export function ProductAssessment({ locale }: { locale: Locale }) {
   const copy = editorial[locale];
   return <section id="selection" className="editorial-assessment"><div className="section-shell">
     <div className="editorial-selection-heading"><p className="editorial-kicker">{copy.scope}</p><h2>{copy.productTitle}</h2><p className="editorial-intro">{copy.productIntro}</p></div>
-    <div className="editorial-chapters">{copy.productSteps.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}><article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><span className="editorial-number">0{index + 1}</span><h3>{chapter.title}</h3><p>{chapter.body}</p></article></Reveal>)}</div>
+    <div className="editorial-chapters">{copy.productSteps.map((chapter, index) => <Reveal key={chapter.title} delay={index * 0.05}><article className="editorial-chapter"><GlowingEffect spread={50} proximity={48} inactiveZone={.1}/><h3>{chapter.title}</h3><p>{chapter.body}</p></article></Reveal>)}</div>
   </div></section>;
 }

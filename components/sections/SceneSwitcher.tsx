@@ -19,14 +19,13 @@ export function SceneSwitcher({ scenes }: { scenes: Scene[] }) {
       }}>
       {scenes.map(({ src, title, width, height }, i) =>
         <Image key={src} unoptimized src={src} alt={title} width={width} height={height} aria-hidden={active !== i} />)}
-      <span aria-hidden="true">0{active + 1} / 0{scenes.length}</span>
     </div>
     <div className="scene-switch">
       {scenes.map(({ title, body }, i) => {
         const Icon = i === active ? Minus : Plus;
         return <article key={title}>
           <h3><button aria-controls={`scene-${i}`} aria-expanded={i === active} aria-disabled={i === active} onClick={() => setActive(i)}>
-            <span className={styles.index}>0{i + 1}</span>{title}<Icon size={18} aria-hidden="true" />
+            {title}<Icon size={18} aria-hidden="true" />
           </button></h3>
           <div id={`scene-${i}`} aria-hidden={active !== i}><p>{body}</p></div>
         </article>;

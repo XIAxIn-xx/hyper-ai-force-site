@@ -123,7 +123,7 @@ export function Header({ content, home = false }: HeaderProps) {
         }
       }}>
       <div className={cn("flex items-center", mobile ? "justify-between" : "gap-1", active && "text-brand")}>
-        <Link prefetch href={item.href} aria-current={pathname === item.href ? "page" : undefined}
+        <Link prefetch={false} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
           onMouseEnter={mobile ? undefined : () => { setProductsOpen(true); setLanguageOpen(false); }}
           onClick={() => { setOpen(false); setProductsOpen(false); }}
           className={cn("hover:text-brand", mobile ? "flex-1 rounded-md px-2 py-2" : "py-3", content.lang !== "en" && "zh-nav font-medium tracking-normal")}>
@@ -141,7 +141,7 @@ export function Header({ content, home = false }: HeaderProps) {
       )}>
         {productSlugs.map(slug => {
           const href = productPath(locale, slug);
-          return <Link prefetch key={slug} href={href} aria-current={pathname === href ? "page" : undefined}
+          return <Link prefetch={false} key={slug} href={href} aria-current={pathname === href ? "page" : undefined}
             onClick={() => { setOpen(false); setProductsOpen(false); }}
             className={cn("flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-brand", pathname === href ? "text-brand" : "text-slate-300")}>
             <span className="model-thumb">
@@ -188,7 +188,7 @@ export function Header({ content, home = false }: HeaderProps) {
         >
           {nav.map((item) => item.key === "products" ? productNav(item) : (
             <Link
-              prefetch
+              prefetch={false}
               key={item.href}
               className={cn(
                 "transition",
@@ -243,7 +243,7 @@ export function Header({ content, home = false }: HeaderProps) {
           <div className="section-shell flex flex-col gap-4 py-5 text-sm text-slate-300">
             {nav.map((item) => item.key === "products" ? productNav(item, true) : (
               <Link
-                prefetch
+                prefetch={false}
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
@@ -258,7 +258,7 @@ export function Header({ content, home = false }: HeaderProps) {
             ))}
             <div className="pt-2">
               <Button asChild size="sm" className="shadow-none">
-                <Link prefetch href={localizedPath(locale, "contact")} data-analytics-event="inquiry_click" onClick={() => setOpen(false)}>
+                <Link prefetch={false} href={localizedPath(locale, "contact")} data-analytics-event="inquiry_click" onClick={() => setOpen(false)}>
                   {content.contact.navButton}
                 </Link>
               </Button>

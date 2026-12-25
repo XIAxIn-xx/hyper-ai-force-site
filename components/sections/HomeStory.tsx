@@ -1,8 +1,8 @@
+import { ForceSignature } from "./ForceSignature";
+import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { SpecDiagram } from "@/components/site/SpecDiagram";
 import { InstrumentReadout, SystemFlow } from "@/components/site/LabVisuals";
-import { FlickeringGrid } from "@/components/ui/lab/FlickeringGrid";
 import { GlowingEffect } from "@/components/ui/lab/GlowingEffect";
-import { Spotlight } from "@/components/ui/lab/Spotlight";
 import { HomeRail } from "./HomeRail";
 import { force06Image, force06Model, getForce06 } from "@/data/force06";
 import { ModelStudio } from "@/components/products/ModelStudio";
@@ -12,7 +12,7 @@ import { sphereStory } from "@/data/sphereScenes";
 import { imageSrc, videos } from "@/lib/media";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, ShieldCheck, RadioTower, Timer } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, RadioTower, Timer } from "lucide-react";
 import type { Locale } from "@/data/hyper";
 import { homeCopy } from "@/data/home";
 import { getProducts, productPath } from "@/data/products";
@@ -41,7 +41,8 @@ export function HomeStory({ locale }: { locale: Locale }) {
   const cargo = getForce06(locale);
   const products = [...getProducts(locale).items.map((product, index) => ({
     ...copy.products.items[index], slug: product.slug, model: product.model, highlights: product.highlights,
-    view: product.views[product.slug === "force-05" ? 3 : 0]
+    view: { ...product.views[product.slug === "force-05" ? 3 : 0],
+      src: product.slug === "force-05" ? "/images/home/force-05-parking.webp" : "/images/home/force-01-villa.webp" }
   })), {
     slug: "force-06" as const, model: force06Model, category: cargo.category, highlights: cargo.highlights.map(([label,value]) => ({label,value})), cta: cargo.learn,
     body: locale === "en" ? "Carry up to 200 kg across rough terrain and supply up to 5 kW of power to tools on site." :
@@ -55,6 +56,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
     <HomeRail top={locale === "en" ? "Back to top" : locale === "zh-cn" ? "回到顶部" : "回到頂部"}
       chapters={(["products","applications","technology","value","field","cooperation"] as const).map(key => [key, copy[key].eyebrow])} />
     <section id="home-products" aria-labelledby="home-products-title" className={`${styles.section} ${styles.light}`}>
+      <AuroraBackground tone="pearl" />
       <div className="section-shell">
         <Reveal className={styles.intro}>
           <div><p className={styles.eyebrow}>{copy.products.eyebrow}</p><h2 id="home-products-title" className={styles.heading}>{copy.products.title}</h2></div>
@@ -66,9 +68,9 @@ export function HomeStory({ locale }: { locale: Locale }) {
             return <Reveal key={product.slug} delay={0.08 + index * 0.08} className={styles.product}>
               <article>
               <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
-                <Image unoptimized src={imageSrc(view.src)} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
+                <Image unoptimized src={view.src} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
                 <ScanLayer index={index} />
-                <span className="scan-reticle" aria-hidden="true"><i/>0{index+1} / 03</span>
+
                 {product.slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
               </Link>
               <div className={styles.productDetails}>
@@ -97,6 +99,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
     </section>
 
     <section id="home-technology" className={`${styles.section} ${styles.dark} ${styles.techGrid}`}>
+      <AuroraBackground tone="dusk" />
       <div className="section-shell">
         <SectionIntro {...copy.technology} />
         <div className={styles.technologyGrid}>
@@ -106,7 +109,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
             <SystemFlow operator={locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"} />
           </figure></Reveal>
           <div className={styles.capabilities}>
-            {copy.technology.items.map((item, index) => <Reveal key={item.title} delay={0.08 + index * 0.07}><article><span className={styles.index}>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}
+            {copy.technology.items.map((item, index) => <Reveal key={item.title} delay={0.08 + index * 0.07}><article><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}
           </div>
         </div>
         <div className={styles.technologyFooter}><p>{copy.technology.note}</p><div className={styles.linkRow}><Link href={localizedPath(locale, "technology")} className={styles.textLink}>{copy.technology.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link><Link href={localizedPath(locale, "solutions")} className={styles.textLink}>{copy.technology.solutions}<ArrowUpRight size={18} aria-hidden="true" /></Link></div></div>
@@ -114,6 +117,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
     </section>
 
     <section id="home-value" className={`${styles.section} ${styles.light}`}>
+      <AuroraBackground tone="polar" />
       <div className="section-shell">
         <SectionIntro {...copy.value} />
         <div className={styles.valueGrid}>
@@ -122,7 +126,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
             return <Reveal key={item.label} delay={0.06 + index * 0.08} className={styles.value}>
               <article>
               <GlowingEffect spread={48} proximity={65} inactiveZone={.05} />
-              <div className={styles.valueLabel}><span>0{index + 1} / {item.label}</span><Icon size={26} strokeWidth={1.5} aria-hidden="true" /></div>
+              <div className={styles.valueLabel}><span>{item.label}</span><Icon size={26} strokeWidth={1.5} aria-hidden="true" /></div>
               <h3>{item.title}</h3><p>{item.body}</p>
               </article>
             </Reveal>;
@@ -144,12 +148,13 @@ export function HomeStory({ locale }: { locale: Locale }) {
     </section>
 
     <section id="home-cooperation" className={`${styles.section} ${styles.cooperation}`}>
-      <div className="lab-end" aria-hidden="true"><FlickeringGrid color="#7acfff" squareSize={3} gridGap={9} maxOpacity={.38} /><Spotlight /></div>
+      <AuroraBackground tone="dusk" />
       <div className={`section-shell metallic-surface metallic-edge metallic-hover ${styles.cooperationPanel}`}>
         <SectionIntro {...copy.cooperation} />
-        <div className={styles.cooperationGrid}>{copy.cooperation.items.map((item, index) => <Reveal key={item.title} delay={0.06 + index * 0.07}><article><span className={styles.index}>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}</div>
-        <div className={styles.linkRow}><Link href={contactPath} data-analytics-event="inquiry_click" className={styles.primaryButton}>{copy.cooperation.cta}<ArrowRight size={18} aria-hidden="true" /></Link><Link href={contactPath} data-analytics-event="inquiry_click" className={styles.textLink}>{copy.cooperation.secondary}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        <div className={styles.cooperationGrid}>{copy.cooperation.items.map((item, index) => <Reveal key={item.title} delay={0.06 + index * 0.07}><article><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}</div>
+        <Link href={contactPath} data-analytics-event="inquiry_click" className={styles.primaryButton}>{copy.cooperation.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
     </section>
+    <ForceSignature href={contactPath} cta={copy.cooperation.secondary}/>
   </div>;
 }

@@ -103,8 +103,13 @@ const GlowingEffect = memo(
     useEffect(() => {
       if (disabled || matchMedia("(prefers-reduced-motion: reduce), (hover:none)").matches) return;
 
-      const handleScroll = () => handleMove();
-      const handlePointerMove = (e: PointerEvent) => handleMove(e);
+      const node = containerRef.current;
+      if (!node) return;
+      let visible = false;
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+      observer.observe(node);
+      const handleScroll = () => { if (visible) handleMove(); };
+      const handlePointerMove = (e: PointerEvent) => { if (visible) handleMove(e); };
 
       window.addEventListener("scroll", handleScroll, { passive: true });
       document.body.addEventListener("pointermove", handlePointerMove, {
@@ -115,6 +120,7 @@ const GlowingEffect = memo(
         if (animationFrameRef.current) {
           cancelAnimationFrame(animationFrameRef.current);
         }
+        observer.disconnect();
         animation.current?.stop();
         window.removeEventListener("scroll", handleScroll);
         document.body.removeEventListener("pointermove", handlePointerMove);

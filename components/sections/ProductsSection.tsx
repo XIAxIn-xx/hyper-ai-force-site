@@ -19,7 +19,7 @@ export function ProductsSection({ locale }: { locale: Locale }) {
     </div></section>
     {copy.items.map((product, index) => <section id={product.slug} key={product.slug} className={`product-catalogue-chapter ${index % 2 ? "product-catalogue-dark" : ""}`}>
       <div className="section-shell">
-        <Reveal><div className="product-catalogue-heading"><div><p className="editorial-kicker">0{index + 1} / {product.category}</p><h2>{product.model}</h2>{locale !== "en" && <p className="mt-3 text-xl font-medium">{product.name}</p>}</div><Link className="editorial-link" href={productPath(locale, product.slug)}>{copy.learnMore}<span aria-hidden="true">↗</span></Link></div></Reveal>
+        <Reveal><div className="product-catalogue-heading"><div><p className="editorial-kicker">{product.category}</p><h2>{product.model}</h2>{locale !== "en" && <p className="mt-3 text-xl font-medium">{product.name}</p>}</div><Link className="editorial-link" href={productPath(locale, product.slug)}>{copy.learnMore}<span aria-hidden="true">↗</span></Link></div></Reveal>
         <Reveal><ProductFigure product={product} index={product.slug === "force-05" ? 6 : 0} locale={locale} /></Reveal>
         <div className="mt-4"><ModelStudio slug={product.slug} locale={locale} /></div>
         <div className="product-catalogue-summary"><div><h3>{product.tagline}</h3><p>{product.description}</p></div><dl>{product.highlights.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></div>

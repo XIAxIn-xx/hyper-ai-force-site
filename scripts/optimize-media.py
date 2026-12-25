@@ -33,5 +33,12 @@ for src in source_images:
 videos = {}
 for key, filename, width in [('heroDesktop','haiforce-hero.mp4',1280),('heroMobile','haiforce-hero.mp4',854),('patrol','field/gravel-web.mp4',854),('caseStudy','glp-robot-inspection.mp4',1280)]:
     src = public/'videos'/filename
+    if key in ('heroDesktop', 'heroMobile'):
+        rate = '1450k' if key == 'heroDesktop' else '780k'
+        videos[key] = encode(src, video_dir/f'{key}.mp4', [
+            '-an', '-vf', f'fps=24,scale={width}:-2:flags=lanczos', '-c:v', 'libx264',
+            '-preset', 'slow', '-threads', '4', '-crf', '27', '-maxrate', rate, '-bufsize', rate,
+            '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart'])
+        continue
     videos[key] = encode(src,video_dir/f'{key}.mp4',['-vf',f"scale='min({width},iw)':-2",'-r','24','-c:v','libx264','-preset','fast','-crf','28' if key == 'patrol' else '26','-maxrate','1200k' if key == 'patrol' else '2400k','-bufsize','2400k' if key == 'patrol' else '4800k','-threads','2','-an','-pix_fmt','yuv420p','-g','48','-movflags','+faststart'])
 with (root/'lib/media.ts').open('a') as f: f.write('export const videos = '+json.dumps(videos,indent=2)+' as const;\n')

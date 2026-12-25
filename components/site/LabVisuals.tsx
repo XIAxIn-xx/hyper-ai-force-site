@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import { Headset, RadioTower } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/lab/AnimatedBeam";
 import { BorderBeam } from "@/components/ui/lab/BorderBeam";
@@ -16,54 +17,9 @@ export function LabField({paused = false}: {paused?: boolean}) {
   </div>;
 }
 
-// The graph is a projection of the current image, never simulated telemetry.
-export function FrameScope({ video, playing, chapter }: {
-  video: RefObject<HTMLVideoElement>; playing: boolean; chapter: number;
-}) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const time = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const movie = video.current;
-    const ctx = canvas.current?.getContext("2d");
-    if (!ctx || !movie) return;
-    const sample = document.createElement("canvas");
-    sample.width = 72;
-    sample.height = 24;
-    const source = sample.getContext("2d", {willReadFrequently:true});
-    if (!source) return;
-    const paint = () => {
-      if (movie.readyState < 2 || !time.current || document.hidden) return;
-      const t = movie.currentTime;
-      time.current.textContent = "00:" + t.toFixed(2).padStart(5,"0");
-      source.drawImage(movie,0,0,72,24);
-      const pixels = source.getImageData(0,0,72,24).data;
-      ctx.clearRect(0,0,288,64);
-      for(let x=0;x<72;x++) {
-        let light = 0;
-        for(let y=0;y<24;y++) {
-          const i = (y*72+x)*4;
-          light += .213*pixels[i]+.715*pixels[i+1]+.072*pixels[i+2];
-        }
-        const height = Math.max(2,light/96);
-        ctx.fillStyle = x/72 < t/movie.duration ? "#ff8b42" : "#c2e8ff";
-        ctx.fillRect(x*4,64-height,2.4,height);
-      }
-    };
-    paint();
-    const id = playing && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.setInterval(paint,100) : undefined;
-    movie.addEventListener("seeked",paint);
-    return () => { clearInterval(id); movie.removeEventListener("seeked",paint); };
-  },[video,playing]);
-  return <div aria-hidden="true" className="frame-scope">
-    <i/><i/><i/><i/>
-    <div className="scope-head"><b/> HAiF &nbsp; / &nbsp; SEQ 0{chapter+1}</div>
-    <div className="scope-plot"><span>Y &nbsp; / &nbsp; <span ref={time}>00:00.00</span></span>
-      <canvas ref={canvas} width={288} height={64}/></div>
-  </div>;
-}
-
 export function SystemFlow({operator}:{operator:string}) {
   const host = useRef<HTMLDivElement>(null);
+  const visible = useInView(host, {margin:"100px"});
   const dog = useRef<HTMLSpanElement>(null);
   const ball = useRef<HTMLSpanElement>(null);
   const rsp = useRef<HTMLSpanElement>(null);
@@ -72,12 +28,14 @@ export function SystemFlow({operator}:{operator:string}) {
     gradientStartColor:"#55c5ff",gradientStopColor:"#eefaff"};
   return <div ref={host} className="system-flow">
     <span ref={dog}>FORCEO1</span><span ref={ball}>FORCEO5</span>
-    <span ref={rsp}><RadioTower size={17}/>RSP<BorderBeam colorFrom="#79d8ff" colorTo="#ff7d34" size={38} duration={4}/></span>
+    <span ref={rsp}><RadioTower size={17}/>RSP{visible && <BorderBeam colorFrom="#79d8ff" colorTo="#ff7d34" size={38} duration={4}/>}</span>
     <span ref={crew}><Headset size={18}/>{operator}</span>
+    {visible && <>
     <AnimatedBeam {...path} fromRef={dog} toRef={rsp} curvature={4}/>
     <AnimatedBeam {...path} fromRef={ball} toRef={rsp} delay={.55} curvature={-4}/>
     <AnimatedBeam {...path} fromRef={rsp} toRef={crew} startYOffset={-6} endYOffset={-6} delay={1.3}/>
     <AnimatedBeam {...path} fromRef={rsp} toRef={crew} startYOffset={6} endYOffset={6} delay={.4} reverse gradientStartColor="#ff7328" gradientStopColor="#ffbc88"/>
+    </>}
   </div>;
 }
 

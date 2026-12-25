@@ -38,7 +38,6 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
                 <article key={item.label} className="titanium-card group relative min-h-[190px] overflow-hidden rounded-xl p-6 transition-colors duration-300">
                   <div className="relative flex items-start justify-between gap-4">
                     <Icon className="h-10 w-10 text-slate-600" />
-                    <span className="font-mono text-xs tracking-[0.2em] text-slate-600">0{index + 1}</span>
                   </div>
                   <h3 className="zh-title zh-card-title relative mt-7 text-xl font-bold text-slate-950">
                     <ZhText>{item.label}</ZhText>

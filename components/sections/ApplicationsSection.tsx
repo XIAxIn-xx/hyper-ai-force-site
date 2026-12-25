@@ -91,9 +91,6 @@ export function ApplicationsSection({ content }: ApplicationsSectionProps) {
                           </div>
                         </div>
                       </div>
-                      <span className={`shrink-0 text-xs font-medium tracking-[0.2em] text-white/50 transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}>
-                        0{index + 1}
-                      </span>
                     </div>
                   </div>
                 </button>
