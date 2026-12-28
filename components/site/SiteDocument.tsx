@@ -4,6 +4,8 @@ import "@/app/globals.css";
 import "@/app/editorial.css";
 import "@/app/visual.css";
 import "@/app/lab.css";
+import "@/app/misans.css";
+import "@/app/typography.css";
 import PageLoading from "@/components/site/PageLoading";
 import { CookiePreferences } from "@/components/site/CookiePreferences";
 import { siteUrl } from "@/lib/site";
@@ -47,6 +49,7 @@ export function SiteDocument({ children, lang }: { children: React.ReactNode; la
   return (
     <html lang={lang}>
       <body className="font-sans antialiased">
+        <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-orange-600 focus:p-3 focus:text-white">{lang === "en" ? "Skip to content" : lang === "zh-CN" ? "跳到正文" : "跳至內容"}</a>
         <PageLoading />{children}<CookiePreferences />
       </body>

@@ -26,7 +26,6 @@ export function Force06Page({ locale }: { locale: Locale }) {
               <div className={styles.vehicleImage}>
                 <Image src={force06Image("platform")} unoptimized priority alt={force06Model} width={1804} height={800} />
               </div>
-              <figcaption><span>{force06Model}</span><span>{copy.caption}</span></figcaption>
               <div className="mt-4"><ModelStudio slug="force-06" locale={locale} /></div>
             </figure>
             <div className={styles.heroCopy}>

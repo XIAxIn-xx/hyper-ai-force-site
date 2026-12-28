@@ -30,7 +30,7 @@ export function CaseStudySection({ content }: CaseStudySectionProps) {
             </p>
             <h2
               id="case-study-title"
-              className="zh-title zh-section-title mt-4 max-w-[600px] !text-[clamp(2.25rem,4vw,3.25rem)] !font-semibold !leading-[1.08] tracking-[-0.025em] text-white"
+              className="zh-title zh-section-title mt-4 max-w-[600px] text-white"
             >
               {caseStudy.title.split("\n").map((line, index) => (
                 <span key={line + "-" + index} className="zh-title-line">

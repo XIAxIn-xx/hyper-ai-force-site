@@ -194,7 +194,7 @@ export function PatrolMap({ locale, snapshot }: PatrolMapProps) {
         <path d="M 352 208 C 378 228 378 360 352 382" />
       </g>
 
-      <g className="rsp-map-labels" fill="var(--text-secondary-dark)" fontFamily="Inter, Arial, sans-serif" fontSize="12" letterSpacing="1.2">
+      <g className="rsp-map-labels" fill="var(--text-secondary-dark)" fontSize="12" letterSpacing="1.2">
         <text x="196" y="196">{mapLabels.warehouse}</text>
         <text x="536" y="197">{mapLabels.utility}</text>
         <text x="816" y="210">{mapLabels.equipment}</text>
@@ -242,7 +242,7 @@ export function PatrolMap({ locale, snapshot }: PatrolMapProps) {
               <circle r="5" fill="var(--bg-dark)" stroke={color} strokeWidth="2" />
               <circle r="2" fill={color} />
               <rect x="-18" y="-31" width="36" height="16" rx="4" fill="var(--surface-dark)" stroke={color} strokeOpacity="0.75" />
-              <text x="0" y="-20" textAnchor="middle" fill="var(--metal-highlight)" fontSize="9" fontFamily="Inter, Arial, sans-serif">
+              <text x="0" y="-20" textAnchor="middle" fill="var(--metal-highlight)" fontSize="9">
                 {point.label}
               </text>
             </g>
@@ -286,7 +286,7 @@ export function PatrolMap({ locale, snapshot }: PatrolMapProps) {
           <g transform="translate(520 232)">
             <rect x="-54" y="-13" width="108" height="26" rx="7" fill="var(--surface-dark)" stroke="var(--metal-highlight)" strokeOpacity="0.55" />
             <circle cx="-39" cy="0" r="3" fill="var(--metal-highlight)" />
-            <text x="-29" y="3.5" fill="var(--text-secondary-dark)" fontSize="10" fontFamily="Inter, Arial, sans-serif" letterSpacing="0.6">
+            <text x="-29" y="3.5" fill="var(--text-secondary-dark)" fontSize="10" letterSpacing="0.6">
               {locale === "en" ? "DATA RETURN" : "数据回传"}
             </text>
           </g>
@@ -294,7 +294,7 @@ export function PatrolMap({ locale, snapshot }: PatrolMapProps) {
             <rect x="-21" y="-11" width="42" height="22" rx="5" fill="var(--surface-steel)" stroke="var(--metal-highlight)" strokeWidth="1.5" />
             <path d="M -12 -2 H 3 M -12 4 H -2" stroke="var(--text-secondary-dark)" strokeWidth="1.5" strokeLinecap="round" />
             <path d="M 7 -5 L 13 0 L 7 5" fill="none" stroke="var(--brand-orange)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="0" y="-17" textAnchor="middle" fill="var(--text-secondary-dark)" fontSize="8" fontFamily="Inter, Arial, sans-serif" letterSpacing="0.8">DATA</text>
+            <text x="0" y="-17" textAnchor="middle" fill="var(--text-secondary-dark)" fontSize="8" letterSpacing="0.8">DATA</text>
           </g>
           <g transform={`translate(${DATA_RETURN_END.x} ${DATA_RETURN_END.y})`}>
             <circle r="10" fill="var(--surface-steel)" stroke="var(--metal-highlight)" strokeWidth="1.5" />
@@ -315,7 +315,7 @@ export function PatrolMap({ locale, snapshot }: PatrolMapProps) {
         <rect x="-18" y="-15" width="44" height="26" rx="5" fill="var(--surface-steel)" stroke="var(--steel-muted)" strokeOpacity="0.8" />
         <path d="M -8 -4 H 16 M -8 3 H 10" stroke="var(--metal-highlight)" strokeWidth="2" strokeLinecap="round" />
         <circle cx="16" cy="-4" r="3" fill="#7de0bd" />
-        <text x="34" y="3" fill="var(--text-secondary-dark)" fontSize="10" fontFamily="Inter, Arial, sans-serif">{mapLabels.home}</text>
+        <text x="34" y="3" fill="var(--text-secondary-dark)" fontSize="10">{mapLabels.home}</text>
       </g>
     </svg>
   );

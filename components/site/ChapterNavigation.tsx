@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import type { Locale } from "@/data/hyper";
 import type { Section } from "@/lib/site";
 import { editorial } from "@/data/editorial";
@@ -23,7 +23,6 @@ export function ChapterNavigation({ locale, section }: { locale: Locale; section
   const words = chapterLabels[locale][section];
   const [active, setActive] = useState(anchors[0]);
   const { scrollYProgress } = useScroll();
-  const reduced = useReducedMotion();
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
@@ -33,5 +32,5 @@ export function ChapterNavigation({ locale, section }: { locale: Locale; section
   }, [section]);
   return <nav className="editorial-chapter-nav" aria-label={editorial[locale].index}><div className="section-shell">
     {anchors.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setActive(id)}>{words[index]}</a>)}
-  </div>{!reduced && <motion.div aria-hidden="true" className="editorial-reading-progress" style={{ scaleX: scrollYProgress }} />}</nav>;
+  </div><motion.div aria-hidden="true" className="editorial-reading-progress" style={{ scaleX: scrollYProgress }} /></nav>;
 }

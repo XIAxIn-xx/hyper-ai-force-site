@@ -229,25 +229,6 @@ body {
   white-space: nowrap;
 }
 
-.zh-page.zh-cn-page {
-  font-family:
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei",
-    "Noto Sans CJK SC",
-    system-ui,
-    sans-serif;
-}
-
-.zh-page.zh-hk-page {
-  font-family:
-    "PingFang TC",
-    "Noto Sans CJK TC",
-    "Microsoft JhengHei",
-    system-ui,
-    sans-serif;
-}
-
 .zh-page .zh-eyebrow {
   font-size: clamp(18px, 1.5vw, 20px);
   letter-spacing: 0;

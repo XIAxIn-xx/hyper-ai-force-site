@@ -1,0 +1,122 @@
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --font-site: Geist, "MiSans", "MiSans TC", sans-serif;
+  --mono: var(--font-site);
+  --type-display: clamp(2.25rem, 5vw, 4.25rem);
+  --type-section: clamp(1.875rem, 3.5vw, 3rem);
+  --type-product: clamp(2rem, 3vw, 2.625rem);
+  --type-subhead: clamp(1.375rem, 2vw, 1.75rem);
+  --type-card: clamp(1.1875rem, 1.6vw, 1.375rem);
+  --type-lead: clamp(1rem, 1.3vw, 1.125rem);
+  --type-body: 1rem;
+  --type-label: .8125rem;
+  --heading-spacing: -.035em;
+  --heading-height: 1.13;
+  --body-height: 1.65;
+  --label-spacing: .08em;
+}
+
+html:lang(zh-HK) {
+  --font-site: Geist, "MiSans TC", "MiSans", sans-serif;
+}
+
+html:lang(zh) {
+  --heading-spacing: 0;
+  --heading-height: 1.28;
+  --body-height: 1.8;
+  --label-spacing: .035em;
+}
+
+body {
+  font-synthesis: none;
+}
+
+body main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.pretty-copy .interior-hero h1,
+.pretty-copy .hero-message h1 {
+  font-size: var(--type-display);
+  font-weight: 600;
+  line-height: var(--heading-height);
+  letter-spacing: var(--heading-spacing);
+}
+
+.pretty-copy .hero-message h1 {
+  max-width: min(100%, 11em);
+}
+
+.pretty-copy :is(.hero-summary, .interior-hero-presentation p, .editorial-intro) {
+  font-size: var(--type-lead);
+  line-height: var(--body-height);
+}
+
+.pretty-copy :is(.editorial-feature, .editorial-selection-heading, .product-editorial-intro, .product-catalogue-heading, .editorial-faq) h2,
+.pretty-copy .zh-section-heading .zh-section-title,
+.pretty-copy h2.zh-title,
+.product-detail-editorial main > section:not(.interior-hero) h2 {
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: var(--heading-height);
+  letter-spacing: var(--heading-spacing);
+}
+
+.pretty-copy :is(.product-benefit-row, .product-catalogue-summary) h3,
+.product-detail-editorial .interior-hero h2 {
+  font-size: var(--type-subhead);
+  line-height: 1.3;
+  letter-spacing: var(--heading-spacing);
+}
+
+.pretty-copy :is(.editorial-chapter h3, .zh-card-title) {
+  font-size: var(--type-card);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pretty-copy :is(.editorial-chapter p, .editorial-faq details > p, .zh-copy) {
+  font-size: var(--type-body);
+  line-height: var(--body-height);
+}
+
+.pretty-copy :is(.signal-label, .interior-hero .text-orange-300, .zh-eyebrow, .editorial-kicker) {
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--label-spacing);
+}
+
+.pretty-copy .editorial-feature-copy h2 {
+  margin-top: 0;
+}
+
+.pretty-copy .interior-route-index {
+  font-size: var(--type-label);
+  justify-content: flex-end;
+}
+
+main dl dd {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .zh-page .hero-message h1 {
+    font-size: min(var(--type-display), 9.8vw);
+  }
+
+  .pretty-copy .interior-hero-presentation h1 {
+    font-size: clamp(1.875rem, 8.8vw, 2.25rem);
+  }
+
+  .hero-message .hero-actions a {
+    font-size: var(--type-label);
+    gap: 8px;
+  }
+}

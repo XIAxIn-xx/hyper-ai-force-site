@@ -66,14 +66,14 @@ export function ApplicationsSection({ content }: ApplicationsSectionProps) {
                     sizes="(max-width: 767px) 100vw, 60vw"
                     className={`object-cover transition duration-700 ease-out ${isSphereScene && isActive ? "!h-[55%] !scale-100 object-bottom" : ""} ${isActive ? "scale-105 brightness-[0.72]" : "brightness-[0.42] group-hover:scale-105 group-hover:brightness-[0.56]"}`}
                   />
-                  <div className={`absolute inset-0 bg-gradient-to-t from-[var(--bg-dark)] via-[var(--bg-dark)]/35 to-[var(--bg-dark)]/5 ${isSphereScene && isActive ? "hidden" : ""}`} />
-                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
+                  <div className={`absolute inset-0 bg-gradient-to-t from-[var(--bg-dark)] ${isSphereScene && isActive ? "from-45% via-[var(--bg-dark)]/80 via-55% to-transparent" : "via-[var(--bg-dark)]/35 to-[var(--bg-dark)]/5"}`} />
+                  <div className={`absolute inset-x-0 bottom-0 p-5 ${isActive ? "md:p-7" : "md:flex md:justify-center md:px-2 md:pb-7"}`}>
                     <div className="flex items-end justify-between gap-4">
-                      <div className="min-w-0">
+                      <div className={isActive ? "min-w-0" : "min-w-0 md:flex md:flex-col md:items-center"}>
                         <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[color-mix(in_srgb,var(--surface-dark)_70%,transparent)] text-orange-200 backdrop-blur-sm">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <h3 className={`applications-card-title zh-title text-white transition-[font-size] duration-500 ${isActive ? "text-2xl font-semibold md:text-3xl" : "text-xl font-semibold"}`}>
+                        <h3 className={`applications-card-title zh-title text-white font-semibold ${isActive ? "text-[length:var(--type-subhead)] transition-[font-size] duration-500" : "text-xl md:text-base md:[writing-mode:vertical-rl] md:whitespace-nowrap"}`}>
                           <ZhText>{item.label}</ZhText>
                         </h3>
                         <div className={`grid transition-[grid-template-rows,opacity,margin] duration-500 ease-out ${isActive ? "mt-3 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0"}`}>

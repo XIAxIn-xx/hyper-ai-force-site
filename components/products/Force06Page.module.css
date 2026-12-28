@@ -32,27 +32,26 @@
   /* Frame the vehicle from the supplied studio render. */
   clip-path: polygon(27.273% 48.000%, 31.929% 42.000%, 32.705% 39.500%, 52.106% 32.750%, 62.971% 32.500%, 68.182% 33.000%, 70.288% 34.500%, 71.286% 37.500%, 71.397% 44.500%, 70.843% 46.250%, 67.627% 48.250%, 67.406% 49.000%, 70.067% 49.500%, 71.619% 50.250%, 72.949% 52.000%, 73.947% 55.250%, 74.501% 59.250%, 74.612% 64.250%, 74.279% 70.250%, 73.503% 74.750%, 72.395% 78.500%, 71.397% 80.500%, 69.845% 81.500%, 67.627% 81.500%, 65.854% 81.000%, 64.523% 79.500%, 63.858% 77.250%, 63.415% 74.000%, 63.082% 69.500%, 63.193% 66.250%, 61.863% 65.500%, 58.315% 68.750%, 58.204% 72.750%, 57.982% 78.250%, 57.539% 84.000%, 56.763% 88.250%, 55.765% 91.000%, 54.767% 92.500%, 53.659% 93.250%, 51.774% 93.500%, 50.111% 92.750%, 48.670% 91.500%, 47.450% 89.250%, 46.452% 85.750%, 45.898% 81.250%, 45.676% 76.250%, 43.681% 76.250%, 40.133% 75.750%, 37.694% 75.000%, 36.918% 74.500%, 36.364% 78.750%, 35.588% 82.250%, 34.368% 85.250%, 32.927% 87.000%, 31.042% 87.500%, 29.379% 87.250%, 27.938% 86.500%, 26.718% 84.500%, 25.942% 81.500%, 25.499% 77.000%, 25.166% 72.000%, 25.277% 67.250%, 25.610% 63.500%, 26.386% 59.250%, 27.494% 56.500%, 28.936% 54.750%, 30.266% 53.750%, 27.273% 50.000%);
 }
-.vehicle figcaption { display: flex; gap: 12px; justify-content: space-between; margin-top: 18px; color: #a8adb3; font-size: 12px; }
 .category { color: #ff865e; font-size: 14px; font-weight: 650; }
-.heroCopy h1 { margin-top: 20px; font-size: clamp(47px, 5.45vw, 90px); font-weight: 750; letter-spacing: -.035em; line-height: 1.05; }
-.tagline { margin-top: 20px; font-size: clamp(21px, 2vw, 32px); font-weight: 720; line-height: 1.28; }
-.description { margin-top: 24px; color: #b9bec4; max-width: 56ch; font-size: 15px; line-height: 1.58; }
+.heroCopy h1 { margin-top: 20px; font-size: var(--type-display); font-weight: 600; letter-spacing: var(--heading-spacing); line-height: 1.05; }
+.tagline { margin-top: 20px; font-size: var(--type-subhead); font-weight: 600; line-height: 1.28; }
+.description { margin-top: 24px; color: #b9bec4; max-width: 56ch; font-size: var(--type-body); line-height: var(--body-height); }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: clamp(28px, 4vw, 66px) 0 24px; }
 .metrics > div { display: flex; flex-direction: column; gap: 9px; }
 .metrics dt { flex: 1; color: #bbc0c6; font-size: 12px; }
-.metrics dd { font-size: clamp(23px, 2.2vw, 38px); font-weight: 750; white-space: nowrap; letter-spacing: -.025em; }
+.metrics dd { font-size: clamp(23px, 2.2vw, 38px); font-weight: 600; white-space: nowrap; letter-spacing: -.025em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: space-between; max-width: 510px; }
 .actions a { display: inline-flex; flex: 1 1 142px; max-width: 214px; min-height: 44px; align-items: center; justify-content: center; gap: 10px; border: 1px solid white; border-radius: 5px; padding: 6px 12px; color: #fff; font-size: 13px; transition: background .2s, color .2s, border .2s; }
 .actions a:first-child { background: var(--force-accent); border-color: var(--force-accent); color: #141414; font-weight: 650; }
 .actions a:first-child:hover { background: #ff865e; border-color: #ff865e; }
 .actions a:last-child:hover { background: white; color: #1b2024; }
 .benefits, .applications, .operation, .specs { padding-block: clamp(50px, 5.3vw, 90px); }
-.page h2 { font-size: clamp(29px, 3vw, 48px); line-height: 1.13; font-weight: 730; letter-spacing: -.035em; }
-.benefits h2 { font-size: clamp(22px, 1.8vw, 28px); font-weight: 540; letter-spacing: -.02em; }
+.page h2 { font-size: var(--type-section); line-height: var(--heading-height); font-weight: 600; letter-spacing: var(--heading-spacing); }
+.benefits h2 { font-size: var(--type-subhead); font-weight: 540; letter-spacing: -.02em; }
 .benefits { padding-bottom: clamp(58px, 8vw, 123px); }
 .benefitsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3.6vw, 58px); margin-top: clamp(26px, 3.8vw, 62px); }
-.page h3 { font-size: clamp(18px, 1.6vw, 25px); font-weight: 720; letter-spacing: -.025em; line-height: 1.25; }
-.benefitsGrid p, .appGrid p, .steps p { margin-top: 16px; font-size: 15px; line-height: 1.55; }
+.page h3 { font-size: var(--type-card); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+.benefitsGrid p, .appGrid p, .steps p { margin-top: 16px; font-size: var(--type-body); line-height: var(--body-height); }
 .applications { background: linear-gradient(125deg, #f4f4f3, #f2f1f6 65%, #edf1f5); }
 .intro { margin-top: 18px; color: var(--force-muted); font-size: 15px; line-height: 1.6; }
 .appGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 30px; margin-top: 38px; }
@@ -95,11 +94,9 @@
   .heroGrid, .benefitsGrid, .specGrid { grid-template-columns: 1fr; row-gap: 30px; }
   .heroGrid { margin-top: 0; }
   .vehicle { max-width: 460px; }
-  .vehicle figcaption { margin-top: 9px; }
   .actions a { max-width: none; }
   .heroCopy h1 { margin-top: 12px; }
   .tagline, .description { margin-top: 13px; }
-  .appGrid p, .steps p { font-size: 14px; }
 }
 @media (max-width: 480px) {
   .appGrid { grid-template-columns: 1fr; }

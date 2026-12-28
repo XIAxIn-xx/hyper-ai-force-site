@@ -47,14 +47,8 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "Arial",
-          "Helvetica",
-          "PingFang SC",
-          "Microsoft YaHei",
-          "sans-serif"
-        ]
+        sans: ["var(--font-site)"],
+        mono: ["var(--font-site)"]
       },
       boxShadow: {
         glow: "0 8px 24px rgb(0 0 0 / 0.16)"

@@ -450,8 +450,8 @@ const content = {
         },
         {
           icon: "Building2",
-          label: sphereStory("zh-cn", "emergency").title,
-          description: sphereStory("zh-cn", "emergency").body,
+          label: sphereStory("zh-hk", "emergency").title,
+          description: sphereStory("zh-hk", "emergency").body,
           keywords: ["远程观察", "现场协调"],
           image: "/images/products/force05-20261109/force-05-emergency.webp",
           imageAlt: "FORCEO5 輔助應急現場評估的場景示意"
@@ -674,8 +674,8 @@ const content = {
         },
         {
           icon: "Building2",
-          label: sphereStory("zh-hk", "emergency").title,
-          description: sphereStory("zh-hk", "emergency").body,
+          label: sphereStory("zh-cn", "emergency").title,
+          description: sphereStory("zh-cn", "emergency").body,
           keywords: ["遠端觀察", "現場協調"],
           image: "/images/products/force05-20261109/force-05-emergency.webp",
           imageAlt: "FORCEO5 辅助应急现场评估的场景示意"

@@ -170,14 +170,6 @@ export function Header({ content, home = false }: HeaderProps) {
             alt="AIForce"
             className="h-11 w-auto object-contain"
           />
-          <span
-            className={cn(
-              "mt-0.5 whitespace-nowrap text-[10px] font-semibold leading-3 tracking-[0.12em]",
-              "text-slate-300"
-            )}
-          >
-            {home ? "AI Force Be With You." : content.hero.slogan}
-          </span>
         </Link>
 
         <nav aria-label={locale === "en" ? "Main navigation" : locale === "zh-cn" ? "主导航" : "主導覽"}

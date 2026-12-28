@@ -22,9 +22,9 @@ import { Reveal } from "@/components/sections/Reveal";
 import styles from "./HomeStory.module.css";
 
 const applicationImages = [
-  { src: "/images/products/force05-20261109/force-05-street.webp", width: 1672, height: 941 },
-  { src: "/images/products/scenes-v2/force-01-factory.webp", width: 1843, height: 853 },
-  { src: "/images/products/scenes-v2/force-01-warehouse.webp", width: 1672, height: 941 },
+  { src: "/images/products/force05-20261109/force-05-street.webp", width: 1671, height: 941 },
+  { src: "/images/products/scenes-v2/force-01-factory.webp", width: 1600, height: 740 },
+  { src: "/images/products/scenes-v2/force-01-warehouse.webp", width: 1600, height: 900 },
   { src: "/images/products/force05-20261109/force-05-solar.webp", width: 1672, height: 941 }
 ];
 const valueIcons = [ShieldCheck, RadioTower, Timer];
@@ -105,7 +105,6 @@ export function HomeStory({ locale }: { locale: Locale }) {
         <div className={styles.technologyGrid}>
           <Reveal><figure className={`${styles.systemFigure} metallic-surface metallic-brushed metallic-edge metallic-hover`}>
             <Image unoptimized src={imageSrc("/images/capabilities/rsp-platform.png")} alt={copy.technology.imageAlt} width={2560} height={1440} sizes="(max-width: 1023px) calc(100vw - 32px), 660px" className={styles.systemImage} />
-            <figcaption>RSP <span aria-hidden="true">/</span> {locale === "en" ? "Hyper AIForce" : "超流智能"}</figcaption>
             <SystemFlow operator={locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"} />
           </figure></Reveal>
           <div className={styles.capabilities}>

@@ -6,7 +6,7 @@
   color:white;
 }
 .signature canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
-.signature h2 { font-family:inherit; font-size:clamp(48px,6.1vw,135px); font-weight:550; line-height:1.06; letter-spacing:-.055em; text-align:center; text-shadow:0 3px 30px #0008; }
+.signature h2 { font-family:inherit; font-size:var(--type-display); font-weight:550; line-height:1.06; letter-spacing:-.035em; text-align:center; text-shadow:0 3px 30px #0008; }
 .signature a { display:inline-flex; gap:24px; align-items:center; border-radius:32px; padding:15px 25px; color:#111929; background:#ff904e; font-size:15px; font-weight:650; }
 .signature a:hover { background:#ffac79; }
 @media(prefers-reduced-motion:no-preference) {
@@ -15,7 +15,6 @@
 }
 @media(max-width:700px) {
   .signature { min-height:455px; gap:26px; }
-  .signature h2 { font-size:clamp(40px,11.5vw,66px); }
   .signature span { display:block; }
   .signature canvas { width:128%; left:-14%; }
 }

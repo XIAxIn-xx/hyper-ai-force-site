@@ -30,14 +30,13 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
   const resource = resourceCopy[locale];
   // Give each route a dedicated lead image; never reuse its editorial image.
   const heroImages: Partial<Record<Section, { src: string; width: number; height: number }>> = {
-    technology: { src: "/images/products/scenes-v2/force-01-factory.webp", width: 1843, height: 853 },
-    solutions: { src: "/images/products/scenes-v2/force-01-station.webp", width: 1846, height: 852 },
+    technology: { src: "/images/products/scenes-v2/force-01-factory.webp", width: 1600, height: 740 },
+    solutions: { src: "/images/products/scenes-v2/force-01-station.webp", width: 1600, height: 738 },
     about: { src: "/images/hyper/cyberport-3-exterior.png", width: 1558, height: 1010 },
-    resources: { src: "/images/products/scenes-v2/force-01-warehouse.webp", width: 1672, height: 941 },
+    resources: { src: "/images/products/scenes-v2/force-01-warehouse.webp", width: 1600, height: 900 },
     contact: { src: "/images/hyper/contact-office.jpg", width: 650, height: 433 },
   };
   const heroImage = heroImages[section];
-  const brandName = locale === "en" ? "HYPER AIFORCE" : "超流智能";
   const related: Section[] = section === "products" ? ["technology", "resources"] : section === "technology" ? ["products", "solutions"] : section === "solutions" ? ["products", "applications"] : section === "applications" ? ["solutions", "collaboration"] : section === "collaboration" ? ["solutions", "about"] : section === "resources" ? ["products", "technology"] : ["products", "solutions"];
   return <div className={`interior-page upgraded-interior route-${section} pretty-copy ${locale === "en" ? "" : `zh-page ${locale}-page`}`}>
     <Header content={content} />
@@ -48,11 +47,10 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
         <div className="section-shell">
           <nav aria-label={locale === "en" ? "Breadcrumb" : locale === "zh-cn" ? "面包屑导航" : "麵包屑導覽"} className="mb-7 flex gap-3 text-sm text-slate-400"><Link href={localizedPath(locale)} className="hover:text-orange-200">{copy.home}</Link><span aria-hidden="true">/</span><span aria-current="page">{copy[section]}</span></nav>
           <div className={`interior-hero-presentation ${heroImage ? "has-media" : ""}`}><div>
-          <p className="text-sm font-semibold tracking-[0.16em] text-orange-300">{brandName}</p>
-          <h1 className="mt-4 text-4xl font-bold md:text-6xl">{copy[section]}</h1>
+          <h1>{copy[section]}</h1>
           {descriptions[locale][section] && <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{descriptions[locale][section]}</p>}
           </div>{heroImage && <div className="interior-hero-image scan-host"><Image unoptimized src={imageSrc(heroImage.src)} alt={copy[section]} width={heroImage.width} height={heroImage.height} sizes="(max-width: 600px) calc(100vw - 32px), 50vw" priority /><ScanLayer /></div>}</div>
-          {!legal && <div className="interior-route-index"><span aria-hidden="true">{brandName}</span><a href="#route-content">{editorial[locale].index}<span aria-hidden="true">↓</span></a></div>}
+          {!legal && <div className="interior-route-index"><a href="#route-content">{editorial[locale].index}<span aria-hidden="true">↓</span></a></div>}
         </div>
       </section>
       {!legal && section !== "products" && <ChapterNavigation locale={locale} section={section} />}
