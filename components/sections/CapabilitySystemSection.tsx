@@ -8,13 +8,13 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 
 import type { HyperContent } from "@/data/hyper";
-import { Reveal } from "@/components/sections/Reveal";
 import { ZhText } from "@/components/ui/ZhText";
 
 type Capability = HyperContent["capabilities"][number];
 
 type CapabilitySystemSectionProps = {
   content: HyperContent;
+  platform?: boolean;
 };
 
 function CapabilityMedia({ item }: { item: Capability }) {
@@ -23,9 +23,7 @@ function CapabilityMedia({ item }: { item: Capability }) {
   return (
     <div
       data-media-key={item.resourceKey}
-      className={`metallic-surface metallic-edge metallic-hover relative overflow-hidden rounded-[var(--card-radius)] ${
-        item.mediaType === "image" ? "aspect-[16/9]" : "aspect-[16/9]"
-      }`}
+      className="relative aspect-video overflow-hidden rounded-[var(--card-radius)] bg-[var(--bg-dark)]"
     >
       {item.mediaType === "image" && mediaImage ? (
         <Image unoptimized
@@ -52,39 +50,24 @@ function CapabilityMedia({ item }: { item: Capability }) {
           label={item.mediaAlt} className="absolute inset-0 h-full w-full object-cover" />
       ) : null}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-dark)]/85 via-transparent to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-12 flex flex-wrap items-end justify-between gap-3 p-5">
-        <p className="text-xs font-medium tracking-[0.08em] text-white/75">
-          <ZhText>{item.mediaNote}</ZhText>
-        </p>
-        {item.mediaSlots.length ? (
-          <div className="flex flex-wrap justify-end gap-2">
-            {item.mediaSlots.map((slot) => (
-              <span key={slot} className="border border-white/20 bg-[color-mix(in_srgb,var(--surface-dark)_75%,transparent)] px-2.5 py-1 text-[11px] text-white/75 backdrop-blur-sm">
-                <ZhText>{slot}</ZhText>
-              </span>
-            ))}
-          </div>
-        ) : null}
-      </div>
     </div>
   );
 }
 
-export function CapabilitySystemSection({ content }: CapabilitySystemSectionProps) {
-  const { capabilities } = content;
+export function CapabilitySystemSection({ content, platform = false }: CapabilitySystemSectionProps) {
+  const capabilities = content.capabilities.filter(item => (item.resourceKey === "media.rspPlatform") === platform);
 
   return (
-    <section id="technology" className="bg-[var(--bg-dark)] text-white">
+    <section id={platform ? "rsp" : "technology"}>
       <div>
-        {capabilities.map((item, index) => {
+        {capabilities.map(item => {
           const mediaLeft = item.layout === "media-left";
-          const sectionBackground = index % 2 === 0 ? "titanium-section" : "interior-hero";
+
 
           return (
-            <article id={`capability-${item.number}`} key={item.number} className={`scroll-mt-28 border-t border-white/10 ${sectionBackground}`}>
-              <div className="section-shell grid gap-x-14 py-16 lg:min-h-[600px] lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-center lg:py-24">
-                <header className={`${index % 2 === 0 ? "light-copy" : ""} order-1 lg:row-start-1 ${mediaLeft ? "lg:col-start-2" : "lg:col-start-1"}`}>
+            <article id={`capability-${item.number}`} key={item.number} className="titanium-section scroll-mt-28">
+              <div className="section-shell grid gap-x-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-center">
+                <header className={`light-copy order-1 lg:row-start-1 ${mediaLeft ? "lg:col-start-2" : "lg:col-start-1"}`}>
                   <p className="zh-eyebrow mt-0 text-base font-semibold text-slate-300">
                     <ZhText>{item.label}</ZhText>
                   </p>
@@ -95,9 +78,10 @@ export function CapabilitySystemSection({ content }: CapabilitySystemSectionProp
 
                 <div className={`order-2 mt-9 lg:row-start-1 lg:row-span-2 lg:mt-0 ${mediaLeft ? "lg:col-start-1" : "lg:col-start-2"}`}>
                   <CapabilityMedia item={item} />
+                  <p className="mt-3 text-sm text-slate-600">{[item.mediaNote, ...item.mediaSlots].join(" · ")}</p>
                 </div>
 
-                <div className={`${index % 2 === 0 ? "light-copy" : ""} order-3 mt-8 lg:row-start-2 lg:mt-8 lg:self-start ${mediaLeft ? "lg:col-start-2" : "lg:col-start-1"}`}>
+                <div className={`light-copy order-3 mt-8 lg:row-start-2 lg:mt-8 lg:self-start ${mediaLeft ? "lg:col-start-2" : "lg:col-start-1"}`}>
                   <p className="zh-copy max-w-xl text-base leading-8 text-slate-300">
                     <ZhText>{item.description}</ZhText>
                   </p>

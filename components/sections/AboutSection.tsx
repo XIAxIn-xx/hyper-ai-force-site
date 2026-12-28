@@ -14,7 +14,7 @@ export function AboutSection({ content }: AboutSectionProps) {
 
   return (
     <section id="about" className="titanium-section light-copy py-16 md:py-20">
-      <div className="section-shell grid gap-10 lg:grid-cols-[46fr_54fr] lg:items-stretch lg:gap-12">
+      <div className="section-shell grid gap-10 lg:grid-cols-[46fr_54fr] lg:items-center lg:gap-12">
         <Reveal>
           <div className="metallic-edge relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[var(--card-radius)] border border-white/10 shadow-[0_18px_42px_rgba(0,0,0,0.28)]">
             <Image unoptimized
@@ -31,7 +31,7 @@ export function AboutSection({ content }: AboutSectionProps) {
           <p className="zh-eyebrow text-sm font-semibold uppercase tracking-[0.22em] text-orange-600">
             <ZhText>{content.about.eyebrow}</ZhText>
           </p>
-          <h2 className="zh-title zh-section-title mt-4 text-3xl font-bold tracking-normal text-slate-50 md:text-5xl xl:w-[calc(100%+32px)] xl:max-w-none">
+          <h2 className="zh-title zh-section-title mt-4 text-3xl font-bold tracking-normal text-slate-50 md:text-5xl">
             {content.about.title.split("\n").map((line, index) => (
               <span key={line + "-" + index} className="zh-title-line">
                 <ZhText>{line}</ZhText>

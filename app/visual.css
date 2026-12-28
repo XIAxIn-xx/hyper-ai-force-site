@@ -202,16 +202,8 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
 
 .product-editorial-nav { flex-wrap:wrap; gap:12px 26px; }
 .product-editorial-nav a { gap:12px; }
-.model-thumb { width:76px; margin:8px 16px 8px 0; overflow:hidden; border-radius:5px; }
-.model-thumb img { width:100%; height:48px; object-fit:cover; }
 @media (prefers-reduced-motion:no-preference) {
   .hero-message h1 { animation:none; }
-  [data-products-nav] [id$="submenu"] { animation:rise-in .32s cubic-bezier(.2,.8,.2,1); }
-  [data-products-nav] a:has(.model-thumb) { animation:rise-in .4s backwards; }
-  [data-products-nav] a:nth-child(2) { animation-delay:.05s; }
-  [data-products-nav] a:nth-child(3) { animation-delay:.1s; }
-  .model-thumb img,.hero-actions svg,.editorial-link span { transition:transform .45s cubic-bezier(.2,.8,.2,1); }
-  a:hover .model-thumb img { transform:scale(1.14); }
   .hero-actions a:hover svg { transform:translateX(5px); }
   .editorial-link:hover span { transform:translate(3px,-3px); }
   .editorial-chapter::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s; background:radial-gradient(290px at var(--glow-x) var(--glow-y),#ff872422,transparent); }
@@ -224,3 +216,62 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
 @media(prefers-reduced-motion:reduce) {
   [data-reveal] { transition:none !important; }
 }
+
+:root { --section-space: clamp(48px, 6vw, 92px); }
+.studio-frame {
+  width: 100%;
+  min-height: 0;
+  contain: size;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(ellipse at 50% 65%, #fff, #e1e7ec);
+  border-radius: var(--card-radius);
+}
+.studio-frame > img { width: 76%; height: 76%; object-fit: contain; min-height: 0; }
+.studio-frame > * { filter: drop-shadow(0 12px 8px #192a391c); }
+.studio-frame .studio-vehicle { width: 85%; }
+.studio-vehicle { position: relative; aspect-ratio: 1.64; overflow: hidden; }
+.studio-vehicle img {
+  position: absolute;
+  width: 200%; max-width: none; height: auto;
+  left: -50%; top: -41%;
+  /* Frame the vehicle from the supplied studio render. */
+  clip-path: polygon(27.273% 48.000%, 31.929% 42.000%, 32.705% 39.500%, 52.106% 32.750%, 62.971% 32.500%, 68.182% 33.000%, 70.288% 34.500%, 71.286% 37.500%, 71.397% 44.500%, 70.843% 46.250%, 67.627% 48.250%, 67.406% 49.000%, 70.067% 49.500%, 71.619% 50.250%, 72.949% 52.000%, 73.947% 55.250%, 74.501% 59.250%, 74.612% 64.250%, 74.279% 70.250%, 73.503% 74.750%, 72.395% 78.500%, 71.397% 80.500%, 69.845% 81.500%, 67.627% 81.500%, 65.854% 81.000%, 64.523% 79.500%, 63.858% 77.250%, 63.415% 74.000%, 63.082% 69.500%, 63.193% 66.250%, 61.863% 65.500%, 58.315% 68.750%, 58.204% 72.750%, 57.982% 78.250%, 57.539% 84.000%, 56.763% 88.250%, 55.765% 91.000%, 54.767% 92.500%, 53.659% 93.250%, 51.774% 93.500%, 50.111% 92.750%, 48.670% 91.500%, 47.450% 89.250%, 46.452% 85.750%, 45.898% 81.250%, 45.676% 76.250%, 43.681% 76.250%, 40.133% 75.750%, 37.694% 75.000%, 36.918% 74.500%, 36.364% 78.750%, 35.588% 82.250%, 34.368% 85.250%, 32.927% 87.000%, 31.042% 87.500%, 29.379% 87.250%, 27.938% 86.500%, 26.718% 84.500%, 25.942% 81.500%, 25.499% 77.000%, 25.166% 72.000%, 25.277% 67.250%, 25.610% 63.500%, 26.386% 59.250%, 27.494% 56.500%, 28.936% 54.750%, 30.266% 53.750%, 27.273% 50.000%);
+}
+
+.lineup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2.4vw,40px); }
+.lineup article { display: flex; flex-direction: column; scroll-margin-top: 96px; }
+.lineup .editorial-kicker { margin-top: 24px; }
+.lineup h3 { font-size: var(--type-product); font-weight: 600; letter-spacing: var(--heading-spacing); margin: 6px 0 12px; }
+.lineup p:not(.editorial-kicker), .section-summary p { color: var(--text-secondary-light); line-height: var(--body-height); }
+.lineup dl { margin-top: auto; padding-top: 22px; }
+.lineup dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-light); font-size: 14px; }
+.lineup dd { white-space: nowrap; font-weight: 600; }
+.lineup-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 24px; }
+.lineup dl + .lineup-actions { margin-top: 0; }
+.lineup-actions a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 44px; font-weight: 600; color: var(--brand-link-light); }
+.lineup-actions a:hover { text-decoration: underline; }
+.product-detail-editorial { background: var(--bg-light); color: var(--text-primary-light); }
+.product-detail-editorial main > section:not(.interior-hero),
+.route-content :is(.titanium-section:not(#contact), .editorial-faq, .editorial-assessment),
+.section-summary { padding-block: var(--section-space); background: var(--bg-light); border-top: 1px solid var(--border-light); }
+.section-summary h2 { font-size: var(--type-section); font-weight: 600; letter-spacing: var(--heading-spacing); line-height: var(--heading-height); }
+.section-summary h3 { font-size: var(--type-card); font-weight: 600; line-height: 1.35; }
+.section-summary p { margin-top: 12px; }
+.product-detail-editorial .product-editorial-image { animation: none; }
+@media (max-width: 1000px) {
+  .lineup { grid-template-columns: 1fr; gap: 40px; }
+  .lineup article { display: grid; grid-template-columns: 42% 1fr; column-gap: 28px; align-content: start; }
+  .lineup .studio-frame { grid-row: 1 / span 7; align-self: center; }
+  .lineup .editorial-kicker { margin-top: 0; }
+}
+@media (max-width: 680px) {
+  .lineup article { display: flex; }
+  .lineup .editorial-kicker { margin-top: 20px; }
+}
+.product-detail-editorial .product-editorial-image img { aspect-ratio: 16 / 9; object-fit: cover; }
+.product-detail-editorial .sphere-scene-copy p { font-size: var(--type-body); line-height: var(--body-height); }
+.product-detail-editorial #specifications .titanium-card { background: white; border-radius: var(--card-radius); box-shadow: none; }
+.product-detail-editorial #specifications .titanium-card h2 { font-size: var(--type-card); }

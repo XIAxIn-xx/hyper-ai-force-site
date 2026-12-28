@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { labels, localeFromPath, localizedPath } from "@/lib/site";
-import { ArrowUpRight, ChevronDown, Globe2, Menu, X } from "lucide-react";
+import { ChevronDown, Globe2, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -28,16 +27,20 @@ export function Header({ content, home = false }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const homeHref =
     content.lang === "zh-HK" ? "/zh-hk" : content.lang === "zh-CN" ? "/zh-cn" : "/";
   const pathname = usePathname();
   const locale = localeFromPath(pathname);
   const currentPage = pathname.replace(/^\/zh-(cn|hk)(?=\/|$)/, "").replace(/^\//, "");
-  const nav = ["home", "products", "technology", "solutions", "applications", "collaboration", "about"].map(key => ({
-    key,
-    href: localizedPath(locale, key === "home" ? "" : key),
-    label: labels[locale][key as keyof typeof labels.en]
+  const copy = labels[locale];
+  const menus: Record<string, { href: string; label: string }[]> = {
+    products: productSlugs.map(slug => ({ href: productPath(locale, slug), label: productModels[slug] })),
+    solutions: [{ href: localizedPath(locale, "applications"), label: copy.applications }],
+    about: [{ href: localizedPath(locale, "collaboration"), label: copy.collaboration }]
+  };
+  const nav = (["products", "technology", "solutions", "resources", "about"] as const).map(key => ({
+    key, href: localizedPath(locale, key), label: copy[key], children: menus[key]
   }));
   const languageButtonLabel =
     content.lang === "en" ? "Language" : content.lang === "zh-HK" ? "語言" : "语言";
@@ -57,7 +60,11 @@ export function Header({ content, home = false }: HeaderProps) {
         <a
           key={item.lang}
           href={localizedPath(item.lang === "en" ? "en" : item.lang === "zh-CN" ? "zh-cn" : "zh-hk", currentPage)}
-          onClick={() => setLanguageOpen(false)}
+          onClick={event => {
+            event.currentTarget.search = window.location.search;
+            event.currentTarget.hash = window.location.hash;
+            setLanguageOpen(false);
+          }}
           className={cn(
             "flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors",
               content.lang === item.lang
@@ -76,7 +83,7 @@ export function Header({ content, home = false }: HeaderProps) {
       type="button"
       aria-label={languageButtonLabel}
       aria-expanded={languageOpen}
-      onClick={() => { setLanguageOpen((value) => !value); setProductsOpen(false); }}
+      onClick={() => { setLanguageOpen((value) => !value); setOpenMenu(null); }}
       className={cn(
         "inline-flex h-11 items-center gap-2 rounded-md border px-3 transition-colors",
         scrolled || open || languageOpen
@@ -90,66 +97,65 @@ export function Header({ content, home = false }: HeaderProps) {
   );
 
   useEffect(() => {
-    setOpen(false); setLanguageOpen(false); setProductsOpen(false);
+    setOpen(false); setLanguageOpen(false); setOpenMenu(null);
   }, [pathname]);
   useEffect(() => {
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); setLanguageOpen(false); setProductsOpen(false); } };
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); setLanguageOpen(false); setOpenMenu(null); } };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
 
   useEffect(() => {
-    const closeProducts = (event: PointerEvent) => {
+    const closeMenus = (event: PointerEvent) => {
       if (!(event.target instanceof Element)) return;
-      if (!event.target.closest("[data-products-nav]")) setProductsOpen(false);
+      if (!event.target.closest("[data-site-menu]")) setOpenMenu(null);
       if (!event.target.closest("[data-language-nav]")) setLanguageOpen(false);
       if (!event.target.closest(".site-header")) setOpen(false);
     };
-    document.addEventListener("pointerdown", closeProducts);
-    return () => document.removeEventListener("pointerdown", closeProducts);
+    document.addEventListener("pointerdown", closeMenus);
+    return () => document.removeEventListener("pointerdown", closeMenus);
   }, []);
 
-  const productNav = (item: (typeof nav)[number], mobile = false) => {
-    const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-    const submenuId = mobile ? "mobile-products-submenu" : "desktop-products-submenu";
-    return <div key={item.href} data-products-nav className={mobile ? "" : "relative"}
-      onMouseLeave={mobile ? undefined : () => setProductsOpen(false)}
-      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setProductsOpen(false); }}
+  const groupedNav = (item: (typeof nav)[number], mobile = false) => {
+    const active = pathname === item.href || item.children.some(child => child.href === pathname);
+    const expanded = openMenu === item.key;
+    const submenuId = `${mobile ? "mobile" : "desktop"}-${item.key}-submenu`;
+    return <div key={item.href} data-site-menu className={mobile ? "" : "relative"}
+      onMouseLeave={mobile ? undefined : () => setOpenMenu(null)}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null); }}
       onKeyDown={event => {
         if (event.key === "Escape") {
           event.stopPropagation();
-          setProductsOpen(false);
+          setOpenMenu(null);
           event.currentTarget.querySelector("button")?.focus();
         }
       }}>
       <div className={cn("flex items-center", mobile ? "justify-between" : "gap-1", active && "text-brand")}>
         <Link prefetch={false} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-          onMouseEnter={mobile ? undefined : () => { setProductsOpen(true); setLanguageOpen(false); }}
-          onClick={() => { setOpen(false); setProductsOpen(false); }}
+          onMouseEnter={mobile ? undefined : () => { setOpenMenu(item.key); setLanguageOpen(false); }}
+          onClick={() => { setOpen(false); setOpenMenu(null); }}
           className={cn("hover:text-brand", mobile ? "flex-1 rounded-md px-2 py-2" : "py-3", content.lang !== "en" && "zh-nav font-medium tracking-normal")}>
           {item.label}
         </Link>
-        <button type="button" aria-expanded={productsOpen} aria-controls={submenuId}
-          aria-label={locale === "en" ? "Products submenu" : locale === "zh-cn" ? "产品子菜单" : "產品子選單"}
-          onClick={() => { setProductsOpen(value => !value); setLanguageOpen(false); }}
+        <button type="button" aria-expanded={expanded} aria-controls={submenuId}
+          aria-label={item.label + (locale === "en" ? " submenu" : locale === "zh-cn" ? "子菜单" : "子選單")}
+          onClick={() => { setOpenMenu(expanded ? null : item.key); setLanguageOpen(false); }}
           className="inline-flex h-11 w-8 items-center justify-center rounded-md hover:bg-white/10 hover:text-brand">
-          <ChevronDown aria-hidden="true" className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", productsOpen && "rotate-180")} />
+          <ChevronDown aria-hidden="true" className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", expanded && "rotate-180")} />
         </button>
       </div>
-      {productsOpen && <div id={submenuId} className={cn(
-        mobile ? "ml-2 mt-1 border-l border-white/15 pl-3" : "metallic-surface metallic-edge absolute left-0 top-full w-72 whitespace-nowrap rounded-lg p-1.5 shadow-xl"
+      {expanded && <div id={submenuId} className={cn(
+        mobile ? "ml-2 mt-1 border-l border-white/15 pl-3" : "bg-[var(--surface-dark)] absolute left-0 top-full w-52 whitespace-nowrap rounded-lg p-1.5 shadow-xl"
       )}>
-        {productSlugs.map(slug => {
-          const href = productPath(locale, slug);
-          return <Link prefetch={false} key={slug} href={href} aria-current={pathname === href ? "page" : undefined}
-            onClick={() => { setOpen(false); setProductsOpen(false); }}
-            className={cn("flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-brand", pathname === href ? "text-brand" : "text-slate-300")}>
-            <span className="model-thumb">
-              <Image alt="" width={84} height={52} unoptimized src={slug === "force-01" ? "/images/products/scenes-v2/force-01-villa.webp" : slug === "force-05" ? "/images/products/force05-20261109/force-05-parking.webp" : "/images/products/force-06/cargo.webp"} />
-            </span>
-            {productModels[slug]}<ArrowUpRight className="ml-auto" size={15} aria-hidden="true" />
-          </Link>;
-        })}
+        {item.children.map(child => (
+          <Link prefetch={false} key={child.href} href={child.href}
+            aria-current={pathname === child.href ? "page" : undefined}
+            onClick={() => { setOpen(false); setOpenMenu(null); }}
+            className={cn("flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-brand",
+              pathname === child.href ? "text-brand" : "text-slate-300")}>
+            {child.label}
+          </Link>
+        ))}
       </div>}
     </div>;
   };
@@ -178,7 +184,7 @@ export function Header({ content, home = false }: HeaderProps) {
             "text-slate-300"
           )}
         >
-          {nav.map((item) => item.key === "products" ? productNav(item) : (
+          {nav.map((item) => item.children ? groupedNav(item) : (
             <Link
               prefetch={false}
               key={item.href}
@@ -219,7 +225,7 @@ export function Header({ content, home = false }: HeaderProps) {
             aria-controls="mobile-navigation"
             onClick={() => {
               setOpen((value) => !value);
-              setProductsOpen(!open && currentPage.startsWith("products/"));
+              setOpenMenu(open ? null : nav.find(item => item.children?.some(child => child.href === pathname))?.key ?? null);
               setLanguageOpen(false);
             }}
           >
@@ -233,7 +239,7 @@ export function Header({ content, home = false }: HeaderProps) {
       {open ? (
         <div id="mobile-navigation" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-[color-mix(in_srgb,var(--bg-dark)_95%,transparent)] shadow-[0_18px_36px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:hidden">
           <div className="section-shell flex flex-col gap-4 py-5 text-sm text-slate-300">
-            {nav.map((item) => item.key === "products" ? productNav(item, true) : (
+            {nav.map((item) => item.children ? groupedNav(item, true) : (
               <Link
                 prefetch={false}
                 key={item.href}

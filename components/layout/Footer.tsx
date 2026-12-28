@@ -34,9 +34,12 @@ export function Footer({ content, contactSummary }: FooterProps) {
       </div>}
       <div className="section-shell mt-7 border-t border-white/10 pt-5">
         <nav aria-label={content.lang === "en" ? "Footer navigation" : content.lang === "zh-CN" ? "页脚导航" : "頁尾導覽"} className="flex flex-wrap items-center gap-x-6 gap-y-1">
-          {(["resources", "contact", ...legalSections] as const).map(section => <Link key={section} href={localizedPath(locale, section)} className="inline-flex min-h-11 items-center text-sm text-slate-400 hover:text-orange-200">{copy[section]}</Link>)}
-          <PreferencesButton>{copy.preferences}</PreferencesButton>
+          {(["products", "technology", "solutions", "applications", "collaboration", "resources", "about", "contact"] as const).map(section => <Link key={section} href={localizedPath(locale, section)} className="inline-flex min-h-11 items-center text-sm text-slate-400 hover:text-orange-200">{copy[section]}</Link>)}
         </nav>
+      <div className="flex flex-wrap items-center gap-x-6 border-t border-white/10 mt-4 pt-4">
+        {legalSections.map(section => <Link key={section} href={localizedPath(locale, section)} className="inline-flex min-h-11 items-center text-sm text-slate-400 hover:text-orange-200">{copy[section]}</Link>)}
+        <PreferencesButton>{copy.preferences}</PreferencesButton>
+        </div>
         {isChinese && <p className="mt-3 text-xs text-slate-400">
           {locale === "zh-hk" ? "本網站使用小米 MiSans 字體" : "本网站使用小米 MiSans 字体"}
         </p>}

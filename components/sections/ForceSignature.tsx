@@ -91,7 +91,7 @@ export function ForceSignature({href,cta}:{href:string;cta:string}) {
       reduced.removeEventListener("change",sync);
     };
   },[]);
-  return <section className={styles.signature} aria-labelledby="force-signature">
+  return <section id="home-cooperation" className={styles.signature} aria-labelledby="force-signature">
     <canvas ref={ref} aria-hidden="true"/>
     <h2 id="force-signature" lang="en">AI Force <span>Be With You</span></h2>
     <Link prefetch={false} href={href} data-analytics-event="inquiry_click">{cta}<ArrowUpRight aria-hidden="true" size={18}/></Link>

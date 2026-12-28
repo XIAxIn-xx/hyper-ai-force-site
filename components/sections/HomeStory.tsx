@@ -1,33 +1,15 @@
 import { ForceSignature } from "./ForceSignature";
-import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
-import { SpecDiagram } from "@/components/site/SpecDiagram";
-import { InstrumentReadout, SystemFlow } from "@/components/site/LabVisuals";
-import { GlowingEffect } from "@/components/ui/lab/GlowingEffect";
-import { HomeRail } from "./HomeRail";
-import { force06Image, getForce06 } from "@/data/force06";
-import { ModelStudio } from "@/components/products/ModelStudio";
-import { ScanLayer } from "@/components/site/ScanLayer";
 import { SceneSwitcher } from "./SceneSwitcher";
+import { ProductLineup } from "./ProductsSection";
 import { sphereStory } from "@/data/sphereScenes";
-import { imageSrc, videos } from "@/lib/media";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, RadioTower, Timer } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/data/hyper";
-import { homeCopy, productPortfolioNames } from "@/data/home";
-import { getProducts, productPath } from "@/data/products";
+import { homeCopy } from "@/data/home";
 import { localizedPath } from "@/lib/site";
-import { BackgroundVideo } from "@/components/site/BackgroundVideo";
-import { Reveal } from "@/components/sections/Reveal";
+import { Reveal } from "./Reveal";
 import styles from "./HomeStory.module.css";
-
-const applicationImages = [
-  { src: "/images/products/force05-20261109/force-05-street.webp", width: 1671, height: 941 },
-  { src: "/images/products/scenes-v2/force-01-factory.webp", width: 1600, height: 740 },
-  { src: "/images/products/scenes-v2/force-01-warehouse.webp", width: 1600, height: 900 },
-  { src: "/images/products/force05-20261109/force-05-solar.webp", width: 1672, height: 941 }
-];
-const valueIcons = [ShieldCheck, RadioTower, Timer];
 
 function SectionIntro({ eyebrow, title, body }: { eyebrow: string; title: string; body: string }) {
   return <Reveal className={styles.intro}>
@@ -38,122 +20,40 @@ function SectionIntro({ eyebrow, title, body }: { eyebrow: string; title: string
 
 export function HomeStory({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
-  const cargo = getForce06(locale);
-  const products = [...getProducts(locale).items.map(product => ({
-    slug: product.slug, values: product.highlights.map(({ value }) => value),
-    view: { ...product.views[product.slug === "force-05" ? 3 : 0],
-      src: product.slug === "force-05" ? "/images/home/force-05-parking.webp" : "/images/home/force-01-villa.webp" }
-  })), {
-    slug: "force-06" as const, values: cargo.highlights.map(([, value]) => value),
-    view: { src: force06Image("cargo"), width: 768, height: 512, label: cargo.applications[3][0] }
-  }];
+  const scenes = [
+    { ...sphereStory(locale, "street"), src: "/images/products/force05-20261109/force-05-street.webp", width: 1671, height: 941 },
+    { ...copy.applications.items[1], src: "/images/products/scenes-v2/force-01-factory.webp", width: 1600, height: 740 },
+    { ...sphereStory(locale, "solar"), src: "/images/products/force05-20261109/force-05-solar.webp", width: 1672, height: 941 }
+  ];
   const casePath = `${localizedPath(locale, "applications")}#case-study`;
   const contactPath = localizedPath(locale, "contact");
 
   return <div className={styles.home}>
-    <HomeRail top={locale === "en" ? "Back to top" : locale === "zh-cn" ? "回到顶部" : "回到頂部"}
-      chapters={(["products","applications","technology","value","field","cooperation"] as const).map(key => [key, copy[key].eyebrow])} />
-    <section id="home-products" aria-labelledby="home-products-title" className={`${styles.section} ${styles.light}`}>
-      <AuroraBackground tone="pearl" />
+    <section id="home-products" className={styles.section}>
       <div className="section-shell">
-        <Reveal className={styles.intro}>
-          <div><p className={styles.eyebrow}>{copy.products.eyebrow}</p><h2 id="home-products-title" className={styles.heading}>{copy.products.title}</h2></div>
-          <p className={styles.support}>{copy.products.body}</p>
-        </Reveal>
-        <div className={styles.productGrid}>
-          {products.map(({ slug, values, view }, index) => {
-            const product = copy.products.items[slug];
-            const name = productPortfolioNames[slug];
-            const launchLabel = slug === "force-06" ? copy.products.galleryButton : copy.products.modelButton;
-            return <Reveal key={slug} delay={0.08 + index * 0.08} className={styles.product}>
-              <article>
-              <Link href={productPath(locale, slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
-                <Image unoptimized src={view.src} alt={`${name} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
-                <ScanLayer index={index} />
-
-                {slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
-              </Link>
-              <div className={styles.productDetails}>
-                <p className={styles.category}>{product.category}</p>
-                <div className="instrument-heading"><h3 className={styles.productName}>{name}</h3><SpecDiagram slug={slug}/></div>
-                <p className={styles.body}>{product.body}</p>
-                <InstrumentReadout items={values.map((value, i) => ({ value, label: product.metrics[i] }))} />
-                <div className={styles.productActions}><ModelStudio slug={slug} locale={locale} launchLabel={launchLabel} displayName={name} /><Link href={productPath(locale, slug)} className={styles.textLink}>{product.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
-              </div>
-              </article>
-            </Reveal>;
-          })}
-        </div>
+        <SectionIntro {...copy.products} />
+        <ProductLineup locale={locale} home />
       </div>
     </section>
-
-    <section id="home-applications" className={`${styles.section} ${styles.paper}`}>
+    <section id="home-applications" className={styles.section}>
       <div className="section-shell">
         <SectionIntro {...copy.applications} />
-        <SceneSwitcher scenes={copy.applications.items.map((base, index) => {
-          const item = index === 0 ? sphereStory(locale, "street") : index === 3 ? sphereStory(locale, "solar") : base;
-          return { title: item.title, body: item.body, ...applicationImages[index] };
-        })} />
-        <Link href={localizedPath(locale, "applications")} className={`${styles.textLink} ${styles.sectionLink}`}>{copy.applications.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <SceneSwitcher scenes={scenes} />
+        <Link href={localizedPath(locale, "applications")} className={styles.textLink}>{copy.applications.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
       </div>
     </section>
-
-    <section id="home-technology" className={`${styles.section} ${styles.dark} ${styles.techGrid}`}>
-      <AuroraBackground tone="dusk" />
-      <div className="section-shell">
-        <SectionIntro {...copy.technology} />
-        <div className={styles.technologyGrid}>
-          <Reveal><figure className={`${styles.systemFigure} metallic-surface metallic-brushed metallic-edge metallic-hover`}>
-            <Image unoptimized src={imageSrc("/images/capabilities/rsp-platform.png")} alt={copy.technology.imageAlt} width={2560} height={1440} sizes="(max-width: 1023px) calc(100vw - 32px), 660px" className={styles.systemImage} />
-            <SystemFlow operator={locale === "en" ? "Operator" : locale === "zh-cn" ? "操作人员" : "操作人員"} />
-          </figure></Reveal>
-          <div className={styles.capabilities}>
-            {copy.technology.items.map((item, index) => <Reveal key={item.title} delay={0.08 + index * 0.07}><article><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}
-          </div>
-        </div>
-        <div className={styles.technologyFooter}><p>{copy.technology.note}</p><div className={styles.linkRow}><Link href={localizedPath(locale, "technology")} className={styles.textLink}>{copy.technology.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link><Link href={localizedPath(locale, "solutions")} className={styles.textLink}>{copy.technology.solutions}<ArrowUpRight size={18} aria-hidden="true" /></Link></div></div>
-      </div>
-    </section>
-
-    <section id="home-value" className={`${styles.section} ${styles.light}`}>
-      <AuroraBackground tone="polar" />
-      <div className="section-shell">
-        <SectionIntro {...copy.value} />
-        <div className={styles.valueGrid}>
-          {copy.value.items.map((item, index) => {
-            const Icon = valueIcons[index];
-            return <Reveal key={item.label} delay={0.06 + index * 0.08} className={styles.value}>
-              <article>
-              <GlowingEffect spread={48} proximity={65} inactiveZone={.05} />
-              <div className={styles.valueLabel}><span>{item.label}</span><Icon size={26} strokeWidth={1.5} aria-hidden="true" /></div>
-              <h3>{item.title}</h3><p>{item.body}</p>
-              </article>
-            </Reveal>;
-          })}
+    <section id="home-field" className={styles.section}>
+      <div className={`section-shell ${styles.caseGrid}`}>
+        <Image unoptimized src="/images/generated/glp-case-study-a-poster-20261123.jpg" alt={copy.field.imageAlt}
+          width={1920} height={1080} className={styles.caseImage} />
+        <div>
+          <p className={styles.eyebrow}>{copy.field.eyebrow}</p>
+          <h2 className={styles.heading}>{copy.field.name}</h2>
+          <p className={styles.support}>{copy.field.description}</p>
+          <Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>
-
-    <section id="home-field" className={`${styles.section} ${styles.paper}`}>
-      <div className="section-shell">
-        <SectionIntro {...copy.field} />
-        <div className={styles.caseGrid}>
-          <Reveal className={styles.caseImage}>
-            <BackgroundVideo src={videos.glpField} poster="/images/generated/glp-case-study-a-poster-20261123.jpg" label={copy.field.imageAlt} className={styles.caseVideo} />
-          </Reveal>
-          <Reveal delay={0.1}><article className={styles.caseCopy}><p className={styles.eyebrow}>Global Logistic Properties</p><h3>{copy.field.name}</h3><p>{copy.field.description}</p><p className={styles.outcome}>{copy.field.outcome}</p><Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></article></Reveal>
-        </div>
-      </div>
-    </section>
-
-    <section id="home-cooperation" className={`${styles.section} ${styles.cooperation}`}>
-      <AuroraBackground tone="dusk" />
-      <div className={`section-shell metallic-surface metallic-edge metallic-hover ${styles.cooperationPanel}`}>
-        <SectionIntro {...copy.cooperation} />
-        <div className={styles.cooperationGrid}>{copy.cooperation.items.map((item, index) => <Reveal key={item.title} delay={0.06 + index * 0.07}><article><h3>{item.title}</h3><p>{item.body}</p></article></Reveal>)}</div>
-        <Link href={contactPath} data-analytics-event="inquiry_click" className={styles.primaryButton}>{copy.cooperation.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
-      </div>
-    </section>
-    <ForceSignature href={contactPath} cta={copy.cooperation.secondary}/>
+    <ForceSignature href={contactPath} cta={copy.cooperation.secondary} />
   </div>;
 }

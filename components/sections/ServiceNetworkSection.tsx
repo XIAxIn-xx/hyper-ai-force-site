@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { homeCopy } from "@/data/home";
+import { sphereStory } from "@/data/sphereScenes";
 import { getIcon } from "@/data/hyper";
 import type { HyperContent } from "@/data/hyper";
 import { Reveal } from "@/components/sections/Reveal";
@@ -9,6 +12,9 @@ type ServiceNetworkSectionProps = {
 };
 
 export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
+  const locale = content.lang === "en" ? "en" : content.lang === "zh-CN" ? "zh-cn" : "zh-hk";
+  const terminal = sphereStory(locale, "terminal");
+  const cooperation = homeCopy[locale].cooperation;
   const serviceItems = content.service.items as ReadonlyArray<{
     icon: Parameters<typeof getIcon>[0];
     label: string;
@@ -22,12 +28,11 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
           <SectionHeading
             title={content.service.title}
             copy={content.service.copy}
-            align="center"
             className="max-w-4xl"
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mx-auto mt-12 grid max-w-[1008px] gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {serviceItems.map((item, index) => {
               const Icon = getIcon(item.icon);
               const descriptionItems = item.description
@@ -35,7 +40,7 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
                 .map((part) => part.trim())
                 .filter(Boolean);
               return (
-                <article key={item.label} className="titanium-card group relative min-h-[190px] overflow-hidden rounded-xl p-6 transition-colors duration-300">
+                <article key={item.label} className="border-t border-slate-300 pt-6">
                   <div className="relative flex items-start justify-between gap-4">
                     <Icon className="h-10 w-10 text-slate-600" />
                   </div>
@@ -52,6 +57,15 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
             })}
           </div>
         </Reveal>
+        <div className="mt-10 border-t border-slate-300 pt-8">
+          <h3 className="zh-card-title">{cooperation.items[1].title}</h3>
+          <p className="zh-copy mt-3 text-slate-600">{cooperation.items[1].body}</p>
+        </div>
+        <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
+          <Image unoptimized src="/images/products/force05-20261109/force-05-terminal.webp"
+            alt={terminal.title} width={1448} height={1086} className="w-full rounded-[var(--card-radius)]" />
+          <div><h3 className="zh-card-title">{terminal.title}</h3><p className="zh-copy mt-4 text-slate-600">{terminal.body}</p></div>
+        </div>
       </div>
     </section>
   );
