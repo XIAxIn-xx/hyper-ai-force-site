@@ -69,9 +69,12 @@ export function ForceSignature({href,cta}:{href:string;cta:string}) {
       cancelAnimationFrame(frame);
       if(!visible || document.hidden) return;
       const ratio=Math.min(window.devicePixelRatio,1.6,2000/canvas.clientWidth);
-      canvas.width=Math.round(canvas.clientWidth*ratio);
-      canvas.height=Math.round(canvas.clientHeight*ratio);
+      const width = Math.round(canvas.clientWidth * ratio);
+      const height = Math.round(canvas.clientHeight * ratio);
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
       draw();
+      last = performance.now();
       if(!reduced.matches) frame=requestAnimationFrame(tick);
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});

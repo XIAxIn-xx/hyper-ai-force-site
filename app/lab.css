@@ -4,17 +4,17 @@
   .optical-intro {
     position:fixed; display:grid; place-items:center; inset:0; z-index:100; pointer-events:none; overflow:hidden;
     background:radial-gradient(ellipse at center,#11304a 0%,#071524 39%,#030c15 84%);
-    animation:aperture 1.32s cubic-bezier(.76,0,.16,1) forwards;
+    animation:aperture 1.95s cubic-bezier(.76,0,.16,1) forwards;
   }
-  .optical-grid { position:absolute; inset:0; background-image:radial-gradient(#8fd1ff63 1px,transparent 1.25px); background-size:18px 18px; mask-image:radial-gradient(ellipse,#0000 9%,#000 44%,transparent 75%); animation:field-lock 1.2s both; }
-  .optical-dial { position:absolute; width:min(86vw,65vh); aspect-ratio:1; border-radius:50%; border:1px solid #bce7ff36; animation:optic-lock 1.2s both; }
+  .optical-grid { position:absolute; inset:0; background-image:radial-gradient(#8fd1ff63 1px,transparent 1.25px); background-size:18px 18px; mask-image:radial-gradient(ellipse,#0000 9%,#000 44%,transparent 75%); animation:field-lock 1.8s both; }
+  .optical-dial { position:absolute; width:min(86vw,65vh); aspect-ratio:1; border-radius:50%; border:1px solid #bce7ff36; animation:optic-lock 1.8s both; }
   .optical-dial i { position:absolute; inset:4%; border-radius:inherit; background:repeating-conic-gradient(#a6e1ff 0 .28deg,transparent .3deg 3deg); mask-image:radial-gradient(closest-side,transparent 96%,black 96.5%); }
   .optical-dial i:nth-child(2) { inset:-7%; background:repeating-conic-gradient(#ff873d 0 1deg,transparent 1deg 45deg); }
   .optical-dial i:last-child { inset:12%; border:1px dashed #89c8ef55; background:none; }
   .optical-mark { position:absolute; width:clamp(150px,23vw,360px); aspect-ratio:3; }
-  .optical-mark div { position:absolute; inset:0; background:url(/images/logo/ai-force-logo-light.png) center / contain no-repeat; animation:logo-pass 1.14s both; }
+  .optical-mark div { position:absolute; inset:0; background:url(/images/logo/ai-force-logo-light.png) center / contain no-repeat; animation:logo-pass 1.68s both; }
   .optical-mark div:first-child { mask-image:repeating-linear-gradient(#000 0 1px,transparent 1px 4px); opacity:.45; animation:none; filter:grayscale(1); }
-  .optical-slit { width:1px; height:35vh; background:linear-gradient(transparent,#ff8f48,white,#ff8f48,transparent); filter:drop-shadow(0 0 7px #f96519); animation:read-head 1.14s both; }
+  .optical-slit { width:1px; height:35vh; background:linear-gradient(transparent,#ff8f48,white,#ff8f48,transparent); filter:drop-shadow(0 0 7px #f96519); animation:read-head 1.68s both; }
   @keyframes field-lock { from { transform:scale(1.38); opacity:.1; } 60% { transform:scale(1); opacity:.85; } to { transform:scale(2); opacity:0; } }
   @keyframes optic-lock { from { transform:scale(1.55) rotate(-68deg); opacity:0; } 42%,68% { transform:scale(1) rotate(0); opacity:.8; } to { transform:scale(2.3) rotate(32deg); opacity:0; } }
   @keyframes read-head { 0%,12% { transform:translateX(clamp(-180px,-11.5vw,-75px)); opacity:0; } 22%,56% { opacity:1; } 65%,100% { transform:translateX(clamp(75px,11.5vw,180px)); opacity:0; } }
@@ -22,7 +22,7 @@
   @keyframes aperture { 0%,61% { clip-path:inset(0); } 83% { clip-path:inset(49.75% 0); opacity:1; } 100% { clip-path:inset(50% 50%); opacity:0; visibility:hidden; } }
   .home-hero .hero-message > * { animation:none; }
   .home-hero .hero-message h1 > span { animation:none; }
-  .home-hero .hero-message { animation:console-open .62s .84s cubic-bezier(.15,.85,.19,1) backwards; }
+  body:not(:has(:target, :focus-visible)) .home-hero .hero-message { animation:console-open .86s 1.26s cubic-bezier(.15,.85,.19,1) backwards; }
   @keyframes console-open { from { clip-path:inset(0 100% 0 0); transform:translateX(-28px); } to { clip-path:inset(-10%); } }
 }
 body:has(:target) .optical-intro,body:has(:focus-visible) .optical-intro { display:none; }

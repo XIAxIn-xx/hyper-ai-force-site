@@ -141,13 +141,23 @@ function ImageScan({index}:{index?:number}) {
         timer = window.setTimeout(wake, 9400 - cycle);
       }
     }
+    const sync = () => {
+      if (visible && !document.hidden) {
+        moved = performance.now();
+        wake();
+        return;
+      }
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) moved = performance.now();
-      wake();
+      sync();
     });
     observer.observe(host);
     media.addEventListener("load", wake);
+    document.addEventListener("visibilitychange", sync);
     if (index === undefined) window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", wake);
     return () => {
@@ -155,6 +165,7 @@ function ImageScan({index}:{index?:number}) {
       cancelAnimationFrame(raf);
       observer.disconnect();
       media.removeEventListener("load", wake);
+      document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", wake);
       gl.deleteTexture(texture);

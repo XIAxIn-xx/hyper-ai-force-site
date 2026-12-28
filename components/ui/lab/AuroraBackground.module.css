@@ -19,7 +19,8 @@
 .dusk { background:radial-gradient(ellipse at 85% 45%,#123258,transparent 70%); }
 .dusk .curtain { opacity:.46; }
 @media(prefers-reduced-motion:no-preference) {
-  .curtain { animation: drift 16s ease-in-out infinite alternate; }
+  .curtain { animation: drift 16s ease-in-out infinite alternate paused; }
+  .aurora[data-moving] .curtain { animation-play-state:running; }
   @keyframes drift { from { translate:-9% -4%; } to { translate:11% 6%; } }
 }
 @media(max-width:767px) {
