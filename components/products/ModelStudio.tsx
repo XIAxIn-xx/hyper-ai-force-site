@@ -97,7 +97,12 @@ function Viewer({ name, words }: { name: string; words: string[] }) {
   </>;
 }
 
-export function ModelStudio({slug, locale}: {slug: ProductSlug; locale: Locale}) {
+export function ModelStudio({slug, locale, launchLabel, displayName = productModels[slug]}: {
+  slug: ProductSlug;
+  locale: Locale;
+  launchLabel?: string;
+  displayName?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -107,12 +112,12 @@ export function ModelStudio({slug, locale}: {slug: ProductSlug; locale: Locale})
   const name = slug === "force-05" ? "sphere" : index ? "wheeled" : "legged";
   return <>
     <button data-studio={slug} className={styles.launch} aria-haspopup="dialog" onClick={() => {setOpen(true); dialog.current?.showModal();}}>
-      {cargo ? <Images size={17}/> : <Box size={17}/>}{words[cargo ? 1 : 0]}
+      {cargo ? <Images size={17}/> : <Box size={17}/>}{launchLabel ?? words[cargo ? 1 : 0]}
     </button>
-    <dialog ref={dialog} aria-label={productModels[slug]} className={styles.studio} onClose={() => setOpen(false)}
+    <dialog ref={dialog} aria-label={displayName} className={styles.studio} onClose={() => setOpen(false)}
       onClick={e => {if (e.target === dialog.current) dialog.current.close();}}>
       <div className={styles.panel}>
-        <header><strong>{productModels[slug]}</strong>
+        <header><strong>{displayName}</strong>
           <button aria-label={words[7]} onClick={() => dialog.current?.close()}><X /></button>
         </header>
         <div className={styles.stage}>

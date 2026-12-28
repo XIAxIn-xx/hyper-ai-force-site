@@ -4,7 +4,7 @@ import { SpecDiagram } from "@/components/site/SpecDiagram";
 import { InstrumentReadout, SystemFlow } from "@/components/site/LabVisuals";
 import { GlowingEffect } from "@/components/ui/lab/GlowingEffect";
 import { HomeRail } from "./HomeRail";
-import { force06Image, force06Model, getForce06 } from "@/data/force06";
+import { force06Image, getForce06 } from "@/data/force06";
 import { ModelStudio } from "@/components/products/ModelStudio";
 import { ScanLayer } from "@/components/site/ScanLayer";
 import { SceneSwitcher } from "./SceneSwitcher";
@@ -14,7 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, RadioTower, Timer } from "lucide-react";
 import type { Locale } from "@/data/hyper";
-import { homeCopy } from "@/data/home";
+import { homeCopy, productPortfolioNames } from "@/data/home";
 import { getProducts, productPath } from "@/data/products";
 import { localizedPath } from "@/lib/site";
 import { BackgroundVideo } from "@/components/site/BackgroundVideo";
@@ -39,14 +39,12 @@ function SectionIntro({ eyebrow, title, body }: { eyebrow: string; title: string
 export function HomeStory({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
   const cargo = getForce06(locale);
-  const products = [...getProducts(locale).items.map((product, index) => ({
-    ...copy.products.items[index], slug: product.slug, model: product.model, highlights: product.highlights,
+  const products = [...getProducts(locale).items.map(product => ({
+    slug: product.slug, values: product.highlights.map(({ value }) => value),
     view: { ...product.views[product.slug === "force-05" ? 3 : 0],
       src: product.slug === "force-05" ? "/images/home/force-05-parking.webp" : "/images/home/force-01-villa.webp" }
   })), {
-    slug: "force-06" as const, model: force06Model, category: cargo.category, highlights: cargo.highlights.map(([label,value]) => ({label,value})), cta: cargo.learn,
-    body: locale === "en" ? "Carry up to 200 kg across rough terrain and supply up to 5 kW of power to tools on site." :
-      locale === "zh-cn" ? "在崎岖地形上运送最多 200 kg 物资，为现场设备提供最高 5 kW 电力。" : "在崎嶇地形上運送最多 200 kg 物資，為現場設備提供最高 5 kW 電力。",
+    slug: "force-06" as const, values: cargo.highlights.map(([, value]) => value),
     view: { src: force06Image("cargo"), width: 768, height: 512, label: cargo.applications[3][0] }
   }];
   const casePath = `${localizedPath(locale, "applications")}#case-study`;
@@ -63,22 +61,24 @@ export function HomeStory({ locale }: { locale: Locale }) {
           <p className={styles.support}>{copy.products.body}</p>
         </Reveal>
         <div className={styles.productGrid}>
-          {products.map((product, index) => {
-            const {view} = product;
-            return <Reveal key={product.slug} delay={0.08 + index * 0.08} className={styles.product}>
+          {products.map(({ slug, values, view }, index) => {
+            const product = copy.products.items[slug];
+            const name = productPortfolioNames[slug];
+            const launchLabel = slug === "force-06" ? copy.products.galleryButton : copy.products.modelButton;
+            return <Reveal key={slug} delay={0.08 + index * 0.08} className={styles.product}>
               <article>
-              <Link href={productPath(locale, product.slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
-                <Image unoptimized src={view.src} alt={`${product.model} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
+              <Link href={productPath(locale, slug)} className={`${styles.productImage} scan-host`} aria-label={product.cta}>
+                <Image unoptimized src={view.src} alt={`${name} · ${view.label}`} width={view.width} height={view.height} sizes="(max-width: 767px) calc(100vw - 32px), 570px" className={styles.contain} />
                 <ScanLayer index={index} />
 
-                {product.slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
+                {slug !== "force-06" && <span className={styles.modelPreview} aria-hidden="true" />}
               </Link>
               <div className={styles.productDetails}>
                 <p className={styles.category}>{product.category}</p>
-                <div className="instrument-heading"><h3 className={styles.productName}>{product.model}</h3><SpecDiagram slug={product.slug}/></div>
+                <div className="instrument-heading"><h3 className={styles.productName}>{name}</h3><SpecDiagram slug={slug}/></div>
                 <p className={styles.body}>{product.body}</p>
-                <InstrumentReadout items={product.highlights} />
-                <div className={styles.productActions}><ModelStudio slug={product.slug} locale={locale} /><Link href={productPath(locale, product.slug)} className={styles.textLink}>{product.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+                <InstrumentReadout items={values.map((value, i) => ({ value, label: product.metrics[i] }))} />
+                <div className={styles.productActions}><ModelStudio slug={slug} locale={locale} launchLabel={launchLabel} displayName={name} /><Link href={productPath(locale, slug)} className={styles.textLink}>{product.cta}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
               </div>
               </article>
             </Reveal>;
