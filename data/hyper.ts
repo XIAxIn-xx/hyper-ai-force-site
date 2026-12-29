@@ -250,7 +250,7 @@ const content = {
     },
     service: {
       title: "Explore Partnerships",
-      copy: "Find the right combination of robots, payloads and software for your site and security needs.",
+      copy: "Choose a robot and software platform for your routes and shifts. A night patrol may need lighting, warning signals and communications. Longer routes may require positioning, navigation and charging equipment. We can also configure thermal, gas or acoustic sensors for specific inspection tasks.",
       items: [
         { icon: "PackageCheck", label: "Direct Purchase", description: "Businesses purchase robots and payloads for long-term use and manage deployment themselves." },
         { icon: "Handshake", label: "Leasing for City Partners", description: "City partners lease robots for individual projects to provide inspection and on-site services to local customers." }
@@ -260,8 +260,8 @@ const content = {
       eyebrow: "About Hyper AIForce",
       title: "Intelligent Robotics Provider for Physical Security Solutions",
       copy: [
-        "Hyper AIForce deploys robots for physical-security applications, including security patrol, warehousing and logistics, and community security. Its offering combines autonomous patrol, ultra-range teleoperation and multi-robot scheduling with end-to-end deployment and operations support.",
-        "Hyper AIForce uses robots to handle night-time, repetitive and high-risk autonomous inspection tasks, with remote operators taking control when needed. Customers gain wider inspection coverage, lower personnel exposure and more reliable operations."
+        "Based in Hong Kong, Hyper AIForce (HAiF) develops robotic systems for law enforcement and professional security teams. We deploy robots for physical-security applications, including security patrol, warehousing and logistics, and community security. Our service combines autonomous patrol, ultra-range teleoperation and multi-robot scheduling with end-to-end deployment and operations support.",
+        "Robots handle night-time, repetitive and high-risk autonomous inspection tasks, with remote operators taking control when needed. Customers gain wider inspection coverage, lower personnel exposure and more reliable operations."
       ],
       bullets: [
         "Embodied intelligence for physical-world industries",
@@ -479,7 +479,7 @@ const content = {
     },
     service: {
       title: "合作模式",
-      copy: "根據您的實際場景與安防需求，靈活配置機器人、功能載荷及軟件平台，打造適合您的智能安防解決方案。",
+      copy: "根據巡檢路線及作業班次，選擇機器人與軟件平台。夜間巡邏可配搭照明、聲光警示及通訊模組，長距離巡檢可配備定位導航及能源補給設施。針對設備或環境異常，亦可按需配置熱成像、氣體及聲學檢測模組。",
       items: [
         { icon: "PackageCheck", label: "買斷", description: "企業一次性採購機器人及所需載荷，自主部署設備，滿足長期作業需求。" },
         { icon: "Handshake", label: "租賃·城市合伙人", description: "城市合伙人按項目需求租賃機器人，為本地客戶提供巡檢與現場作業服務。" }
@@ -489,7 +489,7 @@ const content = {
       eyebrow: "關於超流智能",
       title: "智能機器人物理安全解決方案服務商",
       copy: [
-        "超流智能專注於機器人在安防巡邏、物流倉儲及社區安防等物理安全場景中的應用，圍繞自主巡航、超遠距遙操與多機調度，提供從方案配置、部署調試到持續運維的服務。",
+        "超流智能有限公司（HAiF）總部位於香港，為執法及專業安防團隊提供機器人解決方案。我們專注於機器人在安防巡邏、物流倉儲及社區安防等物理安全場景中的應用，圍繞自主巡航、超遠距遙操與多機調度，提供從方案配置、部署調試到持續運維的服務。",
         "超流智能通過機器人承擔夜間、重複及高風險的自主巡檢任務，並在需要時由人工超遠距遙操，幫助客戶擴大巡檢覆蓋、降低人員暴露風險，實現更高效、更穩定的長期營運。"
       ],
       bullets: [
@@ -700,7 +700,7 @@ const content = {
     },
     service: {
       title: "合作模式",
-      copy: "根据您的实际场景与安防需求，灵活配置机器人、功能载荷及软件平台，打造适合您的智能安防解决方案。",
+      copy: "根据巡检路线和作业班次，选择机器人与软件平台。夜间巡逻可搭配照明、声光警示和通信模块，长距离巡检可配套定位导航与能源补给设施。针对设备或环境异常，还可按需配置热成像、气体及声学检测模块。",
       items: [
         { icon: "PackageCheck", label: "买断", description: "企业一次性采购机器人及所需载荷，自主部署设备，满足长期作业需求。" },
         { icon: "Handshake", label: "租赁·城市合伙人", description: "城市合伙人按项目需求租赁机器人，为本地客户提供巡检与现场作业服务。" }
@@ -710,7 +710,7 @@ const content = {
       eyebrow: "关于超流智能",
       title: "智能机器人物理安全解决方案服务商",
       copy: [
-        "超流智能专注于机器人在安防巡逻、物流仓储和社区安防等物理安全场景中的应用，围绕自主巡航、超远距遥操与多机调度，提供从方案配置、部署调试到持续运营的一站式服务。",
+        "超流智能有限公司（HAiF）总部位于香港，为执法及专业安防团队提供机器人解决方案。我们专注于机器人在安防巡逻、物流仓储和社区安防等物理安全场景中的应用，围绕自主巡航、超远距遥操与多机调度，提供从方案配置、部署调试到持续运营的一站式服务。",
         "超流智能赋能客户构建自主巡检与超远距遥操相结合的机器人巡检方案，让机器人承担夜间、重复性及高风险任务，并在复杂情况或异常事件发生时由人工及时超远距介入，帮助客户扩大巡检覆盖范围、降低人员暴露风险，提升长期运营效率与稳定性。"
       ],
       bullets: [

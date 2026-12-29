@@ -65,24 +65,24 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     technology: {
-      eyebrow: "TECHNOLOGY", title: "Robots, Payloads and Software", body: "Find the right combination of robots, payloads and software for your site and security needs.", cta: "Explore Technology", solutions: "Explore Solutions",
+      eyebrow: "TECHNOLOGY", title: "How robots read the site", body: "Navigation and sensing work together to help operators spot changes along a patrol route.", cta: "Explore Technology", solutions: "Explore Solutions",
       imageAlt: "Existing RSP platform interface showing a site map and perception view", note: "Capabilities, software and payloads depend on the selected system and project configuration. Remote operation, assisted functions and autonomous modes are distinct and must be confirmed for the deployment.",
       items: [
-        { title: "Robotic Platforms", body: "Mobility and modular hardware designed for real-world operations." },
-        { title: "Remote Connectivity", body: "Network connectivity links operators with robots across distant sites for BVLOS operation, subject to coverage and configuration." },
-        { title: "Intelligent Systems", body: "Perception, operational software, and mission management capabilities that support effective deployment." }
+        { title: "Terrain and navigation", body: "The robot maps its surroundings, identifies changes in surface conditions and adjusts its path around moving obstacles." },
+        { title: "Visual recognition", body: "Computer vision detects people and objects. Behaviour analysis can flag unusual activity for an operator to review on live video." },
+        { title: "Environmental sensing", body: "Thermal imaging helps locate hot spots. Gas and acoustic sensors can provide additional data when a visual check alone is inconclusive." }
       ]
     },
     value: {
-      eyebrow: "WHY HYPER AIFORCE", title: "Remote Site Monitoring", body: "Live video enables remote assessment of suspicious areas.",
+      eyebrow: "WHY HYPER AIFORCE", title: "Remote inspection in practice", body: "The route, sensors and operator response depend on the site and the risks involved.",
       items: [
-        { label: "Safety", title: "Reduced Personnel Exposure.", body: "Support remote assessment before personnel enter hazardous or uncertain environments." },
-        { label: "Presence", title: "Remote Site Visibility.", body: "Connect operators with site observations and ultra-range teleoperation functions." },
-        { label: "Efficiency", title: "Coordinated Site Operations.", body: "Reduce repetitive site visits and support structured inspection workflows." }
+        { label: "Safety", title: "Inspect power lines and pipelines", body: "Along power corridors and oil or gas pipelines, robots follow preset routes and stream video so crews can check conditions before travelling to a site." },
+        { label: "Presence", title: "Assess hazardous sites", body: "At a fire scene, operators can move a robot to an observation point and use live video and thermal readings to assess conditions from a safe distance." },
+        { label: "Efficiency", title: "Coordinate a logistics park", body: "RSP connects robots, sensors and charging facilities. Teams manage maps and access rights, assign routes across the fleet and share inspection records with business systems." }
       ]
     },
     field: {
-      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", outcome: "The project brings remote site visibility, inspection records and coordinated task management into one operating workflow.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
+      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", outcome: "Operators track each FORCE O1 along its route and compare live video with inspection records before sending staff to the site.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
     },
     philosophy: {
       eyebrow: "OUR PHILOSOPHY", title: "Our Philosophy", pillars: [
@@ -138,16 +138,16 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { title: "物业与设施安防", body: "将观察与安防作业延伸至商业物业和受管理设施。" }
     ] },
     technology: { eyebrow: "技术体系", title: "智能协同，拓展作业边界", body: "整合机器人硬件、AI算法与运营管理平台，围绕设备接入、资产管理、任务调度、状态监测及数据分析，支持机器人规模化部署与集中化运营。", cta: "探索技术能力", solutions: "探索解决方案", imageAlt: "现有 RSP 平台界面，展示场地地图与感知视图", note: "具体能力、软件及载荷取决于所选系统和项目配置。远程操作、辅助功能与自主模式有所区别，部署前需按项目确认。", items: [
-      { title: "机器人平台", body: "面向真实作业的移动能力与模块化硬件。" },
-      { title: "远程连接", body: "通过网络连接异地操作人员与现场机器人，支持超视距（BVLOS）作业，具体范围取决于通信覆盖与配置。" },
-      { title: "智能系统", body: "以感知、作业软件与任务管理能力支持有效部署。" }
+      { title: "地形识别与自主导航", body: "机器人在巡检中定位并建立地图，识别坡道和路面变化，根据行人、车辆等动态障碍调整行进路线。" },
+      { title: "视觉识别与异常预警", body: "算法识别画面中的人员和物品，结合行为分析提示异常。值守人员可调取现场画面，判断是否需要介入。" },
+      { title: "多维环境感知", body: "热成像帮助定位异常温升。遇到仅凭画面难以判断的情况，可按任务接入气体或声学传感器，辅助核查现场。" }
     ] },
     value: { eyebrow: "为什么选择超流智能", title: "远程掌握现场情况", body: "帮助安防人员远程掌握现场情况、识别潜在风险并及时响应，提升安防效率，降低人员作业风险。", items: [
-      { label: "安全", title: "降低人员暴露风险。", body: "通过机器人观察与探索，减少人员进入危险或不确定环境的需要。" },
-      { label: "在场", title: "获取远程现场视野。", body: "通过超远距遥操，跨场地获取实时视野并操控机器人，延伸人的作业触达。" },
-      { label: "效率", title: "优化现场作业流程。", body: "减少重复到访，让团队将更多精力投入更高价值的任务。" }
+      { label: "安全", title: "电力与管线巡检", body: "在输电走廊、油气管线沿线设置巡检路线。机器人实时回传沿途画面，值班人员先核实异常位置，再安排现场人员前往。" },
+      { label: "在场", title: "高风险现场探查", body: "在火警等复杂现场，操作员可从安全位置遥控机器人前往观察点，结合实时画面与热成像判断现场变化，为救援人员提供参考。" },
+      { label: "效率", title: "园区与物流调度", body: "RSP 连接机器人、传感设备和充电设施。团队按权限管理地图及设备，向多台机器人分派路线，并将巡检记录接入企业业务系统。" }
     ] },
-    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", outcome: "项目将远程现场观察、巡检记录与协同任务管理纳入统一的作业流程。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
+    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", outcome: "园区团队通过 RSP 分配路线、跟踪进度，发现异常时远程查看现场画面，并调取巡检记录复核。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
       eyebrow: "我们的理念", title: "我们的理念", pillars: [
         { word: "AI.", label: "思考之力。", verbs: "感知。理解。决策。" },
@@ -197,16 +197,16 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { title: "物業與設施安防", body: "將觀察與安防作業延伸至商業物業和受管理設施。" }
     ] },
     technology: { eyebrow: "技術體系", title: "智能協同，拓展作業邊界", body: "整合機器人硬件、AI算法與運營管理平台，圍繞設備接入、資產管理、任務調度、狀態監測及數據分析，支持機器人規模化部署與集中化運營。", cta: "探索技術能力", solutions: "探索解決方案", imageAlt: "現有 RSP 平台介面，展示場地地圖與感知視圖", note: "具體能力、軟件及載荷取決於所選系統和項目配置。遠端操作、輔助功能與自主模式有所區別，部署前需按項目確認。", items: [
-      { title: "機械人平台", body: "面向真實作業的移動能力與模組化硬件。" },
-      { title: "遠端連接", body: "透過網絡連接異地操作人員與現場機械人，支援超視距（BVLOS）作業，具體範圍取決於通訊覆蓋與配置。" },
-      { title: "智能系統", body: "以感知、作業軟件與任務管理能力支援有效部署。" }
+      { title: "地形識別與自主導航", body: "機器人在巡檢中定位並建立地圖，識別坡道和路面變化，根據行人、車輛等動態障礙調整行進路線。" },
+      { title: "視覺識別與異常預警", body: "算法識別畫面中的人員和物品，結合行為分析提示異常。值守人員可調取現場畫面，判斷是否需要介入。" },
+      { title: "多維環境感知", body: "熱成像幫助定位異常溫升。遇到僅憑畫面難以判斷的情況，可按任務接入氣體或聲學感測器，輔助核查現場。" }
     ] },
     value: { eyebrow: "為甚麼選擇超流智能", title: "遠程掌握現場情況", body: "幫助安防人員遠程掌握現場情況、識別潛在風險並及時響應，提升安防效率，降低人員作業風險。", items: [
-      { label: "安全", title: "降低人員暴露風險。", body: "透過機械人觀察與探索，減少人員進入危險或不確定環境的需要。" },
-      { label: "在場", title: "取得遠程現場視野。", body: "透過超遠距遙操，跨場地取得即時視野並操控機械人，延伸人的作業觸達。" },
-      { label: "效率", title: "優化現場作業流程。", body: "減少重複到訪，讓團隊將更多精力投入更高價值的任務。" }
+      { label: "安全", title: "電力與管線巡檢", body: "在輸電走廊、油氣管線沿線設置巡檢路線。機器人實時回傳沿途畫面，值班人員先覈實異常位置，再安排現場人員前往。" },
+      { label: "在場", title: "高風險現場探查", body: "在火警等複雜現場，操作員可從安全位置遙控機器人前往觀察點，結合實時畫面與熱成像判斷現場變化，為救援人員提供參考。" },
+      { label: "效率", title: "園區與物流調度", body: "RSP 連接機器人、傳感設備和充電設施。團隊按權限管理地圖及設備，向多台機器人分派路線，並將巡檢紀錄接入企業業務系統。" }
     ] },
-    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", outcome: "項目將遠端現場觀察、巡檢記錄與協同任務管理納入統一的作業流程。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
+    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", outcome: "園區團隊透過 RSP 分配路線、跟蹤進度，發現異常時遠程查看現場畫面，並調取巡檢紀錄覆核。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
       eyebrow: "我們的理念", title: "我們的理念", pillars: [
         { word: "AI.", label: "思考之力。", verbs: "感知。理解。決策。" },
@@ -222,4 +222,34 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { title: "RaaS — 機械人即服務", body: "透過服務模式，靈活部署機械人。" }
     ] }
   }
+};
+
+export const venueCase = {
+  "en": {
+    title: "Emergency response at live events", alt: "FORCEO5 beside a concert crowd barrier",
+    items: [
+      { title: "Patrol positions", body: "As crowds move, operators shift patrol points between entrances, exits and the edge of the audience area." },
+      { title: "Incident response", body: "Dispatch a nearby robot to stream a live view so the event team can decide where to send staff." },
+      { title: "Crowd guidance", body: "Several robots can form a movable barrier separating entry and exit lanes to reduce opposing flows." },
+      { title: "Event review", body: "Manual and loop recording preserve sound and video for the team to review after the event." }
+    ]
+  },
+  "zh-cn": {
+    title: "大型活动现场应急响应与记录", alt: "演出现场隔离栏旁的原力五号",
+    items: [
+      { title: "动态调整点位", body: "根据舞台布局和客流变化，远程调整巡查点位，覆盖出入口及观众区外围。" },
+      { title: "就近响应", body: "发现异常后，调度附近的机器球前往现场，工作人员根据实时回传画面判断是否需要增派人手。" },
+      { title: "机动分流", body: "多台机器球可组成移动路障，分隔进场和离场通道，减少观众误入和人流对冲。" },
+      { title: "音视频留存", body: "通过手动录制或自动循环录像保留现场声音与画面，方便活动结束后核对事件经过。" }
+    ]
+  },
+  "zh-hk": {
+    title: "大型活動現場應急響應與記錄", alt: "演出現場隔離欄旁的原力五號",
+    items: [
+      { title: "動態調整點位", body: "根據舞台佈局和客流變化，遠程調整巡查點位，覆蓋出入口及觀眾區外圍。" },
+      { title: "就近響應", body: "發現異常後，調度附近的機器球前往現場，工作人員根據實時回傳畫面判斷是否需要增派人手。" },
+      { title: "機動分流", body: "多台機器球可組成移動路障，分隔進場和離場通道，減少觀眾誤入和人流對衝。" },
+      { title: "音影片留存", body: "通過手動錄制或自動循環錄像保留現場聲音與畫面，方便活動結束後核對事件經過。" }
+    ]
+  },
 };

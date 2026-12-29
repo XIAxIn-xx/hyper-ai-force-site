@@ -1,4 +1,6 @@
-import { homeCopy } from "@/data/home";
+import { DeploymentStats } from "@/components/sections/DeploymentStats";
+import Image from "next/image";
+import { homeCopy, venueCase } from "@/data/home";
 import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { LabField } from "@/components/site/LabVisuals";
 import { SignalField } from "@/components/site/SignalField";
@@ -24,6 +26,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
   const content = getHyperContent(locale);
   const copy = labels[locale];
   const legal = legalSections.includes(section);
+  const venue = venueCase[locale];
   const home = homeCopy[locale];
   const summary = section === "technology" ? home.technology
     : section === "solutions" ? home.value : null;
@@ -54,9 +57,21 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
         <CapabilitySystemSection content={content} platform />
         <StackOverviewSection content={content} />
       </>}
-      {section === "applications" && <><ApplicationsSection content={content} /><CaseStudySection content={content} /></>}
+      {section === "applications" && <><ApplicationsSection content={content} /><CaseStudySection content={content} />
+        <section className="section-summary">
+          <div className="section-shell">
+            <p className="mb-3 text-sm font-semibold">FORCEO5</p>
+            <h2>{venue.title}</h2>
+            <Image unoptimized src="/images/products/force-05-venue.webp" alt={venue.alt} width={2048} height={682}
+              className="mt-8 h-auto w-full rounded-[var(--card-radius)]" />
+            <div className="mt-8 grid gap-7 sm:grid-cols-2 xl:grid-cols-4">
+              {venue.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}
+            </div>
+          </div>
+        </section>
+      </>}
       {section === "collaboration" && <ServiceNetworkSection content={content} />}
-      {section === "about" && <AboutSection content={content} />}
+      {section === "about" && <><AboutSection content={content} /><DeploymentStats locale={locale} /></>}
       {section === "contact" && <ContactSection content={content} />}
       {section === "resources" && <ResourceLibrary locale={locale} />}
       {summary && <section className="section-summary">

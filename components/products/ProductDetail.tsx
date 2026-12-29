@@ -71,6 +71,10 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
               {(isSphere ? [3, 4, 6, 8] : [2, 5]).map(index => (
                 <Reveal key={index}>
                   <ProductFigure product={product} index={index} locale={locale} />
+                  {!isSphere && index === 2 && <div className="sphere-scene-copy">
+                    <h3>{["Private property patrol", "私人场所巡查", "私人場所巡查"][language]}</h3>
+                    <p>{["At homes, offices and farms, operators can check entrances and blind spots remotely and speak to people on site before arranging a visit.", "在住宅、办公楼和农牧场，值守人员可远程查看入口与视野盲区，通过双向对讲核实情况，再决定是否到场。", "在住宅、辦公樓及農牧場，值守人員可遠程查看入口與視野盲區，透過雙向對講核實情況，再決定是否到場。"][language]}</p>
+                  </div>}
                   {index === (isSphere ? 8 : 5) && (
                     <div className="sphere-scene-copy"><h3>{sceneTitle}</h3><p>{sceneDescription}</p></div>
                   )}
@@ -94,6 +98,12 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
               <h2 className="text-2xl font-semibold">{copy.payloads}</h2>
               {slug === "force-01" && <Image unoptimized src="/images/products/scenes-v2/force-01-backpack.webp" alt={product.category} width={1600} height={1196} sizes="(max-width: 1023px) 90vw, 40vw" className="mt-6 h-auto w-full" />}
               <ul className="mt-6 space-y-5">{product.payloads.map((payload) => <li key={payload} className="flex gap-3 text-sm leading-6 text-slate-300"><Check className="mt-1 h-4 w-4 shrink-0 text-orange-300" aria-hidden="true" />{payload}</li>)}</ul>
+              <h3 className="mt-8 border-t border-slate-300 pt-6 text-xl font-semibold">{["Package contents", "产品清单", "產品清單"][language]}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{product.packageContents}</p>
+              <a className="mt-6 inline-block font-semibold text-[var(--brand-link-light)] hover:underline"
+                href={`/downloads/${slug}-${locale === "en" ? "en" : "zh"}.pdf`} download>
+                {["Download brochure", "下载产品宣传册", "下載產品宣傳冊"][language]} · PDF
+              </a>
             </div>
           </div>
         </section>

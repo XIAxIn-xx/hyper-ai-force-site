@@ -20,6 +20,7 @@ export type Product = {
   benefits: { title: string; description: string }[];
   specs: { label: string; value: string }[];
   note: string;
+  packageContents: string;
   payloads: string[];
 };
 
@@ -92,11 +93,24 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "360° Panoramic Views", description: "Four low-light cameras allow operators to check the robot’s surroundings and look into blind spots." },
           { title: "BVLOS Teleoperation", description: "Enables BVLOS operation with real-time control and situational awareness from a safe distance." },
-          { title: "Point-footed or Wheeled-Leg Options", description: "Choose the configuration that fits your terrain and inspection tasks." }
+          { title: "Point-footed or Wheeled-Leg Options", description: "Choose the configuration that fits your terrain and inspection tasks." },
+          { title: "Multi-terminal control", description: "Use a PC to review a wide patrol area or an Android device to steer the robot from the field." },
+          { title: "Two-way audio", description: "Speak directly with people at the site through the robot. AI voice prompts can relay instructions." },
+          { title: "Recording and review", description: "Keep a rolling video record of routine patrols or start a manual recording when an incident needs closer review." }
         ],
+        packageContents: "Robot, battery, power adapter, charging dock, controller and user manual. Carrying case available separately.",
         specs: [
           { label: "Weight · FORCE 01", value: "15.5 kg" },
           { label: "Weight · FORCE 01W", value: "22.5 kg" },
+          { label: "Standing · point feet", value: "630 × 360 × 495 mm" },
+          { label: "Standing · wheeled legs", value: "630 × 430 × 565 mm" },
+          { label: "Prone · point feet", value: "670 × 425 × 215 mm" },
+          { label: "Prone · wheeled legs", value: "690 × 540 × 215 mm" },
+          { label: "Drive", value: "12 joints on both models, plus 4 hub motors on the wheeled model" },
+          { label: "Indicators", value: "Warning strobe and status light" },
+          { label: "SIM", value: "Physical SIM or eSIM" },
+          { label: "Adapter input", value: "AC 110–240 V" },
+          { label: "Controller", value: "High-resolution, high-refresh-rate display" },
           { label: "Camera Modules", value: "4 × 2MP Wide-Angle Starlight Cameras" },
           { label: "Video Encoder", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
           { label: "Connectivity", value: "4G / 5G / Wi-Fi" },
@@ -120,24 +134,34 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "Zero-Radius Turning", description: "Enables controlled turning in place for maneuvering in confined spaces." },
           { title: "Remote Reconnaissance", description: "Live video enables remote assessment of suspicious areas." },
-          { title: "Mission-Ready Payloads", description: "Integrates thermal imaging, gas detection, and other modules for security and specialized missions." }
+          { title: "Mission-Ready Payloads", description: "Integrates thermal imaging, gas detection, and other modules for security and specialized missions." },
+          { title: "Impact-resistant shell", description: "An aluminium frame supports a fibreglass shell. A wear-resistant outer layer provides grip on uneven surfaces." },
+          { title: "Stability in motion", description: "An internal pendulum drives the sphere. A high-speed flywheel responds to IMU feedback to counter vibration and tipping." },
+          { title: "Long patrol routes", description: "A quick-release battery provides about four hours of low-speed travel. Operators can monitor the route from a PC or Android device." }
         ],
+        packageContents: "Spherical robot, power adapter, controller and user manual.",
         specs: [
           { label: "Diameter", value: "700 mm" },
           { label: "Weight", value: "110 kg (with battery, without payload)" },
           { label: "Payload Capacity", value: "20 kg" },
           { label: "Max Speed", value: "10 km/h" },
+          { label: "Acceleration · 0–10 km/h", value: "5 s" },
+          { label: "Braking · 10–0 km/h", value: "≤ 2.8 s" },
+          { label: "Degrees of freedom", value: "2 pendulum degrees of freedom, 2 flywheel axes" },
+          { label: "Maximum operating noise", value: "≤ 55 dB" },
+          { label: "Control terminal", value: "PC / Android" },
+          { label: "Controller", value: "High-resolution, high-refresh-rate display" },
           { label: "Max Climbing Slope", value: "10°" },
-          { label: "Step-Climbing Height", value: "50 mm" },
+          { label: "Step-Climbing Height", value: "50 mm depending on traction and approach speed" },
           { label: "Turning Radius While Moving", value: "≤1.5 m" },
           { label: "Operating Temp", value: "−40 ℃ to 60 ℃" },
           { label: "Connectivity", value: "4G / 5G / Wi-Fi" },
           { label: "Battery Capacity", value: "2220 Wh" },
           { label: "Typical Runtime", value: "4 h (measured during low-speed travel)" },
-          { label: "Charging Time", value: "Approx. 5 h" }
+          { label: "Charging Time", value: "Approx. 5 h, with on-ground charging" }
         ],
         note: "All specifications are subject to change. Actual performance may vary with conditions and use.",
-        payloads: ["Supports compatible modules and sensors", "Built-in 48 V lithium battery (12S10P)", "Can power compatible payload sensors."]
+        payloads: ["Standard sensor interface for thermal imaging or gas detection", "Built-in 48 V lithium battery (12S10P)", "Can power compatible payload sensors."]
       }
     ]
   },
@@ -175,11 +199,24 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "360°全景视野", description: "搭载四路低照度摄像头，帮助操作人员实时查看机器人周围环境，减少视觉盲区。" },
           { title: "超视距远程遥操", description: "支持超视距远程操作，实现实时控制与现场态势感知，让操作人员能够在安全距离外执行任务。" },
-          { title: "足式与轮足式双形态可选", description: "根据不同地形及巡检任务需求，灵活选择适合的机器人配置。" }
+          { title: "足式与轮足式双形态可选", description: "根据不同地形及巡检任务需求，灵活选择适合的机器人配置。" },
+          { title: "多终端遥控", description: "在值班室用电脑查看整片巡区，也可在现场用安卓终端控制机器人靠近目标。" },
+          { title: "双向对讲与 AI 语音", description: "值守人员可以通过机器人与现场人员实时对话，也可用 AI 语音播报提示。" },
+          { title: "巡检录像与回看", description: "日常巡逻可开启自动循环录像，发现异常时可手动录制，便于事后核查。" }
         ],
+        packageContents: "机器人本体、电池、电源适配器、充电底座、遥控手柄及用户手册。拉杆箱可选配。",
         specs: [
           { label: "整机质量（含电池）· 点足版", value: "15.5 kg" },
           { label: "整机质量（含电池）· 轮足版", value: "22.5 kg" },
+          { label: "站立尺寸 · 点足版", value: "630 × 360 × 495 mm" },
+          { label: "站立尺寸 · 轮足版", value: "630 × 430 × 565 mm" },
+          { label: "俯卧尺寸 · 点足版", value: "670 × 425 × 215 mm" },
+          { label: "俯卧尺寸 · 轮足版", value: "690 × 540 × 215 mm" },
+          { label: "驱动配置", value: "两版均配备 12 个关节，轮足版另配 4 个轮毂电机" },
+          { label: "指示灯", value: "运行警示灯、状态指示灯" },
+          { label: "SIM 卡", value: "实体 SIM 卡或 eSIM" },
+          { label: "适配器输入", value: "AC 110–240 V" },
+          { label: "遥控手柄", value: "大尺寸、高分辨率、高刷新率显示屏" },
           { label: "视觉系统", value: "广角星光级摄像头×4" },
           { label: "视频编码", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
           { label: "通信方式", value: "4G / 5G / Wi-Fi" },
@@ -203,24 +240,34 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "原地转向", description: "支持可控的原地转向，能够在狭窄空间内灵活机动。" },
           { title: "远程侦察", description: "通过实时视频传输，支持操作人员远程查看和评估可疑区域的现场情况。" },
-          { title: "任务型模块化载荷", description: "支持集成热成像、气体检测等功能模块，满足安防及专业任务需求。" }
+          { title: "任务型模块化载荷", description: "支持集成热成像、气体检测等功能模块，满足安防及专业任务需求。" },
+          { title: "耐冲击球壳", description: "高强度铝合金骨架支撑玻纤复合外壳，外层耐磨防滑，适合在不平整路面滚动巡查。" },
+          { title: "滚动与姿态稳定", description: "内部重摆偏心驱动球体滚动，高速飞轮根据惯性测量单元的反馈调整姿态，减轻振动和侧倾。" },
+          { title: "长距离巡查", description: "快拆电池在低速巡航下典型续航约 4 小时。值守人员可用电脑或安卓终端查看园区边界、仓库及交通枢纽。" }
         ],
+        packageContents: "机器球本体、电源适配器、遥控手柄及用户手册。",
         specs: [
           { label: "整机直径", value: "700 mm" },
           { label: "整机质量", value: "110 kg（含电池、不含载荷）" },
           { label: "有效载荷", value: "20 kg" },
           { label: "最大速度", value: "10 km/h" },
+          { label: "加速时间 · 0–10 km/h", value: "5 s" },
+          { label: "制动时间 · 10–0 km/h", value: "≤ 2.8 s" },
+          { label: "自由度", value: "重摆 2 个自由度，飞轮 2 轴" },
+          { label: "最大工作噪声", value: "≤ 55 dB" },
+          { label: "操作终端", value: "电脑 / 安卓终端" },
+          { label: "遥控手柄", value: "大尺寸、高分辨率、高刷新率显示屏" },
           { label: "最大爬坡角度", value: "10°" },
-          { label: "最大越障高度", value: "50 mm" },
+          { label: "最大越障高度", value: "50 mm，取决于抓地力和初始速度" },
           { label: "连续转弯半径", value: "≤1.5 m" },
           { label: "工作温度", value: "−40 ℃ 至 60 ℃" },
           { label: "连接方式", value: "4G / 5G / Wi-Fi" },
           { label: "电池能量", value: "2220 Wh" },
           { label: "典型续航", value: "4 h（由低速巡航工况测得）" },
-          { label: "充电时长", value: "约 5 h" }
+          { label: "充电时长", value: "约 5 h，支持地面直接充电" }
         ],
         note: "产品参数可能因迭代存在差异，请以实际交付为准。实际性能可能因使用环境及操作方式不同而存在差异。",
-        payloads: ["支持安装兼容的功能模块与传感器", "内置48V 锂电池（12S10P）", "可为载荷传感器供电"]
+        payloads: ["标准化接口，可按任务接入热成像或气体检测传感器", "内置48V 锂电池（12S10P）", "可为载荷传感器供电"]
       }
     ]
   },
@@ -258,11 +305,24 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "360°全景視野", description: "搭載四路低照度攝像頭，幫助操作人員實時查看機器人周圍環境，減少視覺盲區。" },
           { title: "超視距遠程遙操", description: "支持超視距遠程操作，實現實時控制與現場態勢感知，讓操作人員能夠在安全距離外執行任務。" },
-          { title: "足式與輪足式雙形態可選", description: "根據不同地形及巡檢任務需求，靈活選擇適合的機器人配置。" }
+          { title: "足式與輪足式雙形態可選", description: "根據不同地形及巡檢任務需求，靈活選擇適合的機器人配置。" },
+          { title: "多終端遙控", description: "在值班室用電腦查看整片巡區，也可在現場用安卓終端控制機器人靠近目標。" },
+          { title: "雙向對講與 AI 語音", description: "值守人員可以通過機器人與現場人員實時對話，也可用 AI 語音播報提示。" },
+          { title: "巡檢錄像與回看", description: "日常巡邏可開啓自動循環錄像，發現異常時可手動錄制，便於事後核查。" }
         ],
+        packageContents: "機器人本體、電池、電源適配器、充電底座、遙控手柄及用戶手冊。拉桿箱可選配。",
         specs: [
           { label: "整機質量（含電池）· 點足版", value: "15.5 kg" },
           { label: "整機質量（含電池）· 輪足版", value: "22.5 kg" },
+          { label: "站立尺寸 · 點足版", value: "630 × 360 × 495 mm" },
+          { label: "站立尺寸 · 輪足版", value: "630 × 430 × 565 mm" },
+          { label: "俯臥尺寸 · 點足版", value: "670 × 425 × 215 mm" },
+          { label: "俯臥尺寸 · 輪足版", value: "690 × 540 × 215 mm" },
+          { label: "驅動配置", value: "兩版均配備 12 個關節，輪足版另配 4 個輪轂電機" },
+          { label: "指示燈", value: "運行警示燈、狀態指示燈" },
+          { label: "SIM 卡", value: "實體 SIM 卡或 eSIM" },
+          { label: "適配器輸入", value: "AC 110–240 V" },
+          { label: "遙控手柄", value: "大尺寸、高分辨率、高刷新率顯示屏" },
           { label: "視覺系統", value: "廣角星光級攝像頭×4" },
           { label: "影片編碼", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
           { label: "通信方式", value: "4G / 5G / Wi-Fi" },
@@ -286,24 +346,34 @@ const catalogues: Record<Locale, Catalogue> = {
         benefits: [
           { title: "原地轉向", description: "支持可控的原地轉向，能夠在狹窄空間內靈活機動。" },
           { title: "遠程偵察", description: "通過實時影片傳輸，支持操作人員遠程查看和評估可疑區域的現場情況。" },
-          { title: "任務型模塊化載荷", description: "支持集成熱成像、氣體檢測等功能模塊，滿足安防及專業任務需求。" }
+          { title: "任務型模塊化載荷", description: "支持集成熱成像、氣體檢測等功能模塊，滿足安防及專業任務需求。" },
+          { title: "耐衝擊球殼", description: "高強度鋁合金骨架支撐玻纖復合外殼，外層耐磨防滑，適合在不平整路面滾動巡查。" },
+          { title: "滾動與姿態穩定", description: "內部重擺偏心驅動球體滾動，高速飛輪根據慣性測量單元的反饋調整姿態，減輕振動和側傾。" },
+          { title: "長距離巡查", description: "快拆電池在低速巡航下典型續航約 4 小時。值守人員可用電腦或安卓終端查看園區邊界、倉庫及交通樞紐。" }
         ],
+        packageContents: "機器球本體、電源適配器、遙控手柄及用戶手冊。",
         specs: [
           { label: "整機直徑", value: "700 mm" },
           { label: "整機質量", value: "110 kg（含電池、不含載荷）" },
           { label: "有效載荷", value: "20 kg" },
           { label: "最大速度", value: "10 km/h" },
+          { label: "加速時間 · 0–10 km/h", value: "5 s" },
+          { label: "制動時間 · 10–0 km/h", value: "≤ 2.8 s" },
+          { label: "自由度", value: "重擺 2 個自由度，飛輪 2 軸" },
+          { label: "最大工作噪聲", value: "≤ 55 dB" },
+          { label: "操作終端", value: "電腦 / 安卓終端" },
+          { label: "遙控手柄", value: "大尺寸、高分辨率、高刷新率顯示屏" },
           { label: "最大爬坡角度", value: "10°" },
-          { label: "最大越障高度", value: "50 mm" },
+          { label: "最大越障高度", value: "50 mm，視乎抓地力和初始速度" },
           { label: "連續轉彎半徑", value: "≤1.5 m" },
           { label: "工作溫度", value: "−40 ℃ 至 60 ℃" },
           { label: "連接方式", value: "4G / 5G / Wi-Fi" },
           { label: "電池能量", value: "2220 Wh" },
           { label: "典型續航", value: "4 h（由低速巡航工況測得）" },
-          { label: "充電時長", value: "約 5 h" }
+          { label: "充電時長", value: "約 5 h，支援地面直接充電" }
         ],
         note: "產品參數可能因迭代存在差異，請以實際交付為準。實際性能可能因使用環境及操作方式不同而存在差異。",
-        payloads: ["支持安裝兼容的功能模塊與傳感器", "內置48V 鋰電池（12S10P）", "可為載荷傳感器供電"]
+        payloads: ["標準化接口，可按任務接入熱成像或氣體檢測感測器", "內置48V 鋰電池（12S10P）", "可為載荷傳感器供電"]
       }
     ]
   }

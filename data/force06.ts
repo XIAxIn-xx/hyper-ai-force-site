@@ -10,7 +10,7 @@ const en = {
   category: "Autonomous Off-Road Cargo Platform",
   caption: "Off-road cargo platform",
   tagline: "Move cargo. Power the job site.",
-  description: "FORCEO6 carries tools, spare parts, and supplies across rough terrain. It can follow a crew member or navigate between waypoints, even where satellite signals are weak or unavailable.",
+  description: "FORCEO6 combines a four-wheel off-road chassis with a modular cargo platform for tools, spare parts and supplies. It can follow a crew member or navigate between waypoints, even where satellite signals are weak or unavailable.",
   back: "All Products", demo: "Request a Demo", specs: "Key Specifications", learn: "Explore FORCEO6",
   metrics: ["Maximum payload", "Max. grade at full load", "External power"],
   benefitsTitle: "Transport and Field Operations",
@@ -48,7 +48,7 @@ const en = {
 
 const zhCN: typeof en = {
   category: "自主越野载货平台", caption: "越野载货平台", tagline: "运送物资，为作业现场供电。",
-  description: "FORCEO6 可在崎岖地形运送工具、备件和补给。即使卫星信号微弱或不可用，也能跟随作业人员或在航点之间行驶。",
+  description: "FORCEO6 采用四轮越野底盘和模块化承载结构，可按任务装载工具、备件及补给，在崎岖地形运输物资。即使卫星信号微弱或不可用，也能跟随作业人员或在航点之间行驶。",
   back: "全部产品", demo: "预约演示", specs: "关键参数", learn: "了解 FORCEO6",
   metrics: ["最大载荷", "满载最大爬坡能力", "对外供电"],
   benefitsTitle: "物资运输与设备作业",
@@ -85,7 +85,7 @@ const zhCN: typeof en = {
 
 const zhHK: typeof en = {
   category: "自主越野載貨平台", caption: "越野載貨平台", tagline: "運送物資，為作業現場供電。",
-  description: "FORCEO6 可在崎嶇地形運送工具、備件和補給。即使衛星訊號微弱或無法接收，也能跟隨作業人員或在航點之間行駛。",
+  description: "FORCEO6 採用四輪越野底盤和模組化承載結構，可按任務裝載工具、備件及補給，在崎嶇地形運送物資。即使衛星訊號微弱或無法接收，也能跟隨作業人員或在航點之間行駛。",
   back: "全部產品", demo: "預約演示", specs: "關鍵參數", learn: "了解 FORCEO6",
   metrics: ["最大載重", "滿載最大爬坡能力", "對外供電"],
   benefitsTitle: "物資運輸與設備作業",

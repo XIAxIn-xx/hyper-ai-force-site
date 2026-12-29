@@ -1,3 +1,4 @@
+import { DeploymentStats } from "@/components/sections/DeploymentStats";
 import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { HomeRail } from "./HomeRail";
 import { ForceSignature } from "./ForceSignature";
@@ -50,13 +51,14 @@ export function HomeStory({ locale }: { locale: Locale }) {
     </section>
     <section id="home-field" className={styles.section}>
       <AuroraBackground tone="pearl" />
+      <DeploymentStats locale={locale} />
       <Reveal className={`section-shell ${styles.caseGrid}`}>
         <Image unoptimized src="/images/generated/glp-case-study-a-poster-20261123.jpg" alt={copy.field.imageAlt}
           width={1920} height={1080} className={styles.caseImage} />
         <div>
           <p className={styles.eyebrow}>{copy.field.eyebrow}</p>
           <h2 className={styles.heading}>{copy.field.name}</h2>
-          <p className={styles.support}>{copy.field.description}</p>
+          <p className={styles.support}>{copy.field.description} {copy.field.outcome}</p>
           <Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </Reveal>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import { NumberTicker } from "@/components/ui/lab/NumberTicker";
 import type { HyperContent } from "@/data/hyper";
 import styles from "./CaseMetrics.module.css";
@@ -9,7 +9,6 @@ import styles from "./CaseMetrics.module.css";
 export function CaseMetrics({ metrics }: { metrics: HyperContent["caseStudy"]["metrics"] }) {
   const ref = useRef<HTMLDListElement>(null);
   const visible = useInView(ref, { once: true });
-  const reduced = useReducedMotion();
   return <dl ref={ref} className={styles.metrics}>
     {metrics.map(({ value, label }, index) => {
       const percent = Number(value.match(/\d+/)?.[0]);
@@ -25,7 +24,7 @@ export function CaseMetrics({ metrics }: { metrics: HyperContent["caseStudy"]["m
               strokeDashoffset={100 - percent} className={styles.arc}
               style={{ animationPlayState: visible ? "running" : "paused", animationDelay: delay + "s" }} />
           </svg>
-          <span aria-hidden="true">{value[0]}{reduced ? percent : <NumberTicker value={percent} delay={delay} />}%</span>
+          <span aria-hidden="true">{value[0]}{<NumberTicker value={percent} delay={delay} />}%</span>
         </dd>
       </div>;
     })}
