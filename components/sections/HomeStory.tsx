@@ -41,6 +41,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
       </div>
     </section>
     <section id="home-applications" className={styles.section}>
+      <AuroraBackground tone="pearl" />
       <div className="section-shell">
         <SectionIntro {...copy.applications} />
         <Reveal><SceneSwitcher scenes={scenes} /></Reveal>
@@ -48,7 +49,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
       </div>
     </section>
     <section id="home-field" className={styles.section}>
-      <AuroraBackground tone="polar" />
+      <AuroraBackground tone="pearl" />
       <Reveal className={`section-shell ${styles.caseGrid}`}>
         <Image unoptimized src="/images/generated/glp-case-study-a-poster-20261123.jpg" alt={copy.field.imageAlt}
           width={1920} height={1080} className={styles.caseImage} />

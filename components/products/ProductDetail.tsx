@@ -1,3 +1,4 @@
+import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { ProductHero } from "./ProductHero";
 import { FieldVideo } from "@/components/site/FieldVideo";
 import Image from "next/image";
@@ -30,7 +31,8 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
       <Header content={content} productSlug={slug} />
       <main id="main-content">
         <ProductHero locale={locale} slug={slug} />
-        <section id="product-benefits" className="section-summary">
+        <section id="product-benefits" className="pearl-surface section-summary">
+          <AuroraBackground tone="pearl" />
           <div className="section-shell">
             <h2>{copy.benefits}</h2>
             <div className="mt-9 grid gap-8 md:grid-cols-3">
@@ -44,7 +46,8 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
           </div>
         </section>
         {slug === "force-01" && (
-          <section className="titanium-section light-copy" aria-labelledby="field-video-title">
+          <section className="pearl-surface titanium-section light-copy" aria-labelledby="field-video-title">
+            <AuroraBackground tone="pearl" />
             <div className="section-shell">
               <h2 id="field-video-title" className="text-3xl font-bold md:text-4xl">{["FORCEO1 in action", "FORCEO1 实拍演示", "FORCEO1 實拍演示"][language]}</h2>
               <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -60,7 +63,8 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
             </div>
           </section>
         )}
-        <section id="product-applications" className="titanium-section light-copy">
+        <section id="product-applications" className="pearl-surface titanium-section light-copy">
+          <AuroraBackground tone="pearl" />
           <div className="section-shell">
             <h2>{copy.applications}</h2>
             <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -76,7 +80,8 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
             <p className="editorial-scene-note">{editorial[locale].sceneNote}</p>
           </div>
         </section>
-        <section id="specifications" className="scroll-mt-20 titanium-section light-copy py-20">
+        <section id="specifications" className="pearl-surface scroll-mt-20 titanium-section light-copy py-20">
+          <AuroraBackground tone="pearl" />
           <div className="section-shell grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-3xl font-bold">{copy.specs}</h2>

@@ -1,3 +1,4 @@
+import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { ProductHero } from "./ProductHero";
 import Image from "next/image";
 import { Check } from "lucide-react";
@@ -15,13 +16,15 @@ export function Force06Page({ locale }: { locale: Locale }) {
     <Header content={content} />
     <main id="main-content">
       <ProductHero locale={locale} slug="force-06" />
-      <section className={styles.benefits} aria-labelledby="force-06-benefits">
+      <section className={`pearl-surface ${styles.benefits}`} aria-labelledby="force-06-benefits">
+        <AuroraBackground tone="pearl" />
         <div className="section-shell">
           <h2 id="force-06-benefits">{copy.benefitsTitle}</h2>
           <div className={styles.benefitsGrid}>{copy.benefits.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
         </div>
       </section>
-      <section className={styles.applications} aria-labelledby="force-06-applications">
+      <section className={`pearl-surface ${styles.applications}`} aria-labelledby="force-06-applications">
+        <AuroraBackground tone="pearl" />
         <div className="section-shell">
           <h2 id="force-06-applications">{copy.applicationsTitle}</h2>
           <p className={styles.intro}>{copy.applicationsNote}</p>
@@ -31,7 +34,8 @@ export function Force06Page({ locale }: { locale: Locale }) {
           </article>)}</div>
         </div>
       </section>
-      <section className={styles.operation} aria-labelledby="force-06-operation">
+      <section className={`pearl-surface ${styles.operation}`} aria-labelledby="force-06-operation">
+        <AuroraBackground tone="pearl" />
         <div className="section-shell">
           <p className={styles.category}>{copy.actionCategory}</p>
           <h2 id="force-06-operation">{copy.actionTitle}</h2>
@@ -43,7 +47,8 @@ export function Force06Page({ locale }: { locale: Locale }) {
           <div className={styles.notice}><p><strong>{copy.actionNotice}</strong></p><p>{copy.rollout}</p></div>
         </div>
       </section>
-      <section className={styles.specs} id="specifications" aria-labelledby="force-06-specs">
+      <section className={`pearl-surface ${styles.specs}`} id="specifications" aria-labelledby="force-06-specs">
+        <AuroraBackground tone="pearl" />
         <div className="section-shell">
           <h2 id="force-06-specs">{copy.specs}</h2>
           <div className={styles.specGrid}>

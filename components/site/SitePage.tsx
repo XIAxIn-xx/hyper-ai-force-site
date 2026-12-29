@@ -1,4 +1,5 @@
 import { homeCopy } from "@/data/home";
+import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { LabField } from "@/components/site/LabVisuals";
 import { SignalField } from "@/components/site/SignalField";
 import Link from "next/link";
@@ -45,7 +46,8 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
           </div>
         </div>
       </section>
-      <div id="route-content" className="route-content">
+      <div id="route-content" className="route-content pearl-surface">
+      <AuroraBackground tone="pearl" />
       {section === "products" && <ProductsSection locale={locale} />}
       {section === "technology" && <CapabilitySystemSection content={content} />}
       {section === "solutions" && <>
@@ -81,13 +83,13 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
       </section>}
       {section === "collaboration" && <ProjectQuestions locale={locale} />}
       {legal && <div className="section-shell legal-reading-layout"><nav className="legal-reading-nav" aria-label={editorial[locale].index}>{legalCopy[locale][section]?.map((block, index) => <a href={`#policy-${index}`} key={block.heading}>{block.heading}</a>)}</nav><article className="space-y-10 py-16">{legalCopy[locale][section]?.map((block, index) => <section id={`policy-${index}`} key={block.heading}><h2 className="text-2xl font-semibold text-[var(--text-primary-light)]">{block.heading}</h2>{block.paragraphs.map(text => <p key={text} className="mt-4 whitespace-pre-line text-base leading-8 text-slate-600">{text}</p>)}</section>)}{section === "privacy" && <Link href={localizedPath(locale, "cookies")} className="inline-block text-[var(--brand-link-light)] underline">{copy.cookies}</Link>}</article></div>}
-      </div>
       {target && <div className="section-shell border-t border-slate-300 py-9">
         <Link href={localizedPath(locale, target)} data-analytics-event={target === "contact" ? "inquiry_click" : undefined}
           className="inline-flex min-h-11 items-center gap-4 font-semibold text-[var(--brand-link-light)] hover:underline">
           {copy[target]} <span aria-hidden="true">→</span>
         </Link>
       </div>}
+      </div>
     </main>
     <Footer content={content} />
   </div>;

@@ -26,7 +26,7 @@ export function AuroraBackground({tone}: {tone:"hero"|"pearl"|"polar"|"dusk"}) {
     };
   }, []);
 
-  return <div ref={ref} className={`${styles.aurora} ${styles[tone]}`} aria-hidden="true">
+  return <div ref={ref} data-aurora={tone} className={`${styles.aurora} ${styles[tone]}`} aria-hidden="true">
     <div className={styles.curtain} />
     {tone === "pearl" && <GridPattern width={54} height={54} className={styles.grid} />}
   </div>;
