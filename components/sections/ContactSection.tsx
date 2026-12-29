@@ -1,4 +1,5 @@
 "use client";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 
 import Script from "next/script";
 import Link from "next/link";
@@ -271,6 +272,7 @@ function ContactForm({ content, defaultProduct }: ContactSectionProps) {
               <ZhText>{content.contact.address}</ZhText>
             </div>
           </div>
+          <SocialLinks locale={locale} />
         </Reveal>
         <Reveal delay={0.1}>
           <form noValidate onSubmit={handleSubmit} className="metallic-surface metallic-brushed metallic-edge grid gap-4 rounded-xl p-5 text-white md:p-7">

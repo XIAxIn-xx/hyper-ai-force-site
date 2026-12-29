@@ -1,0 +1,17 @@
+.row, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.row { margin-top: 24px; column-gap: 20px; font-size: 14px; font-weight: 600; }
+.links > a, .row button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 50%; color: inherit; transition: background .2s, color .2s;
+}
+.row > .links button { margin-left: 6px; border-radius: 10px; }
+.links > a:hover, .row button:hover, .panel button[aria-pressed=true] {
+  background: var(--brand-orange); color: #06101a; border-color: transparent;
+}
+.panel { margin: auto; padding: 0; width: min(340px, 94vw); max-height: 94dvh; border-radius: 20px; color: #102030; background: white; }
+.panel::backdrop { background: #06101ab3; }
+.panel > div { padding: 12px 20px 24px; }
+.panel .links { margin-top: 12px; justify-content: center; }
+.panel a { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; }
+.panel img { flex-basis: 100%; min-width: 0; width: 100%; height: min(310px, 50dvh); object-fit: contain; }
