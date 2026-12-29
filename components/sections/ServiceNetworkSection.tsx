@@ -32,8 +32,8 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {serviceItems.map((item, index) => {
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {serviceItems.map((item) => {
               const Icon = getIcon(item.icon);
               const descriptionItems = item.description
                 .split(/[;；]/)

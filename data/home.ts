@@ -56,16 +56,16 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       }
     },
     applications: {
-      eyebrow: "APPLICATIONS", title: "Built for the Real World.", body: "From public safety to industrial operations, our robotic systems extend human presence into environments where mobility, visibility, and safety matter most.", cta: "Explore Applications",
+      eyebrow: "APPLICATIONS", title: "Robotic Security Solutions", body: "HAIF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.", cta: "Explore Applications",
       items: [
         { title: "Public Safety & Emergency Response", body: "Supporting remote observation and situational awareness in hazardous or uncertain environments." },
-        { title: "Industrial & Remote Operations", body: "Enabling remote visibility and inspection across industrial facilities and hard-to-reach sites." },
+        { title: "Industrial Sites", body: "For nighttime patrols across large sites, let the robot patrol on the scene while operators remain at a safe distance." },
         { title: "Logistics & Warehousing", body: "Supporting inspection and site monitoring across warehouses and logistics facilities." },
         { title: "Property & Facility Security", body: "Extending observation and security operations across commercial properties and managed facilities." }
       ]
     },
     technology: {
-      eyebrow: "TECHNOLOGY", title: "Integrated Robotic Systems.", body: "Connecting mobility, perception, communications and operator control within one deployment architecture.", cta: "Explore Technology", solutions: "Explore Solutions",
+      eyebrow: "TECHNOLOGY", title: "Robots, Payloads and Software", body: "Find the right combination of robots, payloads and software for your site and security needs.", cta: "Explore Technology", solutions: "Explore Solutions",
       imageAlt: "Existing RSP platform interface showing a site map and perception view", note: "Capabilities, software and payloads depend on the selected system and project configuration. Remote operation, assisted functions and autonomous modes are distinct and must be confirmed for the deployment.",
       items: [
         { title: "Robotic Platforms", body: "Mobility and modular hardware designed for real-world operations." },
@@ -74,7 +74,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     value: {
-      eyebrow: "WHY HYPER AIFORCE", title: "Operational Value.\nEngineering Focus.", body: "Robotic deployment focused on personnel safety, remote visibility and operational efficiency.",
+      eyebrow: "WHY HYPER AIFORCE", title: "Remote Site Monitoring", body: "Live video enables remote assessment of suspicious areas.",
       items: [
         { label: "Safety", title: "Reduced Personnel Exposure.", body: "Support remote assessment before personnel enter hazardous or uncertain environments." },
         { label: "Presence", title: "Remote Site Visibility.", body: "Connect operators with site observations and ultra-range teleoperation functions." },
@@ -82,7 +82,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     field: {
-      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Inspection Project", description: "Connecting robotic inspection, the RSP platform and on-site operations in a logistics park environment.", outcome: "The project brings remote site visibility, inspection records and coordinated task management into one operating workflow.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
+      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", outcome: "The project brings remote site visibility, inspection records and coordinated task management into one operating workflow.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
     },
     philosophy: {
       eyebrow: "OUR PHILOSOPHY", title: "Our Philosophy", pillars: [
@@ -131,23 +131,23 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         }
       }
     },
-    applications: { eyebrow: "应用场景", title: "为真实世界而打造。", body: "从公共安全到工业作业，在移动能力、现场视野与人员安全至关重要的环境中，延伸人的在场能力。", cta: "探索应用场景", items: [
+    applications: { eyebrow: "应用场景", title: "多元场景，智能协作", body: "结合机器人移动能力、智能感知与远程协同技术，为不同作业环境提供灵活、高效的智能机器人解决方案。", cta: "探索应用场景", items: [
       { title: "公共安全与应急响应", body: "支持在危险或不确定环境中的远程观察与态势感知。" },
-      { title: "工业与远程作业", body: "为工业设施与难以抵达的场地提供远程视野及巡检支持。" },
+      { title: "工业园区", body: "可实现自主巡检、设备监测与异常核验，提升日常运营效率与精细化管理水平。" },
       { title: "物流与仓储", body: "支持仓库及物流设施的巡检与现场监测。" },
       { title: "物业与设施安防", body: "将观察与安防作业延伸至商业物业和受管理设施。" }
     ] },
-    technology: { eyebrow: "技术体系", title: "协同运行的技术体系。", body: "将移动、感知、通信与人的控制相连接，构建软硬件协同的机器人体系。", cta: "探索技术能力", solutions: "探索解决方案", imageAlt: "现有 RSP 平台界面，展示场地地图与感知视图", note: "具体能力、软件及载荷取决于所选系统和项目配置。远程操作、辅助功能与自主模式有所区别，部署前需按项目确认。", items: [
+    technology: { eyebrow: "技术体系", title: "智能协同，拓展作业边界", body: "整合机器人硬件、AI算法与运营管理平台，围绕设备接入、资产管理、任务调度、状态监测及数据分析，支持机器人规模化部署与集中化运营。", cta: "探索技术能力", solutions: "探索解决方案", imageAlt: "现有 RSP 平台界面，展示场地地图与感知视图", note: "具体能力、软件及载荷取决于所选系统和项目配置。远程操作、辅助功能与自主模式有所区别，部署前需按项目确认。", items: [
       { title: "机器人平台", body: "面向真实作业的移动能力与模块化硬件。" },
       { title: "远程连接", body: "通过网络连接异地操作人员与现场机器人，支持超视距（BVLOS）作业，具体范围取决于通信覆盖与配置。" },
       { title: "智能系统", body: "以感知、作业软件与任务管理能力支持有效部署。" }
     ] },
-    value: { eyebrow: "为什么选择超流智能", title: "工程能力，\n服务现场运营。", body: "智能机器人应当超越技术展示，为真实作业创造切实的价值。", items: [
+    value: { eyebrow: "为什么选择超流智能", title: "远程掌握现场情况", body: "帮助安防人员远程掌握现场情况、识别潜在风险并及时响应，提升安防效率，降低人员作业风险。", items: [
       { label: "安全", title: "降低人员暴露风险。", body: "通过机器人观察与探索，减少人员进入危险或不确定环境的需要。" },
       { label: "在场", title: "获取远程现场视野。", body: "通过超远距遥操，跨场地获取实时视野并操控机器人，延伸人的作业触达。" },
       { label: "效率", title: "优化现场作业流程。", body: "减少重复到访，让团队将更多精力投入更高价值的任务。" }
     ] },
-    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "普洛斯物流园巡检项目", description: "在物流园环境中，将机器人巡检、RSP 平台与现场运营连接起来。", outcome: "项目将远程现场观察、巡检记录与协同任务管理纳入统一的作业流程。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
+    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", outcome: "项目将远程现场观察、巡检记录与协同任务管理纳入统一的作业流程。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
       eyebrow: "我们的理念", title: "我们的理念", pillars: [
         { word: "AI.", label: "思考之力。", verbs: "感知。理解。决策。" },
@@ -190,23 +190,23 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         }
       }
     },
-    applications: { eyebrow: "應用場景", title: "為真實世界而打造。", body: "從公共安全到工業作業，在移動能力、現場視野與人員安全至關重要的環境中，延伸人的在場能力。", cta: "探索應用場景", items: [
+    applications: { eyebrow: "應用場景", title: "多元場景，智能協作", body: "結合機器人移動能力、智能感知與遠程協同技術，為不同作業環境提供靈活、高效的智能機器人解決方案。", cta: "探索應用場景", items: [
       { title: "公共安全與應急響應", body: "支援在危險或不確定環境中的遠端觀察與態勢感知。" },
-      { title: "工業與遠端作業", body: "為工業設施與難以抵達的場地提供遠端視野及巡檢支援。" },
+      { title: "工業園區", body: "可實現自主巡檢、設備監測與異常核驗，提升日常運營效率與精細化管理水平。" },
       { title: "物流與倉儲", body: "支援倉庫及物流設施的巡檢與現場監測。" },
       { title: "物業與設施安防", body: "將觀察與安防作業延伸至商業物業和受管理設施。" }
     ] },
-    technology: { eyebrow: "技術體系", title: "協同運行的技術體系。", body: "將移動、感知、通訊與人的控制相連接，構建軟硬件協同的機械人體系。", cta: "探索技術能力", solutions: "探索解決方案", imageAlt: "現有 RSP 平台介面，展示場地地圖與感知視圖", note: "具體能力、軟件及載荷取決於所選系統和項目配置。遠端操作、輔助功能與自主模式有所區別，部署前需按項目確認。", items: [
+    technology: { eyebrow: "技術體系", title: "智能協同，拓展作業邊界", body: "整合機器人硬件、AI算法與運營管理平台，圍繞設備接入、資產管理、任務調度、狀態監測及數據分析，支持機器人規模化部署與集中化運營。", cta: "探索技術能力", solutions: "探索解決方案", imageAlt: "現有 RSP 平台介面，展示場地地圖與感知視圖", note: "具體能力、軟件及載荷取決於所選系統和項目配置。遠端操作、輔助功能與自主模式有所區別，部署前需按項目確認。", items: [
       { title: "機械人平台", body: "面向真實作業的移動能力與模組化硬件。" },
       { title: "遠端連接", body: "透過網絡連接異地操作人員與現場機械人，支援超視距（BVLOS）作業，具體範圍取決於通訊覆蓋與配置。" },
       { title: "智能系統", body: "以感知、作業軟件與任務管理能力支援有效部署。" }
     ] },
-    value: { eyebrow: "為甚麼選擇超流智能", title: "工程能力，\n服務現場營運。", body: "智能機械人應當超越技術展示，為真實作業創造切實的價值。", items: [
+    value: { eyebrow: "為甚麼選擇超流智能", title: "遠程掌握現場情況", body: "幫助安防人員遠程掌握現場情況、識別潛在風險並及時響應，提升安防效率，降低人員作業風險。", items: [
       { label: "安全", title: "降低人員暴露風險。", body: "透過機械人觀察與探索，減少人員進入危險或不確定環境的需要。" },
       { label: "在場", title: "取得遠程現場視野。", body: "透過超遠距遙操，跨場地取得即時視野並操控機械人，延伸人的作業觸達。" },
       { label: "效率", title: "優化現場作業流程。", body: "減少重複到訪，讓團隊將更多精力投入更高價值的任務。" }
     ] },
-    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "普洛斯物流園巡檢項目", description: "在物流園環境中，將機械人巡檢、RSP 平台與現場營運連接起來。", outcome: "項目將遠端現場觀察、巡檢記錄與協同任務管理納入統一的作業流程。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
+    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", outcome: "項目將遠端現場觀察、巡檢記錄與協同任務管理納入統一的作業流程。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
       eyebrow: "我們的理念", title: "我們的理念", pillars: [
         { word: "AI.", label: "思考之力。", verbs: "感知。理解。決策。" },

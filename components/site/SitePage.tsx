@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getHyperContent, type Locale } from "@/data/hyper";
 import { labels, localizedPath, descriptions, legalSections, type Section } from "@/lib/site";
 import { legalCopy } from "@/data/legal";
-import { resources, resourceCopy } from "@/data/resources";
+import { ResourceLibrary } from "@/components/sections/ResourceLibrary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductsSection } from "@/components/sections/ProductsSection";
@@ -23,7 +23,6 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
   const content = getHyperContent(locale);
   const copy = labels[locale];
   const legal = legalSections.includes(section);
-  const resource = resourceCopy[locale];
   const home = homeCopy[locale];
   const summary = section === "technology" ? home.technology
     : section === "solutions" ? home.value : null;
@@ -57,18 +56,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
       {section === "collaboration" && <ServiceNetworkSection content={content} />}
       {section === "about" && <AboutSection content={content} />}
       {section === "contact" && <ContactSection content={content} />}
-      {section === "resources" && <section className="section-shell py-14">
-        {resources.map(item => (
-          <article key={item.id} className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 py-6">
-            <h2 className="text-xl font-semibold">{item.title || resource[item.category]}</h2>
-            {item.href ? <>
-              <p>{[item.product, item.language, item.version, item.updated].filter(Boolean).join(" · ")}</p>
-              <a href={item.href} download data-analytics-event="file_download" data-resource={item.id}
-                className="inline-flex min-h-11 items-center rounded-md brand-button px-5 font-medium">{resource.download}</a>
-            </> : <span className="text-sm text-slate-600">{resource.pending}</span>}
-          </article>
-        ))}
-      </section>}
+      {section === "resources" && <ResourceLibrary locale={locale} />}
       {summary && <section className="section-summary">
         <div className="section-shell">
           <h2>{summary.title}</h2>

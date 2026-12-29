@@ -13,7 +13,7 @@ const en = {
   description: "FORCEO6 carries tools, spare parts, and supplies across rough terrain. It can follow a crew member or navigate between waypoints, even where satellite signals are weak or unavailable.",
   back: "All Products", demo: "Request a Demo", specs: "Key Specifications", learn: "Explore FORCEO6",
   metrics: ["Maximum payload", "Max. grade at full load", "External power"],
-  benefitsTitle: "From the road to the worksite.",
+  benefitsTitle: "Transport and Field Operations",
   benefits: [
     ["Carry heavy loads over uneven ground", "Dual-motor four-wheel drive and independent suspension help FORCEO6 cross rutted tracks. With a full 200 kg payload, the platform can climb a 60% grade and has at least 230 mm of ground clearance."],
     ["Navigate without a satellite signal", "Onboard sensors map the terrain up to 50 m in every direction. FORCEO6 can navigate between waypoints, steer around stationary obstacles, and back up when it needs room to turn."],
@@ -51,7 +51,7 @@ const zhCN: typeof en = {
   description: "FORCEO6 可在崎岖地形运送工具、备件和补给。即使卫星信号微弱或不可用，也能跟随作业人员或在航点之间行驶。",
   back: "全部产品", demo: "预约演示", specs: "关键参数", learn: "了解 FORCEO6",
   metrics: ["最大载荷", "满载最大爬坡能力", "对外供电"],
-  benefitsTitle: "从道路到作业现场。",
+  benefitsTitle: "物资运输与设备作业",
   benefits: [
     ["在不平地面运输重载", "双电机四驱与独立悬架帮助 FORCEO6 通过有车辙的路面。满载 200 kg 时可攀爬 60% 坡度，最小离地间隙为 230 mm。"],
     ["无需卫星信号也能导航", "车载传感器可探测周围最远 50 m 的地形。FORCEO6 可沿航点行驶、绕开静止障碍，并在需要腾出转向空间时倒车。"],
@@ -88,7 +88,7 @@ const zhHK: typeof en = {
   description: "FORCEO6 可在崎嶇地形運送工具、備件和補給。即使衛星訊號微弱或無法接收，也能跟隨作業人員或在航點之間行駛。",
   back: "全部產品", demo: "預約演示", specs: "關鍵參數", learn: "了解 FORCEO6",
   metrics: ["最大載重", "滿載最大爬坡能力", "對外供電"],
-  benefitsTitle: "從道路到作業現場。",
+  benefitsTitle: "物資運輸與設備作業",
   benefits: [
     ["在不平地面運輸重載", "雙摩打四驅與獨立懸掛幫助 FORCEO6 通過有車轍的路面。滿載 200 kg 時可攀爬 60% 坡度，最小離地間隙為 230 mm。"],
     ["無需衛星訊號也能導航", "車載感應器可探測周圍最遠 50 m 的地形。FORCEO6 可沿航點行駛、繞開靜止障礙，並在需要騰出轉向空間時倒車。"],

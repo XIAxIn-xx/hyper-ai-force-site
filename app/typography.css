@@ -41,8 +41,7 @@ body main :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
-.pretty-copy .interior-hero h1,
-.pretty-copy .hero-message h1 {
+.pretty-copy .interior-hero h1 {
   font-size: var(--type-display);
   font-weight: 600;
   line-height: var(--heading-height);
@@ -50,10 +49,16 @@ body main :is(h1, h2, h3) {
 }
 
 .pretty-copy .hero-message h1 {
-  max-width: min(100%, 11em);
+  font-size:clamp(28px,10.65cqw,64px); font-weight:550; line-height:1.04; letter-spacing:-.048em;
+}
+.pretty-copy.zh-page .hero-message h1 {
+  font-size:clamp(27px,10.3cqw,58px); font-weight:600; line-height:1.22; letter-spacing:-.025em;
+}
+.pretty-copy .hero-summary {
+  font-size:clamp(15px,1.22vw,18px); line-height:1.65;
 }
 
-.pretty-copy :is(.hero-summary, .interior-hero-presentation p, .editorial-intro) {
+.pretty-copy :is(.interior-hero-presentation p, .editorial-intro) {
   font-size: var(--type-lead);
   line-height: var(--body-height);
 }
@@ -107,9 +112,7 @@ main dl dd {
 }
 
 @media (max-width: 700px) {
-  .zh-page .hero-message h1 {
-    font-size: min(var(--type-display), 9.8vw);
-  }
+  .pretty-copy .hero-summary { font-size:14px; line-height:1.6; }
 
   .pretty-copy .interior-hero-presentation h1 {
     font-size: clamp(1.875rem, 8.8vw, 2.25rem);

@@ -115,9 +115,9 @@ const content = {
     },
     overview: {
       eyebrow: "Solutions",
-      title: "Building a robotic solution loop",
+      title: "Autonomous Patrol and Teleoperation",
       copy:
-        "Autonomous patrol and ultra-range teleoperation form the core capabilities, while the RSP scheduling platform and backpack-and-sensor integration provide the software and hardware foundation for deployment.",
+        "By combining teleoperation, Beyond Visual Line of Sight (BVLOS) capabilities, autonomous patrol and tactical support, HAIF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.",
       steps: [
         { icon: "PackageCheck", label: "Task Assignment" },
         { icon: "CloudCog", label: "RSP Orchestration" },
@@ -130,10 +130,10 @@ const content = {
     capabilities: [
       {
         number: "01",
-        label: "Core Capability · Autonomous Navigation",
-        title: "Autonomous Perception and Navigation Across Complex Environments",
+        label: "Core Capability · 01",
+        title: "Autonomous Navigation",
         description:
-          "Autonomous navigation combines multimodal perception, real-time localization, intelligent path planning, and dynamic obstacle avoidance to enable autonomous inspection and continuous operation in complex environments.",
+          "Machine vision, multiple sensors and real-time localization help robots detect changes in their surroundings and adjust their routes.",
         capabilities: [
           "Multimodal Perception",
           "Real-Time Localization",
@@ -153,15 +153,15 @@ const content = {
       },
       {
         number: "02",
-        label: "Core Capability · Ultra-range Teleoperation",
-        title: "Ultra-range Teleoperation Beyond Line of Sight",
+        label: "Core Capability · 02",
+        title: "BVLOS Teleoperation",
         description:
-          "Ultra-range teleoperation connects operators with robots across distant sites for BVLOS (Beyond Visual Line of Sight) operation. Live video and motion control support human intervention when judgment is needed. Operating distance and latency depend on network coverage, link quality and deployment configuration.",
+          "View the scene remotely. Control the robot in real time. BVLOS stands for Beyond Visual Line of Sight.",
         capabilities: [
-          "Robot Access Across Distant Sites",
-          "Low-Latency Video and Control",
-          "Seamless Manual Handover",
-          "Rapid Exception Response"
+          "Multi-Terminal Control",
+          "Low-Latency Teleoperation",
+          "Two-Way Audio & AI Voice",
+          "Manual/Automatic Loop-Record"
         ],
         layout: "media-right",
         mediaType: "image",
@@ -176,10 +176,10 @@ const content = {
       },
       {
         number: "03",
-        label: "Software Platform · RSP (Robot Scheduling Platform)",
-        title: "Unified Robot Operations and Scalable Fleet Orchestration",
+        label: "Software Platform · RSP",
+        title: "Robot Scheduling Platform",
         description:
-          "RSP unifies robots, charging infrastructure, perception devices, and business systems in one platform, enabling centralized mission orchestration, fleet monitoring, and inspection data management across multi-robot operations.",
+          "RSP connects robots, sensors, charging stations and enterprise systems. Teams can assign tasks, track progress and review inspection records.",
         capabilities: [
           "Robot and System Integration",
           "Map and Mission Management",
@@ -200,20 +200,20 @@ const content = {
     ],
     applications: {
       eyebrow: "Applications",
-      title: "Built for physical security scenarios that prioritise safety, comprehensive coverage, and reliable operation.",
+      title: "Security Patrol",
       items: [
         {
           icon: "Map",
           label: "Warehousing & Logistics",
-          description: "Routine inspection across warehouse aisles, loading zones and park perimeters.",
+          description: "For nighttime patrols across large sites, let the robot patrol on the scene while operators remain at a safe distance.",
           keywords: ["Autonomous Patrol", "Anomaly Detection"],
           image: "/images/products/scenes-v2/force-01-warehouse.webp",
           imageAlt: "Quadruped robot outside a logistics park"
         },
         {
           icon: "Building2",
-          label: "Campus Security",
-          description: "Daily patrol and risk inspection for roads, perimeters and key areas.",
+          label: "Site Perimeters",
+          description: "Wide-area coverage with fewer on-site checks.",
           keywords: ["Wide Coverage", "Stable Operation"],
           image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "Quadruped robot patrolling an industrial campus entrance"
@@ -228,8 +228,8 @@ const content = {
         },
         {
           icon: "Siren",
-          label: "Community Security",
-          description: "Daily patrol for public areas, garages and key points in residential communities.",
+          label: "Private Property Patrol",
+          description: "For sites where protecting property is a priority, operate the robot remotely to carry out inspections more efficiently.",
           keywords: ["Reduced Repetitive Patrols", "Faster Response"],
           image: "/images/products/scenes-v2/force-01-villa.webp",
           imageAlt: "Quadruped robot patrolling a residential community"
@@ -238,24 +238,22 @@ const content = {
     },
     caseStudy: {
       eyebrow: "Featured Case · Logistics & Warehousing",
-      title: "GLP Logistics Park Robotic Inspection Project",
+      title: "GLP Logistics Park Robotic Inspection",
       intro:
-        "An integrated deployment combining quadruped robots, the RSP cloud control platform and data acquisition infrastructure to deliver an end-to-end logistics-park inspection solution covering task scheduling, autonomous inspection, real-time monitoring and data optimisation.",
+        "HAiF deployed FORCE 01 quadruped robots at GLP Logistics Park for scheduled inspections. The site team uses RSP to assign tasks, track progress, manage inspection records and verify anomalies remotely.",
       mediaAlt: "Quadruped robot conducting an inspection at a GLP logistics park",
       metrics: [
-        { value: "↓ 60%", label: "Reducing manual inspection costs" },
-        { value: "↓ 80%", label: "Shortening anomaly response time" },
-        { value: "↑ 40%", label: "Improving inspection efficiency" }
+        { value: "−60%", label: "Manual inspection costs" },
+        { value: "−80%", label: "Anomaly response time" },
+        { value: "+40%", label: "Inspection efficiency" }
       ],
     },
     service: {
-      title: "Flexible Engagement, Tailored Deployment",
-      copy:
-        "You can choose leasing, modular enablement or full-stack delivery based on your project stage, application scenario and operating model, with support from deployment delivery through ongoing operations and maintenance.",
+      title: "Explore Partnerships",
+      copy: "Find the right combination of robots, payloads and software for your site and security needs.",
       items: [
-        { icon: "PackageCheck", label: "RaaS Leasing", description: "Robot body, payloads and scheduling platform provided together; monthly or periodic billing; low-barrier rapid deployment" },
-        { icon: "Cpu", label: "Modular Enablement", description: "Acquire AI perception, dispatch or communications modules separately; integrate with existing equipment or systems; improve existing system capabilities" },
-        { icon: "Handshake", label: "Full-Stack Delivery", description: "Robot body, payloads and scheduling platform; one-stop procurement of a robotic security solution; retain the assets for long-term operation" }
+        { icon: "PackageCheck", label: "Direct Purchase", description: "Businesses purchase robots and payloads for long-term use and manage deployment themselves." },
+        { icon: "Handshake", label: "Leasing for City Partners", description: "City partners lease robots for individual projects to provide inspection and on-site services to local customers." }
       ]
     },
     about: {
@@ -360,9 +358,9 @@ const content = {
     },
     overview: {
       eyebrow: "解決方案",
-      title: "構建機器人解決方案閉環",
+      title: "讓機器人感知環境、理解任務、協同行動",
       copy:
-        "自主巡航與超遠距遙操構成核心能力，RSP 調度平台與背包、傳感器集成提供軟硬件產品基礎，支援機器人部署與持續營運。",
+        "通過智能算法與統一管理平台，連接環境感知、任務決策、機器人執行與運營管理。",
       steps: [
         { icon: "PackageCheck", label: "任務下發" },
         { icon: "CloudCog", label: "RSP 統一調度" },
@@ -376,9 +374,9 @@ const content = {
       {
         number: "01",
         label: "核心能力 · 自主巡航",
-        title: "自主感知，全域巡航",
+        title: "讓機器人看見現場，更能識別變化",
         description:
-          "自主巡航融合多模態環境感知、實時定位、智能路徑規劃與動態障礙物避讓，實現複雜場景下的自主巡檢與持續作業。",
+          "融合機器視覺、多傳感器感知、空間定位與自主導航技術，使機器人能夠識別環境變化、發現潛在異常，並根據現場情況調整作業行為。",
         capabilities: ["多模態環境感知", "實時定位", "智能路徑規劃", "動態障礙物避讓"],
         layout: "media-left",
         mediaType: "video",
@@ -393,11 +391,11 @@ const content = {
       },
       {
         number: "02",
-        label: "核心能力 · 超遠距遙操",
-        title: "即時介入，精準接管",
+        label: "核心能力 · 超視距遠程遙操",
+        title: "遠程與智能協同控制",
         description:
-          "超遠距遙操（Ultra-range Teleoperation）透過網絡連接異地操作員與現場機器人，支援 BVLOS（Beyond Visual Line of Sight，超視距）作業。遇到突發狀況、複雜地形或需要人工判斷時，操作員可藉助即時視頻與移動控制介入。操作距離與時延取決於通訊覆蓋、鏈路質素及部署配置。",
-        capabilities: ["跨場地機器人接入", "低時延視頻與控制", "自主與人工模式無縫切換", "異常情況快速響應"],
+          "結合超視距遙操作、實時音影片通信與自動駕駛技術，支持人員遠程參與現場作業，降低空間距離及複雜環境對人員作業的限制。",
+        capabilities: ["多終端控制", "低時延遙操", "雙向語音對講與AI語音", "手動錄像／自動循環錄像"],
         layout: "media-right",
         mediaType: "image",
         mediaSrc: "/images/capabilities/teleoperation.png",
@@ -411,10 +409,10 @@ const content = {
       },
       {
         number: "03",
-        label: "軟件平台 · RSP（機器人調度平台）",
-        title: "統一接入，協同調度",
+        label: "資產運營平台",
+        title: "讓每一台機器人、每一次任務都可管理",
         description:
-          "RSP 將機器人、充電設施、感知設備與業務系統統一接入一個平台，實現集中任務編排、機器人集群監控與巡檢數據管理，為多機器人、多場景部署提供靈活且可擴展的平台基礎。",
+          "以 RSP（Robot Scheduling Platform）機器人調度平台為基礎，連接機器人、傳感設備、充電設施及企業業務系統，實現從設備接入、任務下發、現場執行到結果追溯的全過程管理。",
         capabilities: ["機器人與業務系統集成", "地圖與任務管理", "多機器人統一調度", "設備監控與巡檢數據管理"],
         layout: "media-left",
         mediaType: "image",
@@ -430,20 +428,20 @@ const content = {
     ],
     applications: {
       eyebrow: "應用場景",
-      title: "適用於注重安全、全面覆蓋與穩定運行的物理安全場景",
+      title: "多元場景，智能協作",
       items: [
         {
           icon: "Map",
-          label: "倉儲物流",
-          description: "面向倉庫通道、裝卸區域與園區周界的常態化巡檢。",
+          label: "園區與物流場所",
+          description: "可實現自主巡檢、設備監測與異常核驗，提升日常運營效率與精細化管理水平。",
           keywords: ["自主巡航", "異常識別"],
           image: "/images/products/scenes-v2/force-01-warehouse.webp",
           imageAlt: "物流園區外進行巡檢的四足機器人"
         },
         {
           icon: "Building2",
-          label: "園區安防",
-          description: "覆蓋道路、周界與重點區域的日常巡邏與風險排查。",
+          label: "園區邊界",
+          description: "適用於夜間、大範圍的高風險區域，機器現場巡邏，人員遠離風險。",
           keywords: ["大範圍覆蓋", "穩定運行"],
           image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "在工業園區入口巡邏的四足機器人"
@@ -458,8 +456,8 @@ const content = {
         },
         {
           icon: "Siren",
-          label: "社區安防",
-          description: "面向社區公共區域、地庫與重點點位的日常巡邏。",
+          label: "私人場所安全",
+          description: "適用於重視財產安全的場所，遠程遙操作業，提高巡檢效率。",
           keywords: ["減少重複巡邏", "提升響應效率"],
           image: "/images/products/scenes-v2/force-01-villa.webp",
           imageAlt: "在住宅社區巡邏的四足機器人"
@@ -468,26 +466,23 @@ const content = {
     },
     caseStudy: {
       eyebrow: "標竿案例 · 物流倉儲",
-      title: "普洛斯物流園區\n機器人巡檢項目",
+      title: "GLP物流園機器人巡檢",
       intro:
-        "透過四足機器人、RSP 雲端控制平台與數據採集平台協同部署，構建涵蓋任務調度、自主巡檢、即時監控與數據優化的一體化物流園區巡檢解決方案。",
+        "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。園區團隊通過 RSP 分配任務、跟蹤進度並管理巡檢記錄，可遠程覈實現場異常。",
       mediaAlt: "普洛斯物流園區內進行巡檢的四足機器人",
       metrics: [
-        { value: "↓ 60%", label: "降低人工巡檢成本" },
-        { value: "↓ 80%", label: "縮短異常應變時間" },
-        { value: "↑ 40%", label: "提升巡檢效率" }
+        { value: "−60%", label: "人工巡檢成本" },
+        { value: "−80%", label: "異常響應時間" },
+        { value: "+40%", label: "巡檢效率" }
       ],
   
     },
     service: {
-      
-      title: "靈活合作，按需部署",
-      copy:
-        "您可根據項目階段、應用場景與營運方式，靈活選擇租賃、模組化賦能或全棧式交付，並獲得從部署交付到持續運維的支持。",
+      title: "合作模式",
+      copy: "根據您的實際場景與安防需求，靈活配置機器人、功能載荷及軟件平台，打造適合您的智能安防解決方案。",
       items: [
-        { icon: "PackageCheck", label: "RaaS 租賃", description: "機器人本體+載荷+調度平台；客戶按月／按週期付費；低門檻快速部署" },
-        { icon: "Cpu", label: "模組化賦能", description: "單獨採購 AI 感知／調度／通信等模組化載荷；可接入客戶現有設備或系統；提高既有體系能力" },
-        { icon: "Handshake", label: "全棧式交付", description: "機器人本體+載荷+調度平台；一站式採購機器人安防解決方案；客戶自持資產並長期運行" }
+        { icon: "PackageCheck", label: "買斷", description: "企業一次性採購機器人及所需載荷，自主部署設備，滿足長期作業需求。" },
+        { icon: "Handshake", label: "租賃·城市合伙人", description: "城市合伙人按項目需求租賃機器人，為本地客戶提供巡檢與現場作業服務。" }
       ]
     },
     about: {
@@ -584,9 +579,9 @@ const content = {
     },
     overview: {
       eyebrow: "解决方案",
-      title: "构建机器人解决方案闭环",
+      title: "让机器人感知环境、理解任务、协同行动",
       copy:
-        "自主巡航与超远距遥操构成核心能力，RSP 调度平台与背包、传感器集成提供软硬件产品基础，支持机器人部署与持续运营。",
+        "通过智能算法与统一管理平台，连接环境感知、任务决策、机器人执行与运营管理。",
       steps: [
         { icon: "PackageCheck", label: "任务下发" },
         { icon: "CloudCog", label: "RSP 统一调度" },
@@ -600,9 +595,9 @@ const content = {
       {
         number: "01",
         label: "核心能力 · 自主巡航",
-        title: "自主感知，全域巡航",
+        title: "让机器人看见现场，更能识别变化",
         description:
-          "自主巡航融合多模态环境感知、实时定位、智能路径规划与动态避障，实现复杂场景下的自主巡检与持续作业。",
+          "融合机器视觉、多传感器感知、空间定位与自主导航技术，使机器人能够识别环境变化、发现潜在异常，并根据现场情况调整作业行为。",
         capabilities: ["多模态环境感知", "实时定位", "智能路径规划", "动态障碍物避让"],
         layout: "media-left",
         mediaType: "video",
@@ -617,11 +612,11 @@ const content = {
       },
       {
         number: "02",
-        label: "核心能力 · 超远距遥操",
-        title: "即时介入，精准接管",
+        label: "核心能力 · 超视距远程遥操",
+        title: "远程与智能协同控制",
         description:
-          "超远距遥操（Ultra-range Teleoperation）通过网络连接异地操作员与现场机器人，支持 BVLOS（Beyond Visual Line of Sight，超视距）作业。遇到突发状况、复杂地形或需要人工判断时，操作员可借助实时视频与移动控制介入。操作距离与时延取决于通信覆盖、链路质量及部署配置。",
-        capabilities: ["跨场地机器人接入", "低时延视频与控制", "自主与人工模式无缝切换", "异常情况快速响应"],
+          "结合超视距遥操作、实时音视频通信与自动驾驶技术，支持人员远程参与现场作业，降低空间距离及复杂环境对人员作业的限制。",
+        capabilities: ["多终端控制", "低时延遥操", "双向语音对讲与AI语音", "手动录像／自动循环录像"],
         layout: "media-right",
         mediaType: "image",
         mediaSrc: "/images/capabilities/teleoperation.png",
@@ -635,10 +630,10 @@ const content = {
       },
       {
         number: "03",
-        label: "软件平台 · RSP（机器人调度平台）",
-        title: "统一接入，协同调度",
+        label: "资产运营平台",
+        title: "让每一台机器人、每一次任务都可管理",
         description:
-          "RSP 将机器人、充电设施、感知设备与业务系统统一接入一个平台，实现集中任务编排、机器人集群监控与巡检数据管理，为多机器人、多场景部署提供灵活且可扩展的平台基础。",
+          "以 RSP（Robot Scheduling Platform）机器人调度平台为基础，连接机器人、传感设备、充电设施及企业业务系统，实现从设备接入、任务下发、现场执行到结果追溯的全过程管理。",
         capabilities: ["机器人与业务系统集成", "地图与任务管理", "多机器人统一调度", "设备监控与巡检数据管理"],
         layout: "media-left",
         mediaType: "image",
@@ -654,20 +649,20 @@ const content = {
     ],
     applications: {
       eyebrow: "应用场景",
-      title: "适用于注重安全、全面覆盖与稳定运行的物理安全场景",
+      title: "多元场景，智能协作",
       items: [
         {
           icon: "Map",
-          label: "仓储物流",
-          description: "面向仓库通道、装卸区域与园区周界的常态化巡检。",
+          label: "园区与物流场所",
+          description: "可实现自主巡检、设备监测与异常核验，提升日常运营效率与精细化管理水平。",
           keywords: ["自主巡航", "异常识别"],
           image: "/images/products/scenes-v2/force-01-warehouse.webp",
           imageAlt: "物流园区外进行巡检的四足机器人"
         },
         {
           icon: "Building2",
-          label: "园区安防",
-          description: "覆盖道路、周界与重点区域的日常巡逻与风险排查。",
+          label: "园区边界",
+          description: "适用于夜间、大范围的高风险区域，机器现场巡逻，人员远离风险。",
           keywords: ["大范围覆盖", "稳定运行"],
           image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "在工业园区入口巡逻的四足机器人"
@@ -676,14 +671,14 @@ const content = {
           icon: "Building2",
           label: sphereStory("zh-cn", "emergency").title,
           description: sphereStory("zh-cn", "emergency").body,
-          keywords: ["遠端觀察", "現場協調"],
+          keywords: ["远程观察", "现场协调"],
           image: "/images/products/force05-20261109/force-05-emergency.webp",
           imageAlt: "FORCEO5 辅助应急现场评估的场景示意"
         },
         {
           icon: "Siren",
-          label: "社区安防",
-          description: "面向社区公共区域、地库与重点点位的日常巡逻。",
+          label: "私人场所安全",
+          description: "适用于重视财产安全的场所，远程遥操作业，提高巡检效率。",
           keywords: ["减少重复巡逻", "提升响应效率"],
           image: "/images/products/scenes-v2/force-01-villa.webp",
           imageAlt: "在住宅社区巡逻的四足机器人"
@@ -692,26 +687,23 @@ const content = {
     },
     caseStudy: {
       eyebrow: "标杆案例 · 物流仓储",
-      title: "普洛斯物流园区\n机器人巡检项目",
+      title: "GLP物流园机器人巡检",
       intro:
-        "通过四足机器人、RSP 云控平台与数采平台协同部署，构建覆盖任务调度、自主巡检、实时监控与数据优化的一体化物流园区巡检解决方案。",
+        "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。园区团队通过 RSP 分配任务、跟踪进度并管理巡检记录，可远程核实现场异常。",
       mediaAlt: "普洛斯物流园区内进行巡检的四足机器人",
       metrics: [
-        { value: "↓ 60%", label: "降低人工巡检成本" },
-        { value: "↓ 80%", label: "缩短异常响应时间" },
-        { value: "↑ 40%", label: "提升巡检效率" }
+        { value: "−60%", label: "人工巡检成本" },
+        { value: "−80%", label: "异常响应时间" },
+        { value: "+40%", label: "巡检效率" }
       ],
     
     },
     service: {
-
-      title: "灵活合作，按需部署",
-      copy:
-        "您可根据项目阶段、应用场景与运营方式，灵活选择租赁、模块化赋能或全栈式交付，并获得从部署交付到持续运维的支持。",
+      title: "合作模式",
+      copy: "根据您的实际场景与安防需求，灵活配置机器人、功能载荷及软件平台，打造适合您的智能安防解决方案。",
       items: [
-        { icon: "PackageCheck", label: "RaaS 租赁", description: "机器人本体+载荷+调度平台；客户按月／按周期付费；低门槛快速部署" },
-        { icon: "Cpu", label: "模块化赋能", description: "单独采购 AI 感知／调度／通信等模块化载荷；可接入客户现有设备或系统；提高已有体系能力" },
-        { icon: "Handshake", label: "全栈式交付", description: "机器人本体+载荷+调度平台；一站式采购机器人安防解决方案；客户自持资产并长期运行" }
+        { icon: "PackageCheck", label: "买断", description: "企业一次性采购机器人及所需载荷，自主部署设备，满足长期作业需求。" },
+        { icon: "Handshake", label: "租赁·城市合伙人", description: "城市合伙人按项目需求租赁机器人，为本地客户提供巡检与现场作业服务。" }
       ]
     },
     about: {

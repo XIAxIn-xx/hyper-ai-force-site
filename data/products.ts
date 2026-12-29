@@ -15,7 +15,7 @@ export type Product = {
   category: string;
   tagline: string;
   description: string;
-  views: { label: string; src: string; width: number; height: number; weight?: string }[];
+  views: { label: string; src: string; width: number; height: number }[];
   highlights: { value: string; label: string }[];
   benefits: { title: string; description: string }[];
   specs: { label: string; value: string }[];
@@ -25,34 +25,33 @@ export type Product = {
 
 function sceneViews(locale: Locale, slug: Exclude<ProductSlug, "force-06">): Product["views"] {
   const scenes = slug === "force-01" ? [
-    { file: "villa", labels: ["Villa patrol · Legged", "别墅巡逻 · 点足版", "別墅巡邏 · 點足版"], width: 1672, height: 941, weight: 15.5 },
-    { file: "warehouse", labels: ["Warehouse · Wheeled-leg", "仓库巡检 · 轮足版", "倉庫巡檢 · 輪足版"], width: 1600, height: 900, weight: 22.5 },
-    { file: "home", labels: ["Home · Wheeled-leg", "室内巡检 · 轮足版", "室內巡檢 · 輪足版"], width: 1600, height: 738, weight: 22.5 },
-    { file: "factory", labels: ["Factory · Legged", "工厂巡逻 · 点足版", "工廠巡邏 · 點足版"], width: 1600, height: 740, weight: 15.5 },
-    { file: "station", labels: ["Station · Wheeled-leg", "车站巡检 · 轮足版", "車站巡檢 · 輪足版"], width: 1600, height: 738, weight: 22.5 },
-    { file: "fire", labels: ["Fireground assessment", "火情现场评估", "火情現場評估"], width: 1344, height: 756, weight: undefined },
+    { file: "villa", labels: ["Villa patrol · Legged", "别墅巡逻 · 点足版", "別墅巡邏 · 點足版"], width: 1672, height: 941 },
+    { file: "warehouse", labels: ["Warehouse · Wheeled-leg", "仓库巡检 · 轮足版", "倉庫巡檢 · 輪足版"], width: 1600, height: 900 },
+    { file: "home", labels: ["Home · Wheeled-leg", "室内巡检 · 轮足版", "室內巡檢 · 輪足版"], width: 1600, height: 738 },
+    { file: "factory", labels: ["Factory · Legged", "工厂巡逻 · 点足版", "工廠巡邏 · 點足版"], width: 1600, height: 740 },
+    { file: "station", labels: ["Station · Wheeled-leg", "车站巡检 · 轮足版", "車站巡檢 · 輪足版"], width: 1600, height: 738 },
+    { file: "fire", labels: ["Fireground assessment", "火情现场评估", "火情現場評估"], width: 1344, height: 756 },
   ] : [
-    { file: "street", labels: ["Street patrol", "街道巡逻", "街道巡邏"], width: 1671, height: 941, weight: undefined },
-    { file: "solar", labels: ["Solar farm", "光伏农场", "光伏農場"], width: 1672, height: 941, weight: undefined },
-    { file: "emergency", labels: ["Emergency assessment", "应急现场评估", "應急現場評估"], width: 1344, height: 756, weight: undefined },
-    { file: "parking", labels: ["Car park inspection", "车库巡检", "車庫巡檢"], width: 1672, height: 941, weight: undefined },
-    { file: "port", labels: ["Port patrol", "港口巡逻", "港口巡邏"], width: 1672, height: 941, weight: undefined },
-    { file: "closeup", labels: ["Product close-up", "产品特写", "產品特寫"], width: 1254, height: 1254, weight: undefined },
-    { file: "stadium", labels: ["Stadium security", "球场安保", "球場安保"], width: 1672, height: 941, weight: undefined },
-    { file: "terminal", labels: ["Terminal security", "航站楼安保", "航站樓安保"], width: 1448, height: 1086, weight: undefined },
-    { file: "event", labels: ["Event patrol", "大型活动巡查", "大型活動巡查"], width: 1344, height: 756, weight: undefined },
+    { file: "street", labels: ["Street patrol", "街道巡逻", "街道巡邏"], width: 1671, height: 941 },
+    { file: "solar", labels: ["Solar farm", "光伏农场", "光伏農場"], width: 1672, height: 941 },
+    { file: "emergency", labels: ["Emergency assessment", "应急现场评估", "應急現場評估"], width: 1344, height: 756 },
+    { file: "parking", labels: ["Car park inspection", "车库巡检", "車庫巡檢"], width: 1672, height: 941 },
+    { file: "port", labels: ["Port patrol", "港口巡逻", "港口巡邏"], width: 1672, height: 941 },
+    { file: "closeup", labels: ["Product close-up", "产品特写", "產品特寫"], width: 1254, height: 1254 },
+    { file: "stadium", labels: ["Stadium security", "球场安保", "球場安保"], width: 1672, height: 941 },
+    { file: "terminal", labels: ["Terminal security", "航站楼安保", "航站樓安保"], width: 1448, height: 1086 },
+    { file: "event", labels: ["Event patrol", "大型活动巡查", "大型活動巡查"], width: 1344, height: 756 },
   ];
   const language = locale === "en" ? 0 : locale === "zh-cn" ? 1 : 2;
-  return scenes.map(({ file, labels, width, height, weight }) => ({
+  return scenes.map(({ file, labels, width, height }) => ({
     label: labels[language], src: `/images/products/${slug === "force-05" ? "force05-20261109" : "scenes-v2"}/${slug}-${file}.webp`, width, height,
-    ...(weight ? { weight: `${locale === "en" ? "Approx. " : locale === "zh-cn" ? "约 " : "約 "}${weight} kg` } : {}),
   }));
 }
 
 type Catalogue = {
   eyebrow: string; title: string; copy: string; learnMore: string; demo: string;
   back: string; variants: string; views: string; benefits: string; specs: string;
-  weight: string; payloads: string; applications: string; related: string;
+  payloads: string; applications: string; related: string;
   scenarios: { label: string; description: string }[];
   items: Product[];
 };
@@ -62,8 +61,8 @@ const catalogues: Record<Locale, Catalogue> = {
     eyebrow: "FORCE SERIES", title: "Three platforms for field operations.",
     copy: "Send your physical avatar to observe, inspect and respond. Choose the form that fits your site and your task.",
     learnMore: "Explore Product", demo: "Request a Demo", back: "All Products",
-    variants: "Choose a variant", views: "Product views", benefits: "See clearly. Act remotely.",
-    specs: "Key Specifications", weight: "Estimated combined weight", payloads: "Configure for your task",
+    variants: "Choose a variant", views: "Product views", benefits: "Core Functions",
+    specs: "Key Specifications", payloads: "Modular Payloads",
     applications: "Where your presence matters", related: "Explore another FORCE robot",
     scenarios: [
       {
@@ -91,21 +90,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("en", "force-01"),
         highlights: [{ value: "360°", label: "Surrounding views" }, { value: "4 × 1080p", label: "Video encoding, up to 60 fps" }, { value: "4G / 5G", label: "Remote connectivity" }],
         benefits: [
-          { title: "Understand the scene before entering", description: "Four low-light cameras provide views around the robot, helping operators check blind spots and confirm changing conditions." },
-          { title: "Be there without the journey", description: "Live video and ultra-range teleoperation let operators at distant sites move the robot closer, change viewpoint and inspect without repeated site visits." },
-          { title: "Choose how you reach the scene", description: "Select a legged or wheeled-leg configuration to suit the routes and surfaces at your site. Add sensing payloads to match the task." }
+          { title: "360° Panoramic Views", description: "Four low-light cameras allow operators to check the robot’s surroundings and look into blind spots." },
+          { title: "BVLOS Teleoperation", description: "Enables BVLOS operation with real-time control and situational awareness from a safe distance." },
+          { title: "Point-footed or Wheeled-Leg Options", description: "Choose the configuration that fits your terrain and inspection tasks." }
         ],
         specs: [
-          { label: "Configuration", value: "Robot body + panoramic ultra-range teleoperation backpack" },
-          { label: "Backpack cameras", value: "4 × 2 MP low-light cameras" },
-          { label: "Video encoding", value: "Up to 4 × 1080p at 60 fps" },
-          { label: "Edge AI", value: "Up to 6 TOPS NPU, depending on module" },
-          { label: "Connectivity", value: "4G / 5G, Wi-Fi and Ethernet; wireless options vary by configuration" },
-          { label: "Reference operating range", value: "0–40°C" },
-          { label: "Development", value: "Python / C++ / ROS 2" }
+          { label: "Weight · FORCE 01", value: "15.5 kg" },
+          { label: "Weight · FORCE 01W", value: "22.5 kg" },
+          { label: "Camera Modules", value: "4 × 2MP Wide-Angle Starlight Cameras" },
+          { label: "Video Encoder", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
+          { label: "Connectivity", value: "4G / 5G / Wi-Fi" },
+          { label: "Control Terminal", value: "PC / Android Device" },
+          { label: "Step-Climbing Height", value: "> 160 mm" },
+          { label: "Max. Climbing Slope", value: "40°" },
+          { label: "Operating Temp", value: "−5 ℃ to 45 ℃" },
+          { label: "Battery Capacity", value: "198 Wh" },
+          { label: "Typical Runtime", value: "1.5 h" },
+          { label: "Charging Time", value: "Approx. 1 h" }
         ],
-        note: "Combined weight is calculated from the battery-equipped body plus the 518 g backpack, excluding mounting hardware and cables. Encoding capability is not a guaranteed network streaming rate. Final configuration determines endurance and available payload.",
-        payloads: ["Panoramic ultra-range teleoperation backpack", "Optional thermal imaging", "Additional sensing modules", "Task-specific integration"]
+        note: "Charging time was measured at an ambient temperature of 25°C. Battery runtime depends on payload, ambient temperature and operating conditions. Actual performance may vary by environment and how the robot is operated.",
+        payloads: ["The PRO version will include thermal imaging, ultrasonic obstacle detection and support for modular accessories."]
       },
       {
         slug: "force-05", model: "FORCEO5", name: "FORCEO5", category: "Spherical Mobile Inspection Robot",
@@ -114,21 +118,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("en", "force-05"),
         highlights: [{ value: "IP68", label: "Ingress protection" }, { value: "4 h", label: "Patrol operating time" }, { value: "20 kg", label: "Payload capacity" }],
         benefits: [
-          { title: "Keep people further from exposure", description: "Send the robot ahead to observe public spaces, site perimeters and difficult-to-reach areas while operators assess the scene remotely." },
-          { title: "A form built around rolling", description: "A spherical body with no exposed legs combines internal drive and active stabilization for controlled movement and recovery from disturbances." },
-          { title: "Carry the sensing the task needs", description: "Configure thermal imaging, gas detection, lighting or a communications relay for inspection and remote assessment." }
+          { title: "Zero-Radius Turning", description: "Enables controlled turning in place for maneuvering in confined spaces." },
+          { title: "Remote Reconnaissance", description: "Live video enables remote assessment of suspicious areas." },
+          { title: "Mission-Ready Payloads", description: "Integrates thermal imaging, gas detection, and other modules for security and specialized missions." }
         ],
         specs: [
-          { label: "Diameter", value: "700 mm" }, { label: "Base weight", value: "110 kg" },
-          { label: "Payload capacity", value: "20 kg" }, { label: "Maximum speed", value: "10 km/h" },
-          { label: "Operating time", value: "4 h in patrol / low-speed operation" },
-          { label: "Travel range", value: "40 km, depending on operating conditions" },
-          { label: "Ingress protection", value: "IP68" }, { label: "Operating temperature", value: "−40–60°C" },
-          { label: "Maximum slope / obstacle", value: "10° on hard surfaces / 50 mm" },
-          { label: "Charging time", value: "5 h" }
+          { label: "Diameter", value: "700 mm" },
+          { label: "Weight", value: "110 kg (with battery, without payload)" },
+          { label: "Payload Capacity", value: "20 kg" },
+          { label: "Max Speed", value: "10 km/h" },
+          { label: "Max Climbing Slope", value: "10°" },
+          { label: "Step-Climbing Height", value: "50 mm" },
+          { label: "Turning Radius While Moving", value: "≤1.5 m" },
+          { label: "Operating Temp", value: "−40 ℃ to 60 ℃" },
+          { label: "Connectivity", value: "4G / 5G / Wi-Fi" },
+          { label: "Battery Capacity", value: "2220 Wh" },
+          { label: "Typical Runtime", value: "4 h (measured during low-speed travel)" },
+          { label: "Charging Time", value: "Approx. 5 h" }
         ],
-        note: "Range and endurance depend on terrain, speed, payload, temperature and communications. Shallow-water operation requires the corresponding buoyancy and control configuration. Task payloads are selected separately.",
-        payloads: ["Optional thermal imaging", "Optional gas detection", "Lighting and voice communication", "Communications relay"]
+        note: "All specifications are subject to change. Actual performance may vary with conditions and use.",
+        payloads: ["Supports compatible modules and sensors", "Built-in 48 V lithium battery (12S10P)", "Can power compatible payload sensors."]
       }
     ]
   },
@@ -136,7 +145,7 @@ const catalogues: Record<Locale, Catalogue> = {
     eyebrow: "原力系列", title: "三种平台，适配不同现场任务",
     copy: "替你抵达现场、看清情况、及时介入。根据场地与任务，选择适合你的原力机器人。",
     learnMore: "了解产品", demo: "预约演示", back: "全部产品", variants: "选择版本", views: "产品视角",
-    benefits: "看清现场，远程行动", specs: "关键参数", weight: "组合重量估算", payloads: "按任务配置",
+    benefits: "主要功能", specs: "关键参数", payloads: "模块化载荷",
     applications: "让你的分身，出现在需要的地方", related: "了解另一款原力机器人",
     scenarios: [
       {
@@ -164,21 +173,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("zh-cn", "force-01"),
         highlights: [{ value: "360°", label: "全景观察" }, { value: "4 × 1080p", label: "最高 60 fps 视频编码" }, { value: "4G / 5G", label: "远程连接" }],
         benefits: [
-          { title: "先看清，再决定是否到场", description: "四路低照度摄像头覆盖机器人周边视野，帮助远程操作人员查看盲区、确认现场变化。" },
-          { title: "人在远方，也能靠近查看", description: "结合实时图传与超远距遥操，跨场地调整机器人位置和观察角度，减少反复到访与人员暴露。" },
-          { title: "按场地选择抵达方式", description: "点足与轮足两种形态，适配不同通行路线与地面条件；按任务扩展所需感知载荷。" }
+          { title: "360°全景视野", description: "搭载四路低照度摄像头，帮助操作人员实时查看机器人周围环境，减少视觉盲区。" },
+          { title: "超视距远程遥操", description: "支持超视距远程操作，实现实时控制与现场态势感知，让操作人员能够在安全距离外执行任务。" },
+          { title: "足式与轮足式双形态可选", description: "根据不同地形及巡检任务需求，灵活选择适合的机器人配置。" }
         ],
         specs: [
-          { label: "产品组成", value: "机器人本体＋全景遥操背包" },
-          { label: "背包摄像头", value: "4 × 200 万像素低照度摄像头" },
-          { label: "视频编码", value: "最高 4 × 1080p@60fps" },
-          { label: "边缘 AI 算力", value: "最高 6 TOPS NPU，随模块配置" },
-          { label: "通信方式", value: "4G／5G、Wi-Fi、有线网络；无线规格随配置" },
-          { label: "工作温度参考", value: "0～40℃" },
-          { label: "开发支持", value: "Python／C++／ROS 2" }
+          { label: "整机质量（含电池）· 点足版", value: "15.5 kg" },
+          { label: "整机质量（含电池）· 轮足版", value: "22.5 kg" },
+          { label: "视觉系统", value: "广角星光级摄像头×4" },
+          { label: "视频编码", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
+          { label: "通信方式", value: "4G / 5G / Wi-Fi" },
+          { label: "操作终端", value: "PC端/安卓端" },
+          { label: "连续楼梯高度", value: "> 160 mm" },
+          { label: "最大爬坡", value: "40°" },
+          { label: "工作温度", value: "−5 ℃ 至 45 ℃" },
+          { label: "电池能量", value: "198 Wh" },
+          { label: "典型续航", value: "1.5 h" },
+          { label: "充电时长", value: "约 1 h" }
         ],
-        note: "组合重量由含电池本体加 518 g 背包计算，未计安装支架与线束。视频编码能力不等同于网络实际传输帧率；续航与可用载荷以最终配置为准。",
-        payloads: ["全景遥操背包", "热成像选配", "感知模块扩展", "场景化集成"]
+        note: "这里的充电时长是基于25℃环境温度的测试结果。续航时间受负载、环境温度及使用工况等因素影响。实际性能可能因使用环境及操作方式不同而存在差异。",
+        payloads: ["PRO版将配备热成像、超声波障碍物检测功能，并支持模块化配件。"]
       },
       {
         slug: "force-05", model: "FORCEO5", name: "原力五号", category: "球形移动巡检机器人",
@@ -187,21 +201,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("zh-cn", "force-05"),
         highlights: [{ value: "IP68", label: "防护等级" }, { value: "4 h", label: "巡逻工况续航" }, { value: "20 kg", label: "有效载荷" }],
         benefits: [
-          { title: "让机器人先行，减少人员暴露", description: "面向公共空间、场地周界与难达区域，先行抵近观察，让人员在远端判断现场情况。" },
-          { title: "以滚动应对复杂环境", description: "球形本体无外露轮腿机构，内部驱动配合主动稳定，支持可控移动与受扰后的姿态恢复。" },
-          { title: "把任务需要的感知带到现场", description: "按需配置热成像、气体检测、照明或通信中继，服务巡查、环境检测与远程核查。" }
+          { title: "原地转向", description: "支持可控的原地转向，能够在狭窄空间内灵活机动。" },
+          { title: "远程侦察", description: "通过实时视频传输，支持操作人员远程查看和评估可疑区域的现场情况。" },
+          { title: "任务型模块化载荷", description: "支持集成热成像、气体检测等功能模块，满足安防及专业任务需求。" }
         ],
         specs: [
-          { label: "整机直径", value: "700 mm" }, { label: "裸机重量", value: "110 kg" },
-          { label: "有效载荷", value: "20 kg" }, { label: "最大速度", value: "10 km/h" },
-          { label: "连续工作时长", value: "4 h，巡逻／低速巡航工况" },
-          { label: "连续行驶里程", value: "40 km，随运行工况变化" },
-          { label: "防护等级", value: "IP68" }, { label: "工作温度", value: "−40～60℃" },
-          { label: "爬坡／越障", value: "硬质路面 10°／50 mm" },
-          { label: "充电时间", value: "5 h" }
+          { label: "整机直径", value: "700 mm" },
+          { label: "整机质量", value: "110 kg（含电池、不含载荷）" },
+          { label: "有效载荷", value: "20 kg" },
+          { label: "最大速度", value: "10 km/h" },
+          { label: "最大爬坡角度", value: "10°" },
+          { label: "最大越障高度", value: "50 mm" },
+          { label: "连续转弯半径", value: "≤1.5 m" },
+          { label: "工作温度", value: "−40 ℃ 至 60 ℃" },
+          { label: "连接方式", value: "4G / 5G / Wi-Fi" },
+          { label: "电池能量", value: "2220 Wh" },
+          { label: "典型续航", value: "4 h（由低速巡航工况测得）" },
+          { label: "充电时长", value: "约 5 h" }
         ],
-        note: "续航与里程受地形、速度、载荷、温度及通信工况影响。浅水作业需配置相应浮力设计与控制方案；任务载荷按场景选配。",
-        payloads: ["热成像选配", "气体检测选配", "照明与语音通信", "通信中继"]
+        note: "产品参数可能因迭代存在差异，请以实际交付为准。实际性能可能因使用环境及操作方式不同而存在差异。",
+        payloads: ["支持安装兼容的功能模块与传感器", "内置48V 锂电池（12S10P）", "可为载荷传感器供电"]
       }
     ]
   },
@@ -209,7 +228,7 @@ const catalogues: Record<Locale, Catalogue> = {
     eyebrow: "原力系列", title: "三種平台，適配不同現場任務",
     copy: "替你抵達現場、看清情況、及時介入。根據場地與任務，選擇適合你的原力機器人。",
     learnMore: "了解產品", demo: "預約演示", back: "全部產品", variants: "選擇版本", views: "產品視角",
-    benefits: "看清現場，遠程行動", specs: "關鍵參數", weight: "組合重量估算", payloads: "按任務配置",
+    benefits: "主要功能", specs: "關鍵參數", payloads: "模組化載荷",
     applications: "讓你的分身，出現在需要的地方", related: "了解另一款原力機器人",
     scenarios: [
       {
@@ -237,21 +256,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("zh-hk", "force-01"),
         highlights: [{ value: "360°", label: "全景觀察" }, { value: "4 × 1080p", label: "最高 60 fps 影片編碼" }, { value: "4G / 5G", label: "遠程連接" }],
         benefits: [
-          { title: "先看清，再決定是否到場", description: "四路低照度攝像頭覆蓋機器人周邊視野，幫助遠程操作人員查看盲區、確認現場變化。" },
-          { title: "人在遠方，也能靠近查看", description: "結合即時圖傳與超遠距遙操，跨場地調整機器人位置和觀察角度，減少反覆到訪與人員暴露。" },
-          { title: "按場地選擇抵達方式", description: "點足與輪足兩種形態，適配不同通行路線與地面條件；按任務擴展所需感知載荷。" }
+          { title: "360°全景視野", description: "搭載四路低照度攝像頭，幫助操作人員實時查看機器人周圍環境，減少視覺盲區。" },
+          { title: "超視距遠程遙操", description: "支持超視距遠程操作，實現實時控制與現場態勢感知，讓操作人員能夠在安全距離外執行任務。" },
+          { title: "足式與輪足式雙形態可選", description: "根據不同地形及巡檢任務需求，靈活選擇適合的機器人配置。" }
         ],
         specs: [
-          { label: "產品組成", value: "機器人本體＋全景遙操背包" },
-          { label: "背包攝像頭", value: "4 × 200 萬像素低照度攝像頭" },
-          { label: "影片編碼", value: "最高 4 × 1080p@60fps" },
-          { label: "邊緣 AI 算力", value: "最高 6 TOPS NPU，隨模組配置" },
-          { label: "通訊方式", value: "4G／5G、Wi-Fi、有線網絡；無線規格隨配置" },
-          { label: "工作溫度參考", value: "0～40℃" },
-          { label: "開發支援", value: "Python／C++／ROS 2" }
+          { label: "整機質量（含電池）· 點足版", value: "15.5 kg" },
+          { label: "整機質量（含電池）· 輪足版", value: "22.5 kg" },
+          { label: "視覺系統", value: "廣角星光級攝像頭×4" },
+          { label: "影片編碼", value: "4 × 720p@60fps / 4 × 1080p@60fps" },
+          { label: "通信方式", value: "4G / 5G / Wi-Fi" },
+          { label: "操作終端", value: "PC端/安卓端" },
+          { label: "連續樓梯高度", value: "> 160 mm" },
+          { label: "最大爬坡", value: "40°" },
+          { label: "工作溫度", value: "−5 ℃ 至 45 ℃" },
+          { label: "電池能量", value: "198 Wh" },
+          { label: "典型續航", value: "1.5 h" },
+          { label: "充電時長", value: "約 1 h" }
         ],
-        note: "組合重量由含電池本體加 518 g 背包計算，未計安裝支架與線束。影片編碼能力不等同於網絡實際傳輸幀率；續航與可用載荷以最終配置為準。",
-        payloads: ["全景遙操背包", "熱成像選配", "感知模組擴展", "場景化集成"]
+        note: "這裡的充電時長是基於25℃環境溫度的測試結果。續航時間受負載、環境溫度及使用工況等因素影響。實際性能可能因使用環境及操作方式不同而存在差異。",
+        payloads: ["PRO版將配備熱成像、超聲波障礙物檢測功能，並支持模塊化配件。"]
       },
       {
         slug: "force-05", model: "FORCEO5", name: "原力五號", category: "球形移動巡檢機器人",
@@ -260,21 +284,26 @@ const catalogues: Record<Locale, Catalogue> = {
         views: sceneViews("zh-hk", "force-05"),
         highlights: [{ value: "IP68", label: "防護等級" }, { value: "4 h", label: "巡邏工況續航" }, { value: "20 kg", label: "有效載荷" }],
         benefits: [
-          { title: "讓機器人先行，減少人員暴露", description: "面向公共空間、場地周界與難達區域，先行抵近觀察，讓人員在遠端判斷現場情況。" },
-          { title: "以滾動應對複雜環境", description: "球形本體無外露輪腿機構，內部驅動配合主動穩定，支援可控移動與受擾後的姿態恢復。" },
-          { title: "把任務需要的感知帶到現場", description: "按需配置熱成像、氣體檢測、照明或通訊中繼，服務巡查、環境檢測與遠程核查。" }
+          { title: "原地轉向", description: "支持可控的原地轉向，能夠在狹窄空間內靈活機動。" },
+          { title: "遠程偵察", description: "通過實時影片傳輸，支持操作人員遠程查看和評估可疑區域的現場情況。" },
+          { title: "任務型模塊化載荷", description: "支持集成熱成像、氣體檢測等功能模塊，滿足安防及專業任務需求。" }
         ],
         specs: [
-          { label: "整機直徑", value: "700 mm" }, { label: "裸機重量", value: "110 kg" },
-          { label: "有效載荷", value: "20 kg" }, { label: "最大速度", value: "10 km/h" },
-          { label: "連續工作時長", value: "4 h，巡邏／低速巡航工況" },
-          { label: "連續行駛里程", value: "40 km，隨運行工況變化" },
-          { label: "防護等級", value: "IP68" }, { label: "工作溫度", value: "−40～60℃" },
-          { label: "爬坡／越障", value: "硬質路面 10°／50 mm" },
-          { label: "充電時間", value: "5 h" }
+          { label: "整機直徑", value: "700 mm" },
+          { label: "整機質量", value: "110 kg（含電池、不含載荷）" },
+          { label: "有效載荷", value: "20 kg" },
+          { label: "最大速度", value: "10 km/h" },
+          { label: "最大爬坡角度", value: "10°" },
+          { label: "最大越障高度", value: "50 mm" },
+          { label: "連續轉彎半徑", value: "≤1.5 m" },
+          { label: "工作溫度", value: "−40 ℃ 至 60 ℃" },
+          { label: "連接方式", value: "4G / 5G / Wi-Fi" },
+          { label: "電池能量", value: "2220 Wh" },
+          { label: "典型續航", value: "4 h（由低速巡航工況測得）" },
+          { label: "充電時長", value: "約 5 h" }
         ],
-        note: "續航與里程受地形、速度、載荷、溫度及通訊工況影響。淺水作業需配置相應浮力設計與控制方案；任務載荷按場景選配。",
-        payloads: ["熱成像選配", "氣體檢測選配", "照明與語音通訊", "通訊中繼"]
+        note: "產品參數可能因迭代存在差異，請以實際交付為準。實際性能可能因使用環境及操作方式不同而存在差異。",
+        payloads: ["支持安裝兼容的功能模塊與傳感器", "內置48V 鋰電池（12S10P）", "可為載荷傳感器供電"]
       }
     ]
   }

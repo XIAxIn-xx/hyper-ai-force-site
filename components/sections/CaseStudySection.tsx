@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import type { HyperContent } from "@/data/hyper";
 import { CaseStudyMedia } from "@/components/sections/CaseStudyMedia";
 import { SectionHeading } from "./SectionHeading";
-import { ZhText } from "@/components/ui/ZhText";
+import { CaseMetrics } from "./CaseMetrics";
 
 type CaseStudySectionProps = {
   content: HyperContent;
@@ -19,12 +19,7 @@ export function CaseStudySection({ content }: CaseStudySectionProps) {
           <CaseStudyMedia alt={caseStudy.mediaAlt} className="inset-0" />
         </div>
       </div>
-      <dl className="mt-10 grid gap-6 sm:grid-cols-3">
-        {caseStudy.metrics.map(metric => <div key={metric.label} className="flex flex-col-reverse gap-2 border-t border-slate-300 pt-5">
-          <dt className="text-slate-600"><ZhText>{metric.label}</ZhText></dt>
-          <dd className="text-3xl font-semibold text-[var(--brand-link-light)]"><ZhText>{metric.value}</ZhText></dd>
-        </div>)}
-      </dl>
+      <CaseMetrics metrics={caseStudy.metrics} />
     </Reveal>
   </section>;
 }

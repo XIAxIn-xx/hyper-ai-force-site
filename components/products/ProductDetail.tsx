@@ -25,7 +25,6 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
     ["火警救援等潜在危险环境", "可实现远程探查、环境监测与应急防护，减少人员风险暴露，为现场决策提供依据。"],
     ["火警救援等潛在危險環境", "可實現遠端探查、環境監測與應急防護，減少人員風險暴露，為現場決策提供依據。"],
   ])[language];
-  const specs = [...product.views.filter(view => view.weight).map(view => ({ label: `${copy.weight} · ${view.label}`, value: view.weight! })), ...product.specs];
   return (
     <div className={`product-detail-editorial pretty-copy ${locale === "en" ? "" : `zh-page ${locale}-page`}`}>
       <Header content={content} productSlug={slug} />
@@ -35,11 +34,11 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
           <div className="section-shell">
             <h2>{copy.benefits}</h2>
             <div className="mt-9 grid gap-8 md:grid-cols-3">
-              {product.benefits.map(benefit => (
-                <article key={benefit.title}>
+              {product.benefits.map((benefit, index) => (
+                <Reveal key={benefit.title} delay={index * .09}>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.description}</p>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -82,13 +81,13 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
             <div>
               <h2 className="text-3xl font-bold">{copy.specs}</h2>
               <dl className="mt-8 divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]" aria-live="polite">
-                {specs.map((spec) => <div key={spec.label} className="grid gap-2 py-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-5"><dt className="text-sm text-slate-400">{spec.label}</dt><dd className="text-sm leading-6 text-slate-100">{spec.value}</dd></div>)}
+                {product.specs.map((spec) => <div key={spec.label} className="grid gap-2 py-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-5"><dt className="text-sm text-slate-400">{spec.label}</dt><dd className="text-sm leading-6 text-slate-100">{spec.value}</dd></div>)}
               </dl>
               <p className="mt-5 text-xs leading-6 text-slate-400">{product.note}</p>
             </div>
             <div className="titanium-card self-start rounded-xl p-7">
               <h2 className="text-2xl font-semibold">{copy.payloads}</h2>
-              {slug === "force-01" && <Image unoptimized src="/images/products/scenes-v2/force-01-backpack.webp" alt={product.payloads[0]} width={1600} height={1196} sizes="(max-width: 1023px) 90vw, 40vw" className="mt-6 h-auto w-full" />}
+              {slug === "force-01" && <Image unoptimized src="/images/products/scenes-v2/force-01-backpack.webp" alt={product.category} width={1600} height={1196} sizes="(max-width: 1023px) 90vw, 40vw" className="mt-6 h-auto w-full" />}
               <ul className="mt-6 space-y-5">{product.payloads.map((payload) => <li key={payload} className="flex gap-3 text-sm leading-6 text-slate-300"><Check className="mt-1 h-4 w-4 shrink-0 text-orange-300" aria-hidden="true" />{payload}</li>)}</ul>
             </div>
           </div>

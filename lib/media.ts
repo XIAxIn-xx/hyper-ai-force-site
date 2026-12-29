@@ -12,15 +12,15 @@ const images: Record<string, string> = {
   "/images/home/glp-field.jpg": "/images/optimized/glp-field-5c1d3fbfbdd7.webp",
   "/images/generated/glp-robot-inspection-poster.jpg": "/images/optimized/glp-robot-inspection-poster-1498a6cc28e2.webp",
   "/images/capabilities/autonomous-patrol-poster.jpg": "/images/optimized/autonomous-patrol-poster-a77816b06c73.webp",
-  "/videos/haiforce-hero-poster.jpg": "/images/optimized/haiforce-hero-poster-4919ff4958bf.webp",
+  "/videos/haiforce-hero-poster.jpg": "/images/optimized/hero-1229.webp",
   "/images/generated/hyper-hero-robotics.png": "/images/optimized/hyper-hero-robotics-d4dec9802691.webp"
 };
 const thumbnails: Record<string, string> = {
 };
 export function imageSrc(src: string, thumbnail = false) { return (thumbnail ? thumbnails[src] : images[src]) ?? images[src] ?? src; }
 export const videos = {
-  "heroDesktop": "/videos/optimized/heroDesktop-b46cc181c381.mp4",
-  "heroMobile": "/videos/optimized/heroMobile-76bdcdc8807c.mp4",
+  "heroDesktop": "/videos/optimized/hero-1229-wide.mp4",
+  "heroMobile": "/videos/optimized/hero-1229-small.mp4",
   "patrol": "/videos/field/gravel-web.mp4",
   "caseStudy": "/videos/optimized/glp-case-study-b-20261123.mp4",
   "glpField": "/videos/optimized/glp-case-study-a-20261123.mp4"

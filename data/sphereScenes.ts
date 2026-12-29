@@ -2,9 +2,9 @@ import type { Locale } from "@/data/hyper";
 
 const stories = {
   emergency: [
-    ["Assess the scene from a distance", "A robot-assisted emergency assessment scenario. Define operating boundaries, communications and specialist responsibilities before deployment."],
-    ["拉开距离，辅助现场评估", "机器人辅助应急现场评估的场景示意。部署前需明确运行边界、通信条件与专业人员职责。"],
-    ["拉開距離，輔助現場評估", "機械人輔助應急現場評估的場景示意。部署前需明確運行邊界、通訊條件與專業人員職責。"],
+    ["Emergency Response Support", "Live video feeds and footage recording."],
+    ["应急响应支援", "提供实时图传与影像留存，辅助情况确认与过程回看。"],
+    ["應急響應支援", "提供實時圖傳與影像留存，輔助情況確認與過程回看。"],
   ],
   park: [
     ["A presence along everyday routes", "Observe park paths and shared spaces remotely, helping teams check conditions before sending staff."],
@@ -12,29 +12,29 @@ const stories = {
     ["沿日常路線，延伸現場視野", "從公園步道到社區公共空間，遠端查看現場情況，為管理人員安排巡查提供依據。"],
   ],
   street: [
-    ["See the street before stepping in", "Bring live views of access routes and temporary barriers back to the team for remote assessment."],
-    ["先看清街道，再安排介入", "远程查看道路通行、临时围挡及周边情况，让团队在抵达前掌握现场视野。"],
-    ["先看清街道，再安排介入", "遠端查看道路通行、臨時圍擋及周邊情況，讓團隊在抵達前掌握現場視野。"],
+    ["Public Safety Patrol", "Routine patrols and remote monitoring."],
+    ["公共安全巡检", "适用于长距离、大范围的公共区域，帮助值守人员了解现场情况，减少重复到场查看。"],
+    ["公共安全巡檢", "適用於長距離、大範圍的公共區域，幫助值守人員了解現場情況，減少重復到場查看。"],
   ],
   solar: [
-    ["Keep remote facilities within view", "Inspect routes between solar arrays and investigate site alerts remotely, reducing repeated journeys."],
-    ["偏远设施，也能靠近查看", "沿光伏阵列通道查看场地环境，远程核查告警现场，减少分散设施之间的重复往返。"],
-    ["偏遠設施，也能靠近查看", "沿光伏陣列通道查看場地環境，遠端核查告警現場，減少分散設施之間的重複往返。"],
+    ["Remote Inspection", "Operators can inspect routes between solar arrays and check alerts remotely."],
+    ["远程巡检", "可沿预设路线巡检，实时回传现场画面，减少人工往返，提升长距离巡检效率。"],
+    ["遠程巡檢", "可沿預設路線巡檢，實時回傳現場畫面，減少人工往返，提升長距離巡檢效率。"],
   ],
   stadium: [
-    ["An extra viewpoint at busy entrances", "A spherical platform for remote observation around stadium approaches. Patrol routes and operating zones are planned around pedestrian movement."],
-    ["人流入口，多一个现场视角", "以球形平台辅助查看球场外围及出入口。根据人流动线规划巡查路线与运行区域，让远程观察融入现场管理。"],
-    ["人流入口，多一個現場視角", "以球形平台輔助查看球場外圍及出入口。根據人流動線規劃巡查路線與運行區域，讓遠端觀察融入現場管理。"],
+    ["Event Security", "Event security and incident assessment at sporting events and exhibitions."],
+    ["灵活部署", "根据舞台布局与客流变化，远程调整机器人的巡查点位，覆盖出入口和观众区外围。"],
+    ["靈活部署", "根據舞台佈局與客流變化，遠程調整機器人的巡查點位，覆蓋出入口和觀眾區外圍。"],
   ],
   parking: [
-    ["A closer look beyond the next aisle", "Move through designated car park routes and change viewpoint remotely to check corners and access lanes."],
-    ["转过下一个车位，看清视线盲区", "沿指定车库路线移动，远程调整观察角度，查看转角、车道及出入口的现场情况。"],
-    ["轉過下一個車位，看清視線盲區", "沿指定車庫路線移動，遠端調整觀察角度，查看轉角、車道及出入口的現場情況。"],
+    ["Car Park Inspection", "Live video enables remote assessment of suspicious areas."],
+    ["车库巡检", "通过实时视频传输，支持操作人员远程查看和评估可疑区域的现场情况。"],
+    ["車庫巡檢", "通過實時影片傳輸，支持操作人員遠程查看和評估可疑區域的現場情況。"],
   ],
   port: [
-    ["Follow the perimeter from a distance", "Observe port fences and service roads remotely. Define routes, communications coverage and sensing payloads around the site."],
-    ["沿港区周界，延伸巡查半径", "远程查看围栏、作业通道及重点区域。围绕港区路线、通信覆盖与观察任务，确定部署方式及感知载荷。"],
-    ["沿港區周界，延伸巡查半徑", "遠端查看圍欄、作業通道及重點區域。圍繞港區路線、通訊覆蓋與觀察任務，確定部署方式及感知載荷。"],
+    ["Port Patrol", "Wide-area coverage with fewer on-site checks."],
+    ["港区巡查", "常态巡查，远程掌握。"],
+    ["港區巡查", "常態巡查，遠程掌握。"],
   ],
   hospital: [
     ["Keep emergency approaches in view", "Check access conditions and surroundings remotely to support site coordination while keeping emergency routes clear."],
@@ -42,9 +42,9 @@ const stories = {
     ["急診入口，關注通行與現場秩序", "遠端查看入口通行和周邊情況，輔助現場協調；部署路線需避讓急救通道。"],
   ],
   terminal: [
-    ["Start with the route, then define the system", "For terminal environments, align operating areas, pedestrian flows and communications with the site team before planning integration."],
-    ["先明确现场路线，再定义系统方案", "以航站楼等公共空间为例，先与运营团队确认运行区域、人流动线及通信条件，再推进系统集成与部署规划。"],
-    ["先明確現場路線，再定義系統方案", "以航站樓等公共空間為例，先與營運團隊確認運行區域、人流動線及通訊條件，再推進系統整合與部署規劃。"],
+    ["Airports and Stations", "For high-traffic public spaces, help teams reduce blind spots, detect unusual activity, and respond faster."],
+    ["机场与车站", "缩小视野盲区，更快发现异常。"],
+    ["機場與車站", "縮小視野盲區，更快發現異常。"],
   ],
 } as const;
 
