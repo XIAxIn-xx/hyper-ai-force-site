@@ -1,3 +1,5 @@
+import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
+import { HomeRail } from "./HomeRail";
 import { ForceSignature } from "./ForceSignature";
 import { SceneSwitcher } from "./SceneSwitcher";
 import { ProductLineup } from "./ProductsSection";
@@ -29,7 +31,10 @@ export function HomeStory({ locale }: { locale: Locale }) {
   const contactPath = localizedPath(locale, "contact");
 
   return <div className={styles.home}>
+    <HomeRail top={locale === "en" ? "Back to top" : locale === "zh-cn" ? "回到顶部" : "回到頂部"}
+      chapters={([ "products", "applications", "field" ] as const).map(key => [key, copy[key].eyebrow])} />
     <section id="home-products" className={styles.section}>
+      <AuroraBackground tone="pearl" />
       <div className="section-shell">
         <SectionIntro {...copy.products} />
         <ProductLineup locale={locale} home />
@@ -38,12 +43,13 @@ export function HomeStory({ locale }: { locale: Locale }) {
     <section id="home-applications" className={styles.section}>
       <div className="section-shell">
         <SectionIntro {...copy.applications} />
-        <SceneSwitcher scenes={scenes} />
+        <Reveal><SceneSwitcher scenes={scenes} /></Reveal>
         <Link href={localizedPath(locale, "applications")} className={styles.textLink}>{copy.applications.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
       </div>
     </section>
     <section id="home-field" className={styles.section}>
-      <div className={`section-shell ${styles.caseGrid}`}>
+      <AuroraBackground tone="polar" />
+      <Reveal className={`section-shell ${styles.caseGrid}`}>
         <Image unoptimized src="/images/generated/glp-case-study-a-poster-20261123.jpg" alt={copy.field.imageAlt}
           width={1920} height={1080} className={styles.caseImage} />
         <div>
@@ -52,7 +58,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
           <p className={styles.support}>{copy.field.description}</p>
           <Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
-      </div>
+      </Reveal>
     </section>
     <ForceSignature href={contactPath} cta={copy.cooperation.secondary} />
   </div>;

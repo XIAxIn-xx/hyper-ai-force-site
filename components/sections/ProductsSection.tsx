@@ -1,3 +1,4 @@
+import { InstrumentReadout, SpecValue } from "@/components/site/LabVisuals";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ModelStudio } from "@/components/products/ModelStudio";
@@ -13,19 +14,22 @@ export function ProductLineup({ locale, home = false }: { locale: Locale; home?:
   const copy = homeCopy[locale].products;
   const catalogue = getProducts(locale);
   return <div className="lineup">
-    {productSlugs.map(slug => {
+    {productSlugs.map((slug, index) => {
       const product = productOverview(locale, slug);
       const intro = copy.items[slug];
       const name = home ? productPortfolioNames[slug] : product.model;
       const learn = slug === "force-06" ? getForce06(locale).learn : catalogue.learnMore;
       return <article key={slug} id={home ? undefined : slug}>
-        <StudioImage slug={slug} />
+        <StudioImage slug={slug} scanIndex={index} />
         <p className="editorial-kicker">{home ? intro.category : product.category}</p>
         <h3>{name}</h3>
-        {!home && locale !== "en" && product.name && <p>{product.name}</p>}
-        <p>{home ? intro.body : product.tagline}</p>
-        {!home && <dl>{product.highlights.map(item =>
-          <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>
+        <div>
+          {!home && locale !== "en" && product.name && <p>{product.name}</p>}
+          <p>{home ? intro.body : product.tagline}</p>
+        </div>
+        {home ? <InstrumentReadout items={product.highlights.map(({ value }, i) => ({ value, label: intro.metrics[i] }))} />
+          : <dl>{product.highlights.map(item =>
+          <div key={item.label}><dt>{item.label}</dt><dd aria-label={item.value}><SpecValue value={item.value} /></dd></div>
         )}</dl>}
         <div className="lineup-actions">
           <ModelStudio slug={slug} locale={locale} displayName={name}

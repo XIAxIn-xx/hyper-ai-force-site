@@ -215,7 +215,7 @@ const content = {
           label: "Campus Security",
           description: "Daily patrol and risk inspection for roads, perimeters and key areas.",
           keywords: ["Wide Coverage", "Stable Operation"],
-          image: "/images/products/scenes-v2/force-01-station.webp",
+          image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "Quadruped robot patrolling an industrial campus entrance"
         },
         {
@@ -445,7 +445,7 @@ const content = {
           label: "園區安防",
           description: "覆蓋道路、周界與重點區域的日常巡邏與風險排查。",
           keywords: ["大範圍覆蓋", "穩定運行"],
-          image: "/images/products/scenes-v2/force-01-station.webp",
+          image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "在工業園區入口巡邏的四足機器人"
         },
         {
@@ -669,7 +669,7 @@ const content = {
           label: "园区安防",
           description: "覆盖道路、周界与重点区域的日常巡逻与风险排查。",
           keywords: ["大范围覆盖", "稳定运行"],
-          image: "/images/products/scenes-v2/force-01-station.webp",
+          image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "在工业园区入口巡逻的四足机器人"
         },
         {

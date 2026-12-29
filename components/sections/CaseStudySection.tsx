@@ -1,3 +1,4 @@
+import { Reveal } from "./Reveal";
 import type { HyperContent } from "@/data/hyper";
 import { CaseStudyMedia } from "@/components/sections/CaseStudyMedia";
 import { SectionHeading } from "./SectionHeading";
@@ -11,7 +12,7 @@ export function CaseStudySection({ content }: CaseStudySectionProps) {
   const { caseStudy } = content;
 
   return <section id="case-study" className="titanium-section scroll-mt-20">
-    <div className="section-shell">
+    <Reveal className="section-shell">
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <SectionHeading eyebrow={caseStudy.eyebrow} title={caseStudy.title} copy={caseStudy.intro} />
         <div className="relative aspect-video overflow-hidden rounded-[var(--card-radius)] bg-black">
@@ -24,6 +25,6 @@ export function CaseStudySection({ content }: CaseStudySectionProps) {
           <dd className="text-3xl font-semibold text-[var(--brand-link-light)]"><ZhText>{metric.value}</ZhText></dd>
         </div>)}
       </dl>
-    </div>
+    </Reveal>
   </section>;
 }

@@ -29,7 +29,7 @@ void main() {
   vec3 base = texture2D(frame,uv).rgb;
   vec3 color = mix(base,vec3(.012,.066,.12),.88);
   color += ice*(edge*1.12+dots*(.26+.72*luma(uv))) + orange*(1.45*beam+.75*edge*dots+.19*exp(-abs(scan)*60.));
-  gl_FragColor = vec4(color, amount);
+  gl_FragColor = vec4(color, amount * texture2D(frame,uv).a);
 }`;
 
 export function ScanLayer({ index }: { index?: number }) {
@@ -106,7 +106,7 @@ function ImageScan({index}:{index?:number}) {
       const h = media.naturalHeight;
       if (!w) return;
       if (!start) start = now;
-      const rect = host.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       const width = Math.min(1280, Math.round(rect.width));
       const height = Math.round(width * rect.height / rect.width);
       if (!width || !height) return;

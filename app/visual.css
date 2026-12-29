@@ -219,6 +219,7 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
 
 :root { --section-space: clamp(48px, 6vw, 92px); }
 .studio-frame {
+  position: relative;
   width: 100%;
   min-height: 0;
   contain: size;
@@ -229,11 +230,13 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
   background: radial-gradient(ellipse at 50% 65%, #fff, #e1e7ec);
   border-radius: var(--card-radius);
 }
-.studio-frame > img { width: 76%; height: 76%; object-fit: contain; min-height: 0; }
-.studio-frame > * { filter: drop-shadow(0 12px 8px #192a391c); }
+.studio-model { position: relative; height: 76%; min-height: 0; }
+.studio-model img { width: auto; height: 100%; }
+.studio-frame > :is(.studio-model, .studio-vehicle) { filter: drop-shadow(0 12px 8px #192a391c); }
 .studio-frame .studio-vehicle { width: 85%; }
 .studio-vehicle { position: relative; aspect-ratio: 1.64; overflow: hidden; }
-.studio-vehicle img {
+.studio-vehicle :is(img, .scan-layer) {
+  inset: auto; aspect-ratio: 1804 / 800;
   position: absolute;
   width: 200%; max-width: none; height: auto;
   left: -50%; top: -41%;
@@ -243,16 +246,30 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
 
 .lineup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2.4vw,40px); }
 .lineup article { display: flex; flex-direction: column; scroll-margin-top: 96px; }
+@media (min-width: 1001px) {
+  @supports (grid-template-rows: subgrid) {
+    .lineup { row-gap: 0; }
+    .lineup article { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr); }
+    .route-products .lineup article { grid-row: span 8; }
+    .lineup dl:not(.lab-readout) { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-top: 0; }
+  }
+}
 .lineup .editorial-kicker { margin-top: 24px; }
 .lineup h3 { font-size: var(--type-product); font-weight: 600; letter-spacing: var(--heading-spacing); margin: 6px 0 12px; }
 .lineup p:not(.editorial-kicker), .section-summary p { color: var(--text-secondary-light); line-height: var(--body-height); }
-.lineup dl { margin-top: auto; padding-top: 22px; }
-.lineup dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-light); font-size: 14px; }
+.lineup dl:not(.lab-readout) { margin-top: auto; padding-top: 22px; }
+.lineup dl:not(.lab-readout) > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-light); font-size: 14px; }
 .lineup dd { white-space: nowrap; font-weight: 600; }
 .lineup-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 24px; }
 .lineup dl + .lineup-actions { margin-top: 0; }
 .lineup-actions a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 44px; font-weight: 600; color: var(--brand-link-light); }
 .lineup-actions a:hover { text-decoration: underline; }
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .lineup:lang(en) article:has(.lab-readout) .lineup-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 .product-detail-editorial { background: var(--bg-light); color: var(--text-primary-light); }
 .product-detail-editorial main > section:not(.interior-hero),
 .route-content :is(.titanium-section:not(#contact), .editorial-faq, .editorial-assessment),
@@ -275,3 +292,9 @@ body:has(#cookie-banner-title) .home-hero-content { padding-bottom: 150px; }
 .product-detail-editorial .sphere-scene-copy p { font-size: var(--type-body); line-height: var(--body-height); }
 .product-detail-editorial #specifications .titanium-card { background: white; border-radius: var(--card-radius); box-shadow: none; }
 .product-detail-editorial #specifications .titanium-card h2 { font-size: var(--type-card); }
+
+#rsp .system-flow { background: #102033; padding: 16px; border-radius: var(--card-radius); color: white; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio-model, .studio-vehicle, #applications article img { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+  .studio-frame:hover :is(.studio-model,.studio-vehicle), #applications article:hover img { transform: scale(1.04); }
+}
