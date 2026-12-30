@@ -33,13 +33,16 @@
   background:#fff6de; box-shadow:0 .3cqw .55cqw #ff8338,0 .7cqw 1.4cqw .38cqw #ff83389c;
 }
 .shelf button {
+  --size:.66; --zoom:.79;
   position:relative; width:46%; height:21cqw; align-self:flex-end;
   color:#44505f; font-weight:600; font-size:clamp(11px,1.04cqw,16px);
 }
-.shelf .sphere { width:32%; margin-right:2%; }
-.shelf .platform { width:59%; }
+.shelf .wheeled { --size:.69; --zoom:.83; }
+.shelf .sphere { --size:1; --zoom:1.16; left:-3cqw; width:32%; margin-right:2%; }
+.shelf .platform { --size:1.1; --zoom:1.3; width:59%; }
 .shelf button::before {
   content:""; position:absolute; bottom:3.25cqw; left:3%; width:94%; height:2.8cqw;
+  transform:scaleX(var(--size));
   background:radial-gradient(ellipse,#17182270,transparent 69%); transition:transform .4s;
 }
 .shelf span { position:absolute; inset:auto 0 0; line-height:3.1cqw; }
@@ -52,9 +55,10 @@
   position:absolute; inset:auto 0 2.1cqw; aspect-ratio:1;
   pointer-events:none; transform-origin:50% 90%; transition:transform .42s cubic-bezier(.2,.7,.2,1);
 }
+.model { transform:scale(var(--size)); transform-origin:50% 92%; }
 .model canvas { width:100%; height:100%; position:absolute; inset:0; }
 .model > img { object-fit:contain; transform:scale(.92); }
-.sphere .model { bottom:3.75cqw; }
+.sphere .model { bottom:3.75cqw; transform-origin:50% 98%; }
 .platform .model { bottom:-2.85cqw; transform-origin:50% 77%; }
 .vehicle { left:3%; right:3%; aspect-ratio:210/115; bottom:22%; }
 .vehicle img {
@@ -63,8 +67,8 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .shelf button:is(:hover,:focus-visible) { z-index:2; }
-  .shelf button:is(:hover,:focus-visible) > div { transform:scale(1.1); }
-  .shelf button:is(:hover,:focus-visible)::before { transform:scale(1.1); }
+  .shelf button:is(:hover,:focus-visible) > .model { transform:scale(var(--zoom)); }
+  .shelf button:is(:hover,:focus-visible)::before { transform:scaleX(var(--zoom)); }
 }
 .details article {
   display:grid; grid-template-columns:1.1fr 1fr; gap:8px 5%; padding-top:28px; align-items:center;
@@ -87,6 +91,8 @@
   .shelf span { line-height:7.5cqw; font-size:clamp(10px,3cqw,14px); }
   .model { bottom:5.6cqw; }
   .sphere .model { bottom:9cqw; }
+  .shelf .sphere { left:-4cqw; }
+  .shelf .platform { --zoom:1.22; }
   .platform .model { bottom:-2.9cqw; }
   .shelf button::before { bottom:7.5cqw; height:6cqw; }
 }

@@ -34,7 +34,7 @@ function Exhibit({ name }: { name: string }) {
         let yaw = start, target = start;
         const draw = () => {
           yaw += (target - yaw) * .17;
-          render(yaw, .21, sphere ? 1.27 : name === "platform" ? .94 : 1.09);
+          render(yaw, .21, sphere ? 1.27 : name === "platform" ? .94 : 1.02);
           frame = Math.abs(target - yaw) > .002 ? requestAnimationFrame(draw) : 0;
         };
         const turn = (delta: number) => {
