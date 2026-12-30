@@ -1,5 +1,4 @@
 import { BrochureSection } from "@/components/sections/BrochureSection";
-import { DeploymentStats } from "@/components/sections/DeploymentStats";
 import Image from "next/image";
 import { homeCopy, venueCase } from "@/data/home";
 import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
@@ -65,8 +64,15 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
           <div className="section-shell">
             <p className="mb-3 text-sm font-semibold">FORCEO5</p>
             <h2>{venue.title}</h2>
+            <p className="max-w-3xl">{venue.intro}</p>
             <Image unoptimized src="/images/products/force-05-venue.webp" alt={venue.alt} width={2048} height={682}
               className="mt-8 h-auto w-full rounded-[var(--card-radius)]" />
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <Image unoptimized src="/images/brochures/event.webp" alt={venue.eventAlt} width={1080} height={920}
+                className="aspect-video w-full rounded-[var(--card-radius)] object-cover" />
+              <Image unoptimized src="/images/products/force05-20261109/force-05-emergency.webp" alt={venue.responseAlt}
+                width={1344} height={756} className="w-full rounded-[var(--card-radius)]" />
+            </div>
             <div className="mt-8 grid gap-7 sm:grid-cols-2 xl:grid-cols-4">
               {venue.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}
             </div>
@@ -74,7 +80,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
         </section>
       </>}
       {section === "collaboration" && <ServiceNetworkSection content={content} />}
-      {section === "about" && <><AboutSection content={content} /><DeploymentStats locale={locale} /></>}
+      {section === "about" && <AboutSection content={content} />}
       {section === "contact" && <ContactSection content={content} />}
       {section === "resources" && <ResourceLibrary locale={locale} />}
       {(section === "about" || section === "technology" || section === "solutions") &&

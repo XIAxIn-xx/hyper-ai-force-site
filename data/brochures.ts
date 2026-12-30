@@ -48,19 +48,16 @@ export const brochures = {
   },
   "technology": {
     title: ["Robot perception and fleet operations", "智能算法与资产运营", "智能演算法與資產運營"],
-    intro: ["The software connects what robots sense in the field with task decisions, execution and fleet management.", "通过智能算法与统一管理平台，连接环境感知、任务决策、机器人执行与运营管理。", "通過智能演算法與統一管理平台，連接環境感知、任務決策、機器人執行與運營管理。"],
     stories: [
       {
         image: "vision",
         title: ["Perception and navigation", "智能算法平台", "智能演算法平台"],
-        body: ["Robots combine machine vision and sensor data with localization and autonomous navigation to detect changes, flag anomalies and adapt to site conditions.", "融合机器视觉、多传感器感知、空间定位与自主导航技术，使机器人能够识别环境变化、发现潜在异常，并根据现场情况调整作业行为。", "融合機器視覺、多感測器感知、空間定位與自主導航技術，使機器人能夠識別環境變化、發現潛在異常，並根據現場情況調整作業行為。"],
-        detail: ["Visual recognition, object detection, anomaly alerts, thermal analysis, gas detection and analysis, spatial mapping, terrain recognition, dynamic obstacle avoidance, motion planning and behavior recognition.", "视觉识别、物品检测、异常识别与智能预警、热成像分析、气体检测与分析、空间感知与建图、地形与路况识别、动态避障与运动决策、行为识别。", "視覺識別、物品檢測、異常識別與智能預警、熱成像分析、氣體檢測與分析、空間感知與建圖、地形與路況識別、動態避障與運動決策、行為識別。"],
+        body: ["Visual recognition, object detection, anomaly alerts, thermal analysis, gas detection and analysis, spatial mapping, terrain recognition, dynamic obstacle avoidance, motion planning and behavior recognition.", "视觉识别、物品检测、异常识别与智能预警、热成像分析、气体检测与分析、空间感知与建图、地形与路况识别、动态避障与运动决策、行为识别。", "視覺識別、物品檢測、異常識別與智能預警、熱成像分析、氣體檢測與分析、空間感知與建圖、地形與路況識別、動態避障與運動決策、行為識別。"],
       },
       {
         image: "rsp",
         title: ["Asset operations", "资产运营平台", "資產運營平台"],
-        body: ["The Robot Scheduling Platform (RSP) links robots, sensors and charging stations with enterprise systems. Teams can connect devices, assign tasks, follow work on site and review results.", "以 RSP（Robot Scheduling Platform）机器人调度平台为基础，连接机器人、传感设备、充电设施及企业业务系统，实现从设备接入、任务下发、现场执行到结果追溯的全过程管理。", "以 RSP（Robot Scheduling Platform）機器人調度平台為基礎，連接機器人、傳感設備、充電設施及企業業務系統，實現從設備接入、任務下發、現場執行到結果追溯的全過程管理。"],
-        detail: ["Device inventory, maps and spaces, tasks, scheduling, data, organizational roles and access permissions.", "设备管理、地图与空间管理、任务管理、智能调度、数据管理、组织与权限管理。", "設備管理、地圖與空間管理、任務管理、智能調度、數據管理、組織與權限管理。"],
+        body: ["Device inventory, maps and spaces, tasks, scheduling, data, organizational roles and access permissions.", "设备管理、地图与空间管理、任务管理、智能调度、数据管理、组织与权限管理。", "設備管理、地圖與空間管理、任務管理、智能調度、數據管理、組織與權限管理。"],
       },
     ]
   },
@@ -103,7 +100,7 @@ export const brochures = {
       },
       {
         title: ["Remote and autonomous operation", "远程与智能协同控制", "遠程與智能協同控制"],
-        body: ["Beyond-visual-line-of-sight control, live audio and video, and autonomous driving allow operators to participate remotely, even in complex environments.", "结合超视距遥操作、实时音视频通信与自动驾驶技术，支持人员远程参与现场作业，降低空间距离及复杂环境对人员作业的限制。", "結合超視距遙操作、實時音影片通信與自動駕駛技術，支持人員遠程參與現場作業，降低空間距離及複雜環境對人員作業的限制。"],
+        body: ["Live audio and video let operators take part in fieldwork remotely.", "支持人员远程参与现场作业，降低空间距离及复杂环境对人员作业的限制。", "支持人員遠程參與現場作業，降低空間距離及複雜環境對人員作業的限制。"],
       },
       {
         title: ["Modular hardware", "模块化硬件扩展", "模組化硬件擴展"],
@@ -111,18 +108,13 @@ export const brochures = {
       },
       {
         title: ["Integrated fleet management", "软硬件一体化管理", "軟硬件一體化管理"],
-        body: ["Robot hardware, AI and operations software bring device onboarding, asset management, dispatch, status monitoring and data analysis together for large fleets.", "整合机器人硬件、AI算法与运营管理平台，围绕设备接入、资产管理、任务调度、状态监测及数据分析，支持机器人规模化部署与集中化运营。", "整合機器人硬件、AI算法與運營管理平台，圍繞設備接入、資產管理、任務調度、狀態監測及數據分析，支持機器人規模化部署與集中化運營。"],
+        body: ["Centralized operations support large robot deployments.", "支持机器人规模化部署与集中化运营。", "支持機器人規模化部署與集中化運營。"],
       },
     ]
   },
   "applications": {
     title: ["Field operations and emergency support", "现场作业与应急支援", "現場作業與應急支援"],
     stories: [
-      {
-        image: "event",
-        title: ["Large events", "大型活动", "大型活動"],
-        body: ["At exhibitions, sporting events and concerts, teams can deploy robots quickly, adjust patrols and use live updates to coordinate their response.", "展会、赛事及大型演出等场景可实现快速部署、动态巡查与现场信息回传，提升活动组织与应急协调能力。", "展會、賽事及大型演出等場景可實現快速部署、動態巡查與現場資訊回傳，提升活動組織與應急協調能力。"],
-      },
       {
         image: "fire",
         title: ["Hazardous sites", "高风险及复杂现场", "高風險及複雜現場"],

@@ -73,10 +73,6 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
               {(isSphere ? [3, 4, 6, 8] : [2, 5]).map(index => (
                 <Reveal key={index}>
                   <ProductFigure product={product} index={index} locale={locale} />
-                  {!isSphere && index === 2 && <div className="sphere-scene-copy">
-                    <h3>{["Private property patrol", "私人场所巡查", "私人場所巡查"][language]}</h3>
-                    <p>{["At homes, offices and farms, operators can check entrances and blind spots remotely and speak to people on site before arranging a visit.", "在住宅、办公楼和农牧场，值守人员可远程查看入口与视野盲区，通过双向对讲核实情况，再决定是否到场。", "在住宅、辦公樓及農牧場，值守人員可遠程查看入口與視野盲區，透過雙向對講核實情況，再決定是否到場。"][language]}</p>
-                  </div>}
                   {index === (isSphere ? 8 : 5) && (
                     <div className="sphere-scene-copy"><h3>{sceneTitle}</h3><p>{sceneDescription}</p></div>
                   )}

@@ -1,5 +1,16 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, type CSSProperties } from "react";
+import { useInView } from "framer-motion";
+import styles from "./DeploymentStats.module.css";
 import type { Locale } from "@/data/hyper";
+
+// Mirrored trajectories keep the impact centered on each number.
+const debris = Array.from({ length: 20 }, (_, i) => ({
+  "--travel": ((i % 2 ? 1 : -1) * (1.05 + (i * 7 % 19) * .067)) + "em",
+  "--lift": (-.12 - (i * 5 % 13) * .06) + "em",
+  "--flight": (320 + i * 97 % 320) + "ms",
+} as CSSProperties));
 
 const labels = {
   en: ["HAiF deployments and testing", "Robots deployed", "Patrol missions", "Testing hours"],
@@ -9,17 +20,25 @@ const labels = {
 
 export function DeploymentStats({ locale }: { locale: Locale }) {
   const [heading, ...metrics] = labels[locale];
-  return <div className="section-shell relative">
-    <h2 className="mb-5 text-sm font-semibold text-[var(--brand-link-light)]">{heading}</h2>
-    <Image unoptimized src="/images/brochures/testing.webp" alt={heading} width={1672} height={941}
-      className="mb-6 h-auto w-full rounded-[var(--card-radius)]" />
-    <dl className="mb-12 grid grid-cols-3 gap-3 border-y border-slate-300 py-6 md:gap-8">
-      {metrics.map((label, index) => <div key={label} className="flex flex-col-reverse justify-end gap-2">
-        <dt className="text-xs text-slate-600 md:text-base">{label}</dt>
-        <dd className="text-[clamp(1.3rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight">
-          {["200+", "3,000+", "1,000+"][index]}
-        </dd>
-      </div>)}
+  const ref = useRef<HTMLDListElement>(null);
+  const visible = useInView(ref, { once: true, amount: .45 });
+  return <div className={`section-shell ${styles.stats}`}>
+    <h2>{heading}</h2>
+    <dl ref={ref} data-active={visible}>
+      {[200, 3000, 1000].map((value, index) => (
+        <div key={value}>
+          <dt>{metrics[index]}</dt>
+          <dd aria-label={value.toLocaleString("en-US") + "+"}>
+            <span className={styles.number} aria-hidden="true">
+              {value.toLocaleString("en-US")}<sup>+</sup>
+            </span>
+            <span className={styles.impact} aria-hidden="true">
+              {debris.map((style, i) => <span key={i} style={style} />)}
+            </span>
+          </dd>
+          <i aria-hidden="true" />
+        </div>
+      ))}
     </dl>
   </div>;
 }

@@ -10,7 +10,7 @@ export function ApplicationsSection({ content }: { content: HyperContent }) {
   return <section id="applications" className="titanium-section">
     <div className="section-shell">
       <SectionHeading eyebrow={applications.eyebrow} title={applications.title} className="max-w-5xl" />
-      <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+      <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-3">
         {applications.items.map((item, index) => (
           <Reveal key={item.label} delay={(index % 2) * .1}>
             <article>

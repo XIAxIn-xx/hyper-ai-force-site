@@ -1,11 +1,6 @@
 import type { Locale } from "@/data/hyper";
 
 const stories = {
-  emergency: [
-    ["Emergency Response Support", "Live video feeds and footage recording."],
-    ["应急响应支援", "提供实时图传与影像留存，辅助情况确认与过程回看。"],
-    ["應急響應支援", "提供實時圖傳與影像留存，輔助情況確認與過程回看。"],
-  ],
   park: [
     ["A presence along everyday routes", "Observe park paths and shared spaces remotely, helping teams check conditions before sending staff."],
     ["沿日常路线，延伸现场视野", "从公园步道到社区公共空间，远程查看现场情况，为管理人员安排巡查提供依据。"],
@@ -25,11 +20,6 @@ const stories = {
     ["Event Security", "Event security and incident assessment at sporting events and exhibitions."],
     ["灵活部署", "根据舞台布局与客流变化，远程调整机器人的巡查点位，覆盖出入口和观众区外围。"],
     ["靈活部署", "根據舞台佈局與客流變化，遠程調整機器人的巡查點位，覆蓋出入口和觀眾區外圍。"],
-  ],
-  parking: [
-    ["Car Park Inspection", "Live video enables remote assessment of suspicious areas."],
-    ["车库巡检", "通过实时视频传输，支持操作人员远程查看和评估可疑区域的现场情况。"],
-    ["車庫巡檢", "通過實時影片傳輸，支持操作人員遠程查看和評估可疑區域的現場情況。"],
   ],
   port: [
     ["Port Patrol", "Wide-area coverage with fewer on-site checks."],

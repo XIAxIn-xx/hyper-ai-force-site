@@ -22,7 +22,7 @@ type HomeCopy = {
   applications: Overview & { items: Item[] };
   technology: Overview & { items: Item[]; note: string; imageAlt: string; solutions: string };
   value: Omit<Overview, "cta"> & { items: (Item & { label: string })[] };
-  field: Overview & { name: string; description: string; outcome: string; imageAlt: string };
+  field: Overview & { name: string; description: string; imageAlt: string };
   philosophy: Item;
   cooperation: Overview & { items: Item[]; secondary: string };
 };
@@ -82,7 +82,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     field: {
-      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", outcome: "Operators track each FORCE O1 along its route and compare live video with inspection records before sending staff to the site.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
+      eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
     },
     philosophy: {
       title: "Our Philosophy",
@@ -140,7 +140,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在场", title: "高风险现场探查", body: "在火警等复杂现场，操作员可从安全位置遥控机器人前往观察点，结合实时画面与热成像判断现场变化，为救援人员提供参考。" },
       { label: "效率", title: "园区与物流调度", body: "RSP 连接机器人、传感设备和充电设施。团队按权限管理地图及设备，向多台机器人分派路线，并将巡检记录接入企业业务系统。" }
     ] },
-    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", outcome: "园区团队通过 RSP 分配路线、跟踪进度，发现异常时远程查看现场画面，并调取巡检记录复核。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
+    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
       title: "我们的理念",
       body: "秉承“AI Force Be With You”的品牌理念，HAiF 让人工智能成为与人类并肩同行的力量，拓展人类能力边界，创造更加安全、高效、智能的未来。"
@@ -194,7 +194,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在場", title: "高風險現場探查", body: "在火警等複雜現場，操作員可從安全位置遙控機器人前往觀察點，結合實時畫面與熱成像判斷現場變化，為救援人員提供參考。" },
       { label: "效率", title: "園區與物流調度", body: "RSP 連接機器人、傳感設備和充電設施。團隊按權限管理地圖及設備，向多台機器人分派路線，並將巡檢紀錄接入企業業務系統。" }
     ] },
-    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", outcome: "園區團隊透過 RSP 分配路線、跟蹤進度，發現異常時遠程查看現場畫面，並調取巡檢紀錄覆核。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
+    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
       title: "我們的理念",
       body: "秉承「AI Force Be With You」的品牌理念，HAiF 讓人工智能成為與人類並肩同行的力量，拓展人類能力邊界，創造更加安全、高效、智能的未來。"
@@ -209,6 +209,8 @@ export const homeCopy: Record<Locale, HomeCopy> = {
 
 export const venueCase = {
   "en": {
+    intro: "At exhibitions, sporting events and concerts, teams can deploy robots quickly, adjust patrols and use live updates to coordinate their response.",
+    eventAlt: "Large events", responseAlt: "FORCEO5 in an illustrative robot-assisted emergency assessment scenario",
     title: "Emergency response at live events", alt: "FORCEO5 beside a concert crowd barrier",
     items: [
       { title: "Patrol positions", body: "As crowds move, operators shift patrol points between entrances, exits and the edge of the audience area." },
@@ -218,6 +220,8 @@ export const venueCase = {
     ]
   },
   "zh-cn": {
+    intro: "展会、赛事及大型演出等场景可实现快速部署、动态巡查与现场信息回传，提升活动组织与应急协调能力。",
+    eventAlt: "大型活动", responseAlt: "FORCEO5 辅助应急现场评估的场景示意",
     title: "大型活动现场应急响应与记录", alt: "演出现场隔离栏旁的原力五号",
     items: [
       { title: "动态调整点位", body: "根据舞台布局和客流变化，远程调整巡查点位，覆盖出入口及观众区外围。" },
@@ -227,6 +231,8 @@ export const venueCase = {
     ]
   },
   "zh-hk": {
+    intro: "展會、賽事及大型演出等場景可實現快速部署、動態巡查與現場資訊回傳，提升活動組織與應急協調能力。",
+    eventAlt: "大型活動", responseAlt: "FORCEO5 輔助應急現場評估的場景示意",
     title: "大型活動現場應急響應與記錄", alt: "演出現場隔離欄旁的原力五號",
     items: [
       { title: "動態調整點位", body: "根據舞台佈局和客流變化，遠程調整巡查點位，覆蓋出入口及觀眾區外圍。" },

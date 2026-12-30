@@ -1,4 +1,3 @@
-import { sphereStory } from "@/data/sphereScenes";
 import { countryCodesEn, countryCodesZhCn, countryCodesZhHk } from "@/data/country-codes";
 import {
   Activity,
@@ -217,14 +216,6 @@ const content = {
           keywords: ["Wide Coverage", "Stable Operation"],
           image: "/images/products/scenes-v2/force-01-campus.webp",
           imageAlt: "Quadruped robot patrolling an industrial campus entrance"
-        },
-        {
-          icon: "Building2",
-          label: sphereStory("en", "emergency").title,
-          description: sphereStory("en", "emergency").body,
-          keywords: ["Remote Observation", "Site Coordination"],
-          image: "/images/products/force05-20261109/force-05-emergency.webp",
-          imageAlt: "FORCEO5 in an illustrative robot-assisted emergency assessment scenario"
         },
         {
           icon: "Siren",
@@ -447,14 +438,6 @@ const content = {
           imageAlt: "在工業園區入口巡邏的四足機器人"
         },
         {
-          icon: "Building2",
-          label: sphereStory("zh-hk", "emergency").title,
-          description: sphereStory("zh-hk", "emergency").body,
-          keywords: ["远程观察", "现场协调"],
-          image: "/images/products/force05-20261109/force-05-emergency.webp",
-          imageAlt: "FORCEO5 輔助應急現場評估的場景示意"
-        },
-        {
           icon: "Siren",
           label: "私人場所安全",
           description: "適用於重視財產安全的場所，遠程遙操作業，提高巡檢效率。",
@@ -478,7 +461,7 @@ const content = {
   
     },
     service: {
-      title: "合作模式",
+      title: "共創與合作",
       copy: "根據巡檢路線及作業班次，選擇機器人與軟件平台。夜間巡邏可配搭照明、聲光警示及通訊模組，長距離巡檢可配備定位導航及能源補給設施。針對設備或環境異常，亦可按需配置熱成像、氣體及聲學檢測模組。",
       items: [
         { icon: "PackageCheck", label: "買斷", description: "企業一次性採購機器人及所需載荷，自主部署設備，滿足長期作業需求。" },
@@ -668,14 +651,6 @@ const content = {
           imageAlt: "在工业园区入口巡逻的四足机器人"
         },
         {
-          icon: "Building2",
-          label: sphereStory("zh-cn", "emergency").title,
-          description: sphereStory("zh-cn", "emergency").body,
-          keywords: ["远程观察", "现场协调"],
-          image: "/images/products/force05-20261109/force-05-emergency.webp",
-          imageAlt: "FORCEO5 辅助应急现场评估的场景示意"
-        },
-        {
           icon: "Siren",
           label: "私人场所安全",
           description: "适用于重视财产安全的场所，远程遥操作业，提高巡检效率。",
@@ -699,7 +674,7 @@ const content = {
     
     },
     service: {
-      title: "合作模式",
+      title: "共创与合作",
       copy: "根据巡检路线和作业班次，选择机器人与软件平台。夜间巡逻可搭配照明、声光警示和通信模块，长距离巡检可配套定位导航与能源补给设施。针对设备或环境异常，还可按需配置热成像、气体及声学检测模块。",
       items: [
         { icon: "PackageCheck", label: "买断", description: "企业一次性采购机器人及所需载荷，自主部署设备，满足长期作业需求。" },

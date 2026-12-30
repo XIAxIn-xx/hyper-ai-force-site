@@ -58,7 +58,7 @@ export function HomeStory({ locale }: { locale: Locale }) {
         <div>
           <p className={styles.eyebrow}>{copy.field.eyebrow}</p>
           <h2 className={styles.heading}>{copy.field.name}</h2>
-          <p className={styles.support}>{copy.field.description} {copy.field.outcome}</p>
+          <p className={styles.support}>{copy.field.description}</p>
           <Link href={casePath} className={styles.textLink}>{copy.field.cta}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </Reveal>
