@@ -61,7 +61,7 @@ export function ProductLineup({ locale, home = false }: { locale: Locale; home?:
         )}</dl>}
         <div className="lineup-actions">
           <ModelStudio initialIndex={home && index === 1 ? 1 : 0} slug={slug} locale={locale} displayName={name}
-            launchLabel={home ? (slug === "force-06" ? copy.galleryButton : copy.modelButton) : undefined} />
+            launchLabel={home ? copy.modelButton : undefined} />
           <Link href={productPath(locale, slug)}>{home ? intro.cta : learn}<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </article>;

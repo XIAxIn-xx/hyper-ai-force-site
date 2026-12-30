@@ -30,11 +30,11 @@ function Exhibit({ name }: { name: string }) {
         const render = await createRenderer(el, name, signal);
         signal.throwIfAborted();
         const sphere = name === "sphere";
-        const start = sphere ? .42 : Math.PI - .72;
+        const start = sphere ? .42 : name === "platform" ? .96 : Math.PI - .72;
         let yaw = start, target = start;
         const draw = () => {
           yaw += (target - yaw) * .17;
-          render(yaw, .21, sphere ? 1.27 : 1.09);
+          render(yaw, .21, sphere ? 1.27 : name === "platform" ? .94 : 1.09);
           frame = Math.abs(target - yaw) > .002 ? requestAnimationFrame(draw) : 0;
         };
         const turn = (delta: number) => {
@@ -63,8 +63,11 @@ function Exhibit({ name }: { name: string }) {
     };
   }, [name]);
 
-  if (name === "platform") return <div className={styles.vehicle}>
+  if (name === "platform") return <div className={styles.model}>
+    <canvas ref={canvas} />
+    {!ready && <div className={styles.vehicle}>
     <Image unoptimized fill alt="" src="/images/products/force-06/platform.webp" />
+    </div>}
   </div>;
   return <div className={styles.model}>
     {!ready && <Image unoptimized fill alt="" src={`/models/${name}.webp`} />}
@@ -76,7 +79,7 @@ export function HomeMatrix({ locale, children }: { locale: Locale; children: Rea
   const [active, setActive] = useState(0);
   return <>
     <div className={styles.room}>
-      <div className={styles.wall} aria-hidden="true">{Array.from({length: 36}, (_, i) => <i key={i}/>)}</div>
+      <div className={styles.wall} aria-hidden="true" />
       {[0, 2].map(offset => <div key={offset} className={styles.shelf}>
         {models.slice(offset, offset + 2).map((name, i) => {
           const index = offset + i;

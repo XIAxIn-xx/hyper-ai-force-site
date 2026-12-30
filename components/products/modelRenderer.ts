@@ -59,7 +59,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, name: string, si
   signal.addEventListener("abort", () => gl.getExtension("WEBGL_lose_context")?.loseContext(), { once: true });
   const [data, ...images] = await Promise.all([
     asset(name + ".bin", signal).then(res => new Response(res.body!.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()),
-    ...[0, 1].map(async i => name === "sphere" ? null : createImageBitmap(await (await asset("decal" + i + ".png", signal)).blob()))
+    ...[0, 1].map(async i => name === "sphere" || name === "platform" ? null : createImageBitmap(await (await asset("decal" + i + ".png", signal)).blob()))
   ] as const);
   signal.throwIfAborted();
   const program = gl.createProgram()!;

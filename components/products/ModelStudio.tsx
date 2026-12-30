@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Box, Images, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
+import { Box, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
 import Image from "next/image";
 import { productName, type ProductSlug } from "@/data/products";
 import { force06Applications, force06Image, getForce06 } from "@/data/force06";
@@ -18,7 +18,7 @@ function Viewer({ name, words }: { name: string; words: string[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState("loading");
   const [spin, setSpin] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const initial = () => ({ yaw: name === "sphere" ? .42 : .72, pitch: .21, zoom: 1 });
+  const initial = () => ({ yaw: name === "sphere" ? .42 : name === "platform" ? .96 : .72, pitch: .21, zoom: 1 });
   const camera = useRef(initial());
   const draw = useRef(() => {});
   const point = useRef([0, 0]);
@@ -84,7 +84,7 @@ function Viewer({ name, words }: { name: string; words: string[] }) {
         adjust(e.key === "ArrowLeft" ? .14 : e.key === "ArrowRight" ? -.14 : 0, e.key === "ArrowUp" ? -.12 : e.key === "ArrowDown" ? .12 : 0);
       }} />
     {status !== "ready" ? <>
-      <div className={styles.poster}><Image unoptimized fill src={`/models/${name}.webp`} alt="" /></div>
+      <div className={styles.poster}><Image unoptimized fill src={name === "platform" ? force06Image("platform") : `/models/${name}.webp`} alt="" /></div>
       <div className={styles.tools} role="status"><span>{status === "loading" ? words[8] : words[9]}</span></div>
     </> :
       <div className={styles.tools}>
@@ -109,20 +109,20 @@ export function ModelStudio({slug, locale, initialIndex = 0, launchLabel, displa
   const [index, setIndex] = useState(initialIndex);
   const words = labels[locale];
   const cargo = slug === "force-06";
-  const options = cargo ? getForce06(locale).applications.map(a => a[0]) : slug === "force-01" ? words.slice(2,4) : [];
-  const name = slug === "force-05" ? "sphere" : index ? "wheeled" : "legged";
+  const options = cargo ? [words[0], ...getForce06(locale).applications.map(a => a[0])] : slug === "force-01" ? words.slice(2,4) : [];
+  const name = cargo ? "platform" : slug === "force-05" ? "sphere" : index ? "wheeled" : "legged";
   return <>
     <button data-studio={slug} className={styles.launch} aria-haspopup="dialog" onClick={() => {setOpen(true); dialog.current?.showModal();}}>
-      {cargo ? <Images size={17}/> : <Box size={17}/>}{launchLabel ?? words[cargo ? 1 : 0]}
+      <Box size={17}/>{launchLabel ?? words[0]}
     </button>
-    <dialog ref={dialog} aria-label={displayName} className={styles.studio} onClose={() => setOpen(false)}
+    <dialog ref={dialog} aria-label={displayName} className={styles.studio} onClose={() => { setOpen(false); if (cargo) setIndex(0); }}
       onClick={e => {if (e.target === dialog.current) dialog.current.close();}}>
       <div className={styles.panel}>
         <header><strong>{displayName}</strong>
           <button aria-label={words[7]} onClick={() => dialog.current?.close()}><X /></button>
         </header>
         <div className={styles.stage}>
-          {open && (cargo ? <Image key={index} alt={options[index]} fill unoptimized src={force06Image(force06Applications[index])}/> : <Viewer key={name} name={name} words={words} />)}
+          {open && (cargo && index > 0 ? <Image key={index} alt={options[index]} fill unoptimized src={force06Image(force06Applications[index - 1])}/> : <Viewer key={name} name={name} words={words} />)}
         </div>
         {!!options.length && <div className={styles.options}>{options.map((label,i) =>
           <button key={label} aria-pressed={index === i} onClick={() => setIndex(i)}>{label}</button>)}</div>}

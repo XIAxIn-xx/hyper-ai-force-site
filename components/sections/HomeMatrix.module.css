@@ -2,7 +2,7 @@
   position: relative;
   container-type: inline-size;
   isolation: isolate;
-  aspect-ratio: 2.38;
+  aspect-ratio: 2.13;
   overflow: hidden;
   border-radius: 18px;
   background: radial-gradient(ellipse at 48% 25%, #fafafb, transparent 68%), linear-gradient(110deg,#d6d7da,#edeef1 50%,#c6c8cf);
@@ -11,14 +11,10 @@
   content: ""; position:absolute; inset: 87% 0 0;
   background: linear-gradient(#b9bac1,#dedee2 9%,#f3f2f2);
 }
+/* The original three rows of accessories from the brochure artwork. */
 .wall {
-  position:absolute; inset:6% 10% auto; display:grid; grid-template-columns:repeat(18,1fr);
-  box-shadow: 0 1px 1px white; opacity:.72;
-}
-.wall i {
-  aspect-ratio:1.2; background:radial-gradient(white 25%,#f2f2f2);
-  box-shadow: inset 0 .45cqw .85cqw #51546242, inset .35cqw 0 .4cqw #53556221;
-  border:1px solid #dedee0;
+  position:absolute; inset:3% 14% auto; aspect-ratio:7.18;
+  background:url("/images/brochures/matrix.webp") 88.44% 49% / 233.3% auto no-repeat;
 }
 .shelf {
   position:absolute; left:3%; bottom:29%; width:45%; height:3.1cqw;
@@ -57,9 +53,10 @@
   pointer-events:none; transform-origin:50% 90%; transition:transform .42s cubic-bezier(.2,.7,.2,1);
 }
 .model canvas { width:100%; height:100%; position:absolute; inset:0; }
-.model img { object-fit:contain; transform:scale(.92); }
+.model > img { object-fit:contain; transform:scale(.92); }
 .sphere .model { bottom:3.75cqw; }
-.vehicle { left:3%; right:3%; aspect-ratio:210/115; bottom:3.9cqw; perspective:65cqw; }
+.platform .model { bottom:-2.85cqw; transform-origin:50% 77%; }
+.vehicle { left:3%; right:3%; aspect-ratio:210/115; bottom:22%; }
 .vehicle img {
   max-width:none; width:200%!important; height:162%!important; left:-50%!important; top:-52%!important;
   clip-path:polygon(27.5% 48%,32.5% 41%,33% 39.5%,52% 32.6%,60% 32.6%,69.6% 34%,71.3% 37%,71.3% 44%,69.4% 47%,72.4% 50%,74% 56%,74.6% 64%,74% 73%,72% 79%,70% 81.5%,67% 81.5%,64% 79%,63% 74%,59% 74%,57% 85%,55% 91%,52% 93.5%,49% 93%,47% 91%,45% 86%,43.5% 77%,43% 75%,37% 76%,35% 84%,33% 87.5%,29.5% 87%,27% 83%,25.3% 75%,25.3% 65%,27% 57%,30% 54%,27.5% 50%);
@@ -68,8 +65,6 @@
   .shelf button:is(:hover,:focus-visible) { z-index:2; }
   .shelf button:is(:hover,:focus-visible) > div { transform:scale(1.1); }
   .shelf button:is(:hover,:focus-visible)::before { transform:scale(1.1); }
-  .platform img { transition: transform .45s; }
-  .platform:is(:hover,:focus-visible) img { transform:rotateY(-7deg); }
 }
 .details article {
   display:grid; grid-template-columns:1.1fr 1fr; gap:8px 5%; padding-top:28px; align-items:center;
@@ -83,14 +78,15 @@
   .details article { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
 }
 @media(max-width:700px) {
-  .room { aspect-ratio: .91; }
-  .wall { display:none; }
-  .shelf,.shelf:last-child { left:5%; width:90%; height:7.5cqw; bottom:56%; }
+  .room { aspect-ratio: .8; }
+  .wall { inset:2.5% 5% auto; }
+  .shelf,.shelf:last-child { left:5%; width:90%; height:7.5cqw; bottom:50%; }
   .shelf:last-child { bottom:9%; }
   .shelf::before { top:-9cqw; }
   .shelf button { height:42cqw; }
   .shelf span { line-height:7.5cqw; font-size:clamp(10px,3cqw,14px); }
   .model { bottom:5.6cqw; }
-  .sphere .model,.vehicle { bottom:9cqw; }
+  .sphere .model { bottom:9cqw; }
+  .platform .model { bottom:-2.9cqw; }
   .shelf button::before { bottom:7.5cqw; height:6cqw; }
 }

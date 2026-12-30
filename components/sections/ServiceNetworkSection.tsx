@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { homeCopy } from "@/data/home";
-import { sphereStory } from "@/data/sphereScenes";
 import { getIcon } from "@/data/hyper";
 import type { HyperContent } from "@/data/hyper";
 import { Reveal } from "@/components/sections/Reveal";
@@ -13,7 +12,6 @@ type ServiceNetworkSectionProps = {
 
 export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
   const locale = content.lang === "en" ? "en" : content.lang === "zh-CN" ? "zh-cn" : "zh-hk";
-  const terminal = sphereStory(locale, "terminal");
   const cooperation = homeCopy[locale].cooperation;
   const serviceItems = content.service.items as ReadonlyArray<{
     icon: Parameters<typeof getIcon>[0];
@@ -62,11 +60,6 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
         <div className="mt-10 border-t border-slate-300 pt-8">
           <h3 className="zh-card-title">{cooperation.items[1].title}</h3>
           <p className="zh-copy mt-3 text-slate-600">{cooperation.items[1].body}</p>
-        </div>
-        <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
-          <Image unoptimized src="/images/products/force05-20261109/force-05-terminal.webp"
-            alt={terminal.title} width={1448} height={1086} className="w-full rounded-[var(--card-radius)]" />
-          <div><h3 className="zh-card-title">{terminal.title}</h3><p className="zh-copy mt-4 text-slate-600">{terminal.body}</p></div>
         </div>
       </div>
     </section>
