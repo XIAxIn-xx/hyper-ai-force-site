@@ -14,4 +14,6 @@ export const resources = ([
   { id: "force-01-specifications", group: "force-01", title: "FORCE 01 Product Specifications", language: "en", size: "1.7 MB" },
   { id: "force-05-zh", group: "force-05", title: "原力五号宣传册", titleHK: "原力五號宣傳冊", language: "zh", size: "5.9 MB" },
   { id: "force-05-en", group: "force-05", title: "FORCE 05 Brochure", language: "en", size: "5.9 MB" }
-] as const).map(item => ({ ...item, href: `/downloads/${item.id}.pdf` }));
+] as const).map(item => ({ ...item, pages: 2,
+  ...(item.group === "company" ? { width: 2800, height: 1399 } : { width: 1980, height: 2800 }),
+  href: `/downloads/${item.id}.pdf` }));
