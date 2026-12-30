@@ -16,7 +16,7 @@ export function productMetadata(locale: Locale, slug: string): Metadata {
   const product = slug === "force-06"
     ? { slug: "force-06" as const, model: force06Model, name: force06Model, description: getForce06(locale).description, views: [{ src: force06Image("platform") }] }
     : findProduct(locale, slug);
-  const brand = locale === "en" ? "Hyper AIForce" : "超流智能";
+  const brand = locale === "en" ? "HAiF" : "超流智能";
   const title = `${product.model}${product.name === product.model ? "" : ` ${product.name}`} | ${brand}`;
   return {
     title, description: product.description,

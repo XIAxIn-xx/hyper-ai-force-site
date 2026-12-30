@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/site";
 import { NextResponse } from "next/server";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -86,7 +87,7 @@ function getEmailCopy(locale: string): EmailCopy {
     interest: "Interest / Product category",
     message: "Message",
     autoReplySubject: "We received your inquiry",
-    autoReplyGreeting: "Hello, thank you for contacting Hyper AIForce.",
+    autoReplyGreeting: "Hello, thank you for contacting HAiF.",
     autoReplyBody: "We have received your information and our team will get back to you soon.",
     autoReplyReference: "Your submitted inquiry:"
   };
@@ -149,7 +150,6 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "contact@haif.ai";
   const fromEmail = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !fromEmail || !turnstileSecret) {
@@ -190,7 +190,7 @@ export async function POST(request: Request) {
 
   const inquiryResponse = await sendEmail(apiKey, {
     from: fromEmail,
-    to: [toEmail],
+    to: [contactEmail],
     reply_to: email,
     subject: `${copy.inquirySubject}: ${name}`,
     text: inquiryText
@@ -204,7 +204,7 @@ export async function POST(request: Request) {
   const autoReplyResponse = await sendEmail(apiKey, {
     from: fromEmail,
     to: [email],
-    reply_to: toEmail,
+    reply_to: contactEmail,
     subject: copy.autoReplySubject,
     text: [copy.autoReplyGreeting, "", copy.autoReplyBody, "", copy.autoReplyReference, "", message].join("\n")
   });

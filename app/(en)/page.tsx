@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.description,
     url: "/",
-    images: [{ url: "/images/optimized/hero-1229.webp", width: 1920, height: 1080, alt: "Hyper AIForce robotic platforms" }],
+    images: [{ url: "/images/optimized/hero-1229.webp", width: 1920, height: 1080, alt: "HAiF robotic platforms" }],
     locale: "en_US"
   }
 };

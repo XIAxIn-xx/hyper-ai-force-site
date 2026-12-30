@@ -90,7 +90,7 @@ const protectedPhrases = [
   "RSP 平台",
   "RSP平台",
   "Hyper AIForce Limited",
-  "Hyper AIForce",
+  "HAiF",
   "24/7"
 ].sort((a, b) => b.length - a.length);
 

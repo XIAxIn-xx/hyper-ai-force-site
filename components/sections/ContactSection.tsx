@@ -4,7 +4,7 @@ import { SocialLinks } from "@/components/layout/SocialLinks";
 import Script from "next/script";
 import Link from "next/link";
 import { isProductSlug, productModels } from "@/data/products";
-import { labels, localizedPath } from "@/lib/site";
+import { contactEmail, labels, localizedPath } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -265,7 +265,7 @@ function ContactForm({ content, defaultProduct }: ContactSectionProps) {
           <div className="mt-10 grid gap-4 text-sm text-slate-600">
             <div className="flex items-center gap-3">
               <Mail className="h-5 w-5 text-[var(--brand-link-light)]" />
-              <a href="mailto:contact@haif.ai" className="hover:text-[var(--brand-link-light)]">contact@haif.ai</a>
+              <a href={"mailto:" + contactEmail} className="hover:text-[var(--brand-link-light)]">{contactEmail}</a>
             </div>
             <div className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-[var(--brand-link-light)]" />

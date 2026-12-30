@@ -139,7 +139,7 @@ export function ResourceLibrary({ locale }: { locale: Locale }) {
     <div>
       {groups.map(group =>
         <section key={group} id={group} className={styles.group}>
-          <h2>{group === "company" ? copy.company : group === "force-01" ? "FORCE 01" : "FORCE 05"}</h2>
+          <h2>{group === "company" ? copy.company : group === "force-01" ? "FORCEO1" : "FORCEO5"}</h2>
           {documents.filter(item => item.group === group).map(item =>
             <div className={styles.row} key={item.id} onFocus={() => setSelected(item)} onPointerEnter={() => setSelected(item)}>
               <button aria-haspopup="dialog" onClick={() => setReading(item)}>

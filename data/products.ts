@@ -100,8 +100,8 @@ const catalogues: Record<Locale, Catalogue> = {
         ],
         packageContents: "Robot, battery, power adapter, charging dock, controller and user manual. Carrying case available separately.",
         specs: [
-          { label: "Weight · FORCE 01", value: "15.5 kg" },
-          { label: "Weight · FORCE 01W", value: "22.5 kg" },
+          { label: "Weight · FORCEO1 (Point-footed)", value: "15.5 kg" },
+          { label: "Weight · FORCEO1 (Wheeled-leg)", value: "22.5 kg" },
           { label: "Standing · point feet", value: "630 × 360 × 495 mm" },
           { label: "Standing · wheeled legs", value: "630 × 430 × 565 mm" },
           { label: "Prone · point feet", value: "670 × 425 × 215 mm" },

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ModelStudio } from "@/components/products/ModelStudio";
 import { productOverview, StudioImage } from "@/components/products/ProductHero";
 import { ProductAssessment } from "@/components/site/EditorialSections";
-import { homeCopy, productPortfolioNames } from "@/data/home";
+import { homeCopy } from "@/data/home";
 import { getForce06 } from "@/data/force06";
 import type { Locale } from "@/data/hyper";
 import { getProducts, productPath, productSlugs } from "@/data/products";
@@ -17,7 +17,7 @@ export function ProductLineup({ locale, home = false }: { locale: Locale; home?:
     {productSlugs.map((slug, index) => {
       const product = productOverview(locale, slug);
       const intro = copy.items[slug];
-      const name = home ? productPortfolioNames[slug] : product.model;
+      const name = product.model;
       const learn = slug === "force-06" ? getForce06(locale).learn : catalogue.learnMore;
       return <article key={slug} id={home ? undefined : slug}>
         <StudioImage slug={slug} scanIndex={index} />

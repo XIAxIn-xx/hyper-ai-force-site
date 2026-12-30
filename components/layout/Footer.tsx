@@ -1,6 +1,6 @@
 import { SocialLinks } from "./SocialLinks";
 import Link from "next/link";
-import { labels, legalSections, localizedPath } from "@/lib/site";
+import { contactEmail, labels, legalSections, localizedPath } from "@/lib/site";
 import { PreferencesButton } from "@/components/site/CookiePreferences";
 import type { HyperContent } from "@/data/hyper";
 import { ZhText } from "@/components/ui/ZhText";
@@ -18,10 +18,10 @@ export function Footer({ content, contactSummary }: FooterProps) {
   return (
     <footer className="bg-[var(--bg-dark)] py-10 text-white">
       {contactSummary ? <div className="section-shell space-y-6">
-        <Link href={localizedPath(locale)}><img className="h-8 w-auto" src="/images/logo/ai-force-logo-light.png" alt="Hyper AIForce" /></Link>
+        <Link href={localizedPath(locale)}><img className="h-8 w-auto" src="/images/logo/ai-force-logo-light.png" alt="HAiF" /></Link>
         <address className="mt-8 max-w-sm text-sm not-italic leading-relaxed">
           <Link className="block font-semibold" href={localizedPath(locale, "contact")}>{copy.contact}</Link>
-          <a href="mailto:contact@haif.ai" className="hover:underline">contact@haif.ai</a>
+          <a href={"mailto:" + contactEmail} className="hover:underline">{contactEmail}</a>
           <p>{content.contact.address}</p>
         </address>
       </div> : <div className={`section-shell flex flex-col gap-5 border-t border-white/10 pt-8 md:flex-row md:justify-between ${isChinese ? "md:items-end" : "md:items-center"}`}>

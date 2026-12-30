@@ -13,7 +13,7 @@ import { siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Hyper AI Force Limited | AI Robotics",
+    default: "HAiF | AI Robotics",
     template: "%s"
   },
   icons: {
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   robots: process.env.VERCEL_ENV === "preview" || process.env.SITE_NOINDEX === "true" ? { index: false, follow: false } : undefined,
   description:
-    "Hyper AI Force Limited develops robotic systems for physical security, autonomous patrol and facility operations.",
+    "HAiF develops robotic systems for physical security, autonomous patrol and facility operations.",
   openGraph: {
-    title: "Hyper AI Force Limited",
+    title: "HAiF",
     description:
       "Robotic solutions for physical security, autonomous patrol and facility operations.",
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/images/products/scenes-v2/force-01-villa.webp",
         width: 1536,
         height: 864,
-        alt: "Hyper AI Force autonomous robotics"
+        alt: "HAiF autonomous robotics"
       }
     ]
   }

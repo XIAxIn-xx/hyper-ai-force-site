@@ -33,7 +33,7 @@ function pageIdentity(path: string) {
   if (route === undefined) return null;
   const slug = route.split("/")[1];
   const name = route === "" ? labels[locale].home : isProductSlug(slug) ? productModels[slug] : labels[locale][route as typeof sections[number]];
-  const brand = locale === "en" ? "Hyper AIForce" : "超流智能";
+  const brand = locale === "en" ? "HAiF" : "超流智能";
   return { page_location: window.location.origin + path, page_title: `${name} | ${brand}`, page_referrer: "" };
 }
 function clearAnalyticsCookies() {

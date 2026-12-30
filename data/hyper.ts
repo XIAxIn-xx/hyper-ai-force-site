@@ -69,11 +69,11 @@ const content = {
     ],
     seo: {
       title:
-        "Hyper AIForce Limited | Robotic Security Solutions",
+        "HAiF | Robotic Security Solutions",
       description:
-        "Hyper AIForce Limited develops robotic systems for physical security, autonomous patrol and facility operations.",
+        "HAiF develops robotic systems for physical security, autonomous patrol and facility operations.",
       keywords: [
-        "Hyper AIForce",
+        "HAiF",
         "AI Robotics",
         "Embodied Intelligence",
         "Autonomous Patrol Robot",
@@ -83,7 +83,7 @@ const content = {
       ]
     },
     hero: {
-      eyebrow: "Hyper AIForce Limited",
+      eyebrow: "HAiF",
       slogan: "AI Force Be With You",
       title: "Intelligent Robotic Solutions for Physical Security",
       subtitle:
@@ -104,7 +104,7 @@ const content = {
       eyebrow: "WHY ROBOTIC SECURITY",
       title: "Deploy robotic systems into high-risk, repetitive and blind-spot operational environments.",
       copy:
-        "Security patrol still depends on high-cost patrol labor, manual observation and delayed response. Hyper AIForce combines autonomous patrol, AI perception and ultra-range teleoperation into a deployable robotic operating platform.",
+        "Security patrol still depends on high-cost patrol labor, manual observation and delayed response. HAiF combines autonomous patrol, AI perception and ultra-range teleoperation into a deployable robotic operating platform.",
       points: [
         "Labor-intensive patrols are costly and hard to scale.",
         "Repetitive night patrols and perimeter checks make it harder to maintain consistent attention.",
@@ -116,7 +116,7 @@ const content = {
       eyebrow: "Solutions",
       title: "Autonomous Patrol and Teleoperation",
       copy:
-        "By combining teleoperation, Beyond Visual Line of Sight (BVLOS) capabilities, autonomous patrol and tactical support, HAIF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.",
+        "By combining teleoperation, Beyond Visual Line of Sight (BVLOS) capabilities, autonomous patrol and tactical support, HAiF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.",
       steps: [
         { icon: "PackageCheck", label: "Task Assignment" },
         { icon: "CloudCog", label: "RSP Orchestration" },
@@ -231,7 +231,7 @@ const content = {
       eyebrow: "Featured Case · Logistics & Warehousing",
       title: "GLP Logistics Park Robotic Inspection",
       intro:
-        "HAiF deployed FORCE 01 quadruped robots at GLP Logistics Park for scheduled inspections. The site team uses RSP to assign tasks, track progress, manage inspection records and verify anomalies remotely.",
+        "HAiF deployed FORCEO1 quadruped robots at GLP Logistics Park for scheduled inspections. The site team uses RSP to assign tasks, track progress, manage inspection records and verify anomalies remotely.",
       mediaAlt: "Quadruped robot conducting an inspection at a GLP logistics park",
       metrics: [
         { value: "−60%", label: "Manual inspection costs" },
@@ -248,10 +248,10 @@ const content = {
       ]
     },
     about: {
-      eyebrow: "About Hyper AIForce",
+      eyebrow: "About HAiF",
       title: "Intelligent Robotics Provider for Physical Security Solutions",
       copy: [
-        "Based in Hong Kong, Hyper AIForce (HAiF) develops robotic systems for law enforcement and professional security teams. We deploy robots for physical-security applications, including security patrol, warehousing and logistics, and community security. Our service combines autonomous patrol, ultra-range teleoperation and multi-robot scheduling with end-to-end deployment and operations support.",
+        "Based in Hong Kong, HAiF develops robotic systems for law enforcement and professional security teams. We deploy robots for physical-security applications, including security patrol, warehousing and logistics, and community security. Our service combines autonomous patrol, ultra-range teleoperation and multi-robot scheduling with end-to-end deployment and operations support.",
         "Robots handle night-time, repetitive and high-risk autonomous inspection tasks, with remote operators taking control when needed. Customers gain wider inspection coverage, lower personnel exposure and more reliable operations."
       ],
       bullets: [
@@ -287,7 +287,7 @@ const content = {
       ],
       countryCodes: countryCodesEn,
       privacy:
-        "I agree that Hyper AIForce may use my information to respond to this inquiry.",
+        "I agree that HAiF may use my information to respond to this inquiry.",
       captcha: "Security verification"
     },
     footerCompany: "Hyper AIForce Limited",
@@ -451,7 +451,7 @@ const content = {
       eyebrow: "標竿案例 · 物流倉儲",
       title: "GLP物流園機器人巡檢",
       intro:
-        "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。園區團隊通過 RSP 分配任務、跟蹤進度並管理巡檢記錄，可遠程覈實現場異常。",
+        "在 GLP 物流園，HAiF 部署了 FORCEO1 四足機器人，按計劃執行自主巡檢。園區團隊通過 RSP 分配任務、跟蹤進度並管理巡檢記錄，可遠程覈實現場異常。",
       mediaAlt: "普洛斯物流園區內進行巡檢的四足機器人",
       metrics: [
         { value: "−60%", label: "人工巡檢成本" },
@@ -664,7 +664,7 @@ const content = {
       eyebrow: "标杆案例 · 物流仓储",
       title: "GLP物流园机器人巡检",
       intro:
-        "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。园区团队通过 RSP 分配任务、跟踪进度并管理巡检记录，可远程核实现场异常。",
+        "在 GLP 物流园，HAiF 部署了 FORCEO1 四足机器人，按计划执行自主巡检。园区团队通过 RSP 分配任务、跟踪进度并管理巡检记录，可远程核实现场异常。",
       mediaAlt: "普洛斯物流园区内进行巡检的四足机器人",
       metrics: [
         { value: "−60%", label: "人工巡检成本" },

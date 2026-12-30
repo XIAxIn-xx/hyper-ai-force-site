@@ -5,12 +5,6 @@ type Overview = { eyebrow: string; title: string; body: string; cta: string };
 type Item = { title: string; body: string };
 type ProductCardCopy = { category: string; body: string; cta: string; metrics: [string, string, string] };
 
-export const productPortfolioNames: Record<ProductSlug, string> = {
-  "force-01": "FORCE01",
-  "force-05": "FORCE05",
-  "force-06": "FORCE06"
-};
-
 type HomeCopy = {
   seo: { title: string; description: string };
   hero: { title: string; body: string; primary: string; secondary: string };
@@ -29,7 +23,7 @@ type HomeCopy = {
 
 export const homeCopy: Record<Locale, HomeCopy> = {
   en: {
-    seo: { title: "Hyper AIForce | Robotic Platforms for Real-World Operations", description: "Explore FORCEO1, FORCEO5 and FORCEO6 robotic platforms for remote observation, inspection and operations. Discover applications, technology and deployment partnerships with Hyper AIForce." },
+    seo: { title: "HAiF | Robotic Platforms for Real-World Operations", description: "Explore FORCEO1, FORCEO5 and FORCEO6 robotic platforms for remote observation, inspection and operations. Discover applications, technology and deployment partnerships with HAiF." },
     hero: { title: "Extend Your Reach.\nStay in Control.", body: "Robotic platforms for ultra-range teleoperation — operating robots across distant sites beyond visual line of sight (BVLOS), subject to network coverage and deployment configuration.", primary: "Explore Our Robots", secondary: "Contact Sales" },
     products: {
       eyebrow: "OUR PRODUCTS",
@@ -39,24 +33,24 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       galleryButton: "View Gallery",
       items: {
         "force-01": {
-          category: "QUADRUPED ROBOT", cta: "Explore FORCE01",
+          category: "QUADRUPED ROBOT", cta: "Explore FORCEO1",
           body: "A versatile quadruped robot designed for remote observation, inspection and on-site operations in challenging environments.",
           metrics: ["Surrounding Views", "Video Encoding, up to 60 fps", "Remote Connectivity"]
         },
         "force-05": {
-          category: "SPHERICAL ROBOT", cta: "Explore FORCE05",
+          category: "SPHERICAL ROBOT", cta: "Explore FORCEO5",
           body: "A rugged spherical robot designed for remote reconnaissance and tactical confrontation in demanding environments.",
           metrics: ["Ingress Protection", "Patrol Operating Time", "Payload Capacity"]
         },
         "force-06": {
-          category: "UNMANNED GROUND VEHICLE (UGV)", cta: "Explore FORCE06",
+          category: "UNMANNED GROUND VEHICLE (UGV)", cta: "Explore FORCEO6",
           body: "An off-road unmanned ground vehicle designed to transport equipment across rough terrain and provide power for on-site operations.",
           metrics: ["Maximum Payload", "Maximum Grade at Full Load", "External Power Output"]
         }
       }
     },
     applications: {
-      eyebrow: "APPLICATIONS", title: "Robotic Security Solutions", body: "HAIF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.", cta: "Explore Applications",
+      eyebrow: "APPLICATIONS", title: "Robotic Security Solutions", body: "HAiF enables teams to monitor sites, investigate incidents, assess potential threats, and support security response regardless of distance.", cta: "Explore Applications",
       items: [
         { title: "Public Safety & Emergency Response", body: "Supporting remote observation and situational awareness in hazardous or uncertain environments." },
         { title: "Industrial Sites", body: "For nighttime patrols across large sites, let the robot patrol on the scene while operators remain at a safe distance." },
@@ -89,7 +83,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       body: "Guided by “AI Force Be With You,” HAiF develops AI that works alongside people to extend human capabilities and create a safer, more efficient and more intelligent future."
     },
     cooperation: {
-      eyebrow: "WORK WITH US", title: "Deployment.\nIntegration. Partnership.", body: "Discuss robotic platform requirements, system integration and project delivery with Hyper AIForce.", cta: "Discuss Your Project", secondary: "Contact Us",
+      eyebrow: "WORK WITH US", title: "Deployment.\nIntegration. Partnership.", body: "Discuss robotic platform requirements, system integration and project delivery with HAiF.", cta: "Discuss Your Project", secondary: "Contact Us",
       items: [
         { title: "Direct Purchase", body: "Robotic platforms and supporting systems for long-term operations." },
         { title: "Integration & Partnership", body: "Collaboration opportunities for integrators, distributors, and technology partners." },
@@ -108,17 +102,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       galleryButton: "查看产品图库",
       items: {
         "force-01": {
-          category: "四足机器人", cta: "了解 FORCE01",
+          category: "四足机器人", cta: "了解 FORCEO1",
           body: "一款多用途四足机器人，专为复杂环境下的远程观察、巡检及现场作业而设计。",
           metrics: ["全景视野", "视频编码，最高支持 60 fps", "远程通信"]
         },
         "force-05": {
-          category: "球形机器人", cta: "了解 FORCE05",
+          category: "球形机器人", cta: "了解 FORCEO5",
           body: "一款坚固耐用的球形机器人，专为复杂环境下的远程侦察与战术对抗任务而设计。",
           metrics: ["防护等级", "巡逻工作时间", "负载能力"]
         },
         "force-06": {
-          category: "无人地面车辆（UGV）", cta: "了解 FORCE06",
+          category: "无人地面车辆（UGV）", cta: "了解 FORCEO6",
           body: "一款面向复杂地形的无人地面车辆，可用于设备运输及现场作业供电。",
           metrics: ["最大载荷", "满载最大爬坡度", "对外供电功率"]
         }
@@ -140,7 +134,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在场", title: "高风险现场探查", body: "在火警等复杂现场，操作员可从安全位置遥控机器人前往观察点，结合实时画面与热成像判断现场变化，为救援人员提供参考。" },
       { label: "效率", title: "园区与物流调度", body: "RSP 连接机器人、传感设备和充电设施。团队按权限管理地图及设备，向多台机器人分派路线，并将巡检记录接入企业业务系统。" }
     ] },
-    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
+    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCEO1 四足机器人，按计划执行自主巡检。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
       title: "我们的理念",
       body: "秉承“AI Force Be With You”的品牌理念，HAiF 让人工智能成为与人类并肩同行的力量，拓展人类能力边界，创造更加安全、高效、智能的未来。"
@@ -162,17 +156,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       galleryButton: "瀏覽產品圖片",
       items: {
         "force-01": {
-          category: "四足機械人", cta: "了解 FORCE01",
+          category: "四足機械人", cta: "了解 FORCEO1",
           body: "多用途四足機械人，專為在複雜環境中進行遙距觀察、巡查及現場作業而設。",
           metrics: ["全方位視野", "影片編碼，最高支援 60 fps", "遙距通訊"]
         },
         "force-05": {
-          category: "球形機械人", cta: "了解 FORCE05",
+          category: "球形機械人", cta: "了解 FORCEO5",
           body: "堅固耐用的球形機械人，專為在嚴苛環境中執行遙距偵察及戰術對抗任務而設。",
           metrics: ["防護等級", "巡邏運作時間", "載重能力"]
         },
         "force-06": {
-          category: "無人地面車輛（UGV）", cta: "了解 FORCE06",
+          category: "無人地面車輛（UGV）", cta: "了解 FORCEO6",
           body: "具越野能力的無人地面車輛，可在崎嶇地形上運送設備，並為現場作業供電。",
           metrics: ["最高載重", "滿載時的最大爬坡度", "對外供電功率"]
         }
@@ -194,7 +188,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在場", title: "高風險現場探查", body: "在火警等複雜現場，操作員可從安全位置遙控機器人前往觀察點，結合實時畫面與熱成像判斷現場變化，為救援人員提供參考。" },
       { label: "效率", title: "園區與物流調度", body: "RSP 連接機器人、傳感設備和充電設施。團隊按權限管理地圖及設備，向多台機器人分派路線，並將巡檢紀錄接入企業業務系統。" }
     ] },
-    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
+    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCEO1 四足機器人，按計劃執行自主巡檢。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
       title: "我們的理念",
       body: "秉承「AI Force Be With You」的品牌理念，HAiF 讓人工智能成為與人類並肩同行的力量，拓展人類能力邊界，創造更加安全、高效、智能的未來。"

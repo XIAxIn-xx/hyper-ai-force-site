@@ -173,7 +173,7 @@ export function Header({ content, home = false }: HeaderProps) {
         <Link href={homeHref} className="group flex flex-col items-start justify-center">
           <img
             src="/images/logo/ai-force-logo-light.png"
-            alt="AIForce"
+            alt="HAiF"
             className="h-11 w-auto object-contain"
           />
         </Link>
