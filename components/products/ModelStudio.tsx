@@ -97,15 +97,16 @@ function Viewer({ name, words }: { name: string; words: string[] }) {
   </>;
 }
 
-export function ModelStudio({slug, locale, launchLabel, displayName = productName(locale, slug)}: {
+export function ModelStudio({slug, locale, initialIndex = 0, launchLabel, displayName = productName(locale, slug)}: {
   slug: ProductSlug;
   locale: Locale;
+  initialIndex?: number;
   launchLabel?: string;
   displayName?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex);
   const words = labels[locale];
   const cargo = slug === "force-06";
   const options = cargo ? getForce06(locale).applications.map(a => a[0]) : slug === "force-01" ? words.slice(2,4) : [];
