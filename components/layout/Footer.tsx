@@ -18,7 +18,7 @@ export function Footer({ content, contactSummary }: FooterProps) {
   return (
     <footer className="bg-[var(--bg-dark)] py-10 text-white">
       {contactSummary ? <div className="section-shell space-y-6">
-        <Link href={localizedPath(locale)}><img className="h-8 w-auto" src="/images/logo/ai-force-logo-light.png" alt="HAiF" /></Link>
+        <Link href={localizedPath(locale)}><img className="h-8 w-auto" src="/images/logo/ai-force-logo-light.png" alt={isChinese ? "超流智能" : "HAiF"} /></Link>
         <address className="mt-8 max-w-sm text-sm not-italic leading-relaxed">
           <Link className="block font-semibold" href={localizedPath(locale, "contact")}>{copy.contact}</Link>
           <a href={"mailto:" + contactEmail} className="hover:underline">{contactEmail}</a>

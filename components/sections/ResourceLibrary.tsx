@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Download, Eye, LoaderCircle, Minus, Plus, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/data/hyper";
+import { productName } from "@/data/products";
 import { resources, resourceCopy } from "@/data/resources";
 import styles from "./ResourceLibrary.module.css";
 
@@ -139,7 +140,7 @@ export function ResourceLibrary({ locale }: { locale: Locale }) {
     <div>
       {groups.map(group =>
         <section key={group} id={group} className={styles.group}>
-          <h2>{group === "company" ? copy.company : group === "force-01" ? "FORCEO1" : "FORCEO5"}</h2>
+          <h2>{group === "company" ? copy.company : productName(locale, group)}</h2>
           {documents.filter(item => item.group === group).map(item =>
             <div className={styles.row} key={item.id} onFocus={() => setSelected(item)} onPointerEnter={() => setSelected(item)}>
               <button aria-haspopup="dialog" onClick={() => setReading(item)}>

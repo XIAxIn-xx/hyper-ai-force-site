@@ -1,3 +1,4 @@
+import { productName, productSlugs } from "@/data/products";
 import Image from "next/image";
 import { brochures, type Feature } from "@/data/brochures";
 import type { Locale } from "@/data/hyper";
@@ -17,12 +18,12 @@ export function BrochureSection({ topic, locale }: { topic: keyof typeof brochur
               <h3>{["Connecting AI with the physical world", "连接人工智能与物理世界", "連接人工智能與物理世界"][lang]}</h3>
               <p>{[
                 "HAiF combines robots, software platforms and modular hardware for inspection, security and field operations.",
-                "HAiF 以机器人为硬件载体，结合软件平台及模块化硬件等能力，为巡检、安防与现场作业等实际场景，提供软硬件协同的应用方案。",
-                "HAiF 以機器人為硬件載體，結合軟件平台及模組化硬件等能力，為巡檢、安防與現場作業等實際場景，提供軟硬件協同的應用方案。"
+                "超流智能以机器人为硬件载体，结合软件平台及模块化硬件等能力，为巡检、安防与现场作业等实际场景，提供软硬件协同的应用方案。",
+                "超流智能以機器人為硬件載體，結合軟件平台及模組化硬件等能力，為巡檢、安防與現場作業等實際場景，提供軟硬件協同的應用方案。"
               ][lang]}</p>
             </div>
             <Image unoptimized src="/images/brochures/matrix.webp" width={1800} height={1013}
-              alt="FORCEO1 · FORCEO5 · FORCEO6" className="aspect-square w-full object-cover object-right md:aspect-video" />
+              alt={productSlugs.map(slug => productName(locale, slug)).join(" · ")} className="aspect-square w-full object-cover object-right md:aspect-video" />
           </div>
         )}
         <div className={`mt-9 grid gap-x-8 gap-y-10 ${columns}`}>

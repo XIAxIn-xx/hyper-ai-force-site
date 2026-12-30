@@ -79,7 +79,7 @@ export function CapabilitySystemSection({ content, platform = false }: Capabilit
 
                 <div className={`order-2 mt-9 lg:row-start-1 lg:row-span-2 lg:mt-0 ${mediaLeft ? "lg:col-start-1" : "lg:col-start-2"}`}>
                   <CapabilityMedia item={item} />
-                  {platform && <SystemFlow operator={content.lang === "en" ? "Operator" : content.lang === "zh-CN" ? "操作人员" : "操作人員"} />}
+                  {platform && <SystemFlow locale={content.lang === "en" ? "en" : content.lang === "zh-CN" ? "zh-cn" : "zh-hk"} operator={content.lang === "en" ? "Operator" : content.lang === "zh-CN" ? "操作人员" : "操作人員"} />}
                   <p className="mt-3 text-sm text-slate-600">{[item.mediaNote, ...item.mediaSlots].join(" · ")}</p>
                 </div>
 

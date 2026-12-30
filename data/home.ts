@@ -92,7 +92,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     }
   },
   "zh-cn": {
-    seo: { title: "超流智能 | 面向真实作业的机器人平台", description: "探索 FORCEO1、FORCEO5 与 FORCEO6 机器人平台，了解远程观察、巡检与作业的应用场景、技术体系及部署合作方式。" },
+    seo: { title: "超流智能 | 面向真实作业的机器人平台", description: "探索原力一号、原力五号与原力六号机器人平台，了解远程观察、巡检与作业的应用场景、技术体系及部署合作方式。" },
     hero: { title: "延伸你的触达，\n掌握每一次行动。", body: "面向复杂环境的机器人平台，支持超远距遥操（Ultra-range Teleoperation），即通过网络跨场地、超出操作员直接视线范围操控机器人（BVLOS，Beyond Visual Line of Sight）。具体范围取决于通信覆盖与部署配置。", primary: "探索机器人产品", secondary: "联系销售" },
     products: {
       eyebrow: "我们的产品",
@@ -102,17 +102,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       galleryButton: "查看产品图库",
       items: {
         "force-01": {
-          category: "四足机器人", cta: "了解 FORCEO1",
+          category: "四足机器人", cta: "了解原力一号",
           body: "一款多用途四足机器人，专为复杂环境下的远程观察、巡检及现场作业而设计。",
           metrics: ["全景视野", "视频编码，最高支持 60 fps", "远程通信"]
         },
         "force-05": {
-          category: "球形机器人", cta: "了解 FORCEO5",
+          category: "球形机器人", cta: "了解原力五号",
           body: "一款坚固耐用的球形机器人，专为复杂环境下的远程侦察与战术对抗任务而设计。",
           metrics: ["防护等级", "巡逻工作时间", "负载能力"]
         },
         "force-06": {
-          category: "无人地面车辆（UGV）", cta: "了解 FORCEO6",
+          category: "无人地面车辆（UGV）", cta: "了解原力六号",
           body: "一款面向复杂地形的无人地面车辆，可用于设备运输及现场作业供电。",
           metrics: ["最大载荷", "满载最大爬坡度", "对外供电功率"]
         }
@@ -134,10 +134,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在场", title: "高风险现场探查", body: "在火警等复杂现场，操作员可从安全位置遥控机器人前往观察点，结合实时画面与热成像判断现场变化，为救援人员提供参考。" },
       { label: "效率", title: "园区与物流调度", body: "RSP 连接机器人、传感设备和充电设施。团队按权限管理地图及设备，向多台机器人分派路线，并将巡检记录接入企业业务系统。" }
     ] },
-    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCEO1 四足机器人，按计划执行自主巡检。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
+    field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，超流智能部署了原力一号四足机器人，按计划执行自主巡检。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
       title: "我们的理念",
-      body: "秉承“AI Force Be With You”的品牌理念，HAiF 让人工智能成为与人类并肩同行的力量，拓展人类能力边界，创造更加安全、高效、智能的未来。"
+      body: "秉承“AI Force Be With You”的品牌理念，超流智能让人工智能成为与人类并肩同行的力量，拓展人类能力边界，创造更加安全、高效、智能的未来。"
     },
     cooperation: { eyebrow: "携手合作", title: "部署、集成\n与项目合作。", body: "围绕机器人选型、系统集成与项目交付，建立清晰的合作路径。", cta: "沟通项目需求", secondary: "联系我们", items: [
       { title: "直接采购", body: "为长期作业提供机器人平台与配套系统。" },
@@ -146,7 +146,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     ] }
   },
   "zh-hk": {
-    seo: { title: "超流智能 | 面向真實作業的機械人平台", description: "探索 FORCEO1、FORCEO5 與 FORCEO6 機械人平台，了解遠端觀察、巡檢與作業的應用場景、技術體系及部署合作方式。" },
+    seo: { title: "超流智能 | 面向真實作業的機械人平台", description: "探索原力一號、原力五號與原力六號機械人平台，了解遠端觀察、巡檢與作業的應用場景、技術體系及部署合作方式。" },
     hero: { title: "延伸你的觸達，\n掌握每一次行動。", body: "面向複雜環境的機械人平台，支援超遠距遙操（Ultra-range Teleoperation），即透過網絡跨場地、超出操作員直接視線範圍操控機械人（BVLOS，Beyond Visual Line of Sight）。具體範圍取決於通訊覆蓋與部署配置。", primary: "探索機械人產品", secondary: "聯絡銷售" },
     products: {
       eyebrow: "我們的產品",
@@ -156,17 +156,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       galleryButton: "瀏覽產品圖片",
       items: {
         "force-01": {
-          category: "四足機械人", cta: "了解 FORCEO1",
+          category: "四足機械人", cta: "了解原力一號",
           body: "多用途四足機械人，專為在複雜環境中進行遙距觀察、巡查及現場作業而設。",
           metrics: ["全方位視野", "影片編碼，最高支援 60 fps", "遙距通訊"]
         },
         "force-05": {
-          category: "球形機械人", cta: "了解 FORCEO5",
+          category: "球形機械人", cta: "了解原力五號",
           body: "堅固耐用的球形機械人，專為在嚴苛環境中執行遙距偵察及戰術對抗任務而設。",
           metrics: ["防護等級", "巡邏運作時間", "載重能力"]
         },
         "force-06": {
-          category: "無人地面車輛（UGV）", cta: "了解 FORCEO6",
+          category: "無人地面車輛（UGV）", cta: "了解原力六號",
           body: "具越野能力的無人地面車輛，可在崎嶇地形上運送設備，並為現場作業供電。",
           metrics: ["最高載重", "滿載時的最大爬坡度", "對外供電功率"]
         }
@@ -188,10 +188,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { label: "在場", title: "高風險現場探查", body: "在火警等複雜現場，操作員可從安全位置遙控機器人前往觀察點，結合實時畫面與熱成像判斷現場變化，為救援人員提供參考。" },
       { label: "效率", title: "園區與物流調度", body: "RSP 連接機器人、傳感設備和充電設施。團隊按權限管理地圖及設備，向多台機器人分派路線，並將巡檢紀錄接入企業業務系統。" }
     ] },
-    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCEO1 四足機器人，按計劃執行自主巡檢。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
+    field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，超流智能部署了原力一號四足機器人，按計劃執行自主巡檢。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
       title: "我們的理念",
-      body: "秉承「AI Force Be With You」的品牌理念，HAiF 讓人工智能成為與人類並肩同行的力量，拓展人類能力邊界，創造更加安全、高效、智能的未來。"
+      body: "秉承「AI Force Be With You」的品牌理念，超流智能讓人工智能成為與人類並肩同行的力量，拓展人類能力邊界，創造更加安全、高效、智能的未來。"
     },
     cooperation: { eyebrow: "攜手合作", title: "部署、整合\n與項目合作。", body: "圍繞機器人選型、系統整合與項目交付，建立清晰的合作路徑。", cta: "溝通項目需求", secondary: "聯絡我們", items: [
       { title: "直接採購", body: "為長期作業提供機械人平台與配套系統。" },
@@ -215,7 +215,7 @@ export const venueCase = {
   },
   "zh-cn": {
     intro: "展会、赛事及大型演出等场景可实现快速部署、动态巡查与现场信息回传，提升活动组织与应急协调能力。",
-    eventAlt: "大型活动", responseAlt: "FORCEO5 辅助应急现场评估的场景示意",
+    eventAlt: "大型活动", responseAlt: "原力五号辅助应急现场评估的场景示意",
     title: "大型活动现场应急响应与记录", alt: "演出现场隔离栏旁的原力五号",
     items: [
       { title: "动态调整点位", body: "根据舞台布局和客流变化，远程调整巡查点位，覆盖出入口及观众区外围。" },
@@ -226,7 +226,7 @@ export const venueCase = {
   },
   "zh-hk": {
     intro: "展會、賽事及大型演出等場景可實現快速部署、動態巡查與現場資訊回傳，提升活動組織與應急協調能力。",
-    eventAlt: "大型活動", responseAlt: "FORCEO5 輔助應急現場評估的場景示意",
+    eventAlt: "大型活動", responseAlt: "原力五號輔助應急現場評估的場景示意",
     title: "大型活動現場應急響應與記錄", alt: "演出現場隔離欄旁的原力五號",
     items: [
       { title: "動態調整點位", body: "根據舞台佈局和客流變化，遠程調整巡查點位，覆蓋出入口及觀眾區外圍。" },

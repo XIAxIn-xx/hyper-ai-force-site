@@ -69,7 +69,7 @@ export const brochures = {
         image: "hall",
         title: ["Robot hardware", "硬件层", "硬件層"],
         body: ["Quadruped, spherical and wheeled robots cover different terrain, spaces and working conditions.", "四足、球形、轮式机器人适配不同地形、空间及作业环境。", "四足、球形、輪式機器人適配不同地形、空間及作業環境。"],
-        detail: ["FORCEO1 · FORCEO5 · FORCEO6", "FORCEO1 · FORCEO5 · FORCEO6", "FORCEO1 · FORCEO5 · FORCEO6"],
+        detail: ["FORCEO1 · FORCEO5 · FORCEO6", "原力一号 · 原力五号 · 原力六号", "原力一號 · 原力五號 · 原力六號"],
       },
       {
         image: "remote",

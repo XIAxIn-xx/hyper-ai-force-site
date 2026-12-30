@@ -1,4 +1,4 @@
-import { isProductSlug, productModels, productSlugs } from "@/data/products";
+import { isProductSlug, productName, productSlugs } from "@/data/products";
 import { resources } from "@/data/resources";
 import { labels, localeFromPath, localizedPath, sections } from "@/lib/site";
 
@@ -32,7 +32,7 @@ function pageIdentity(path: string) {
   const route = approved.find(route => localizedPath(locale, route) === path);
   if (route === undefined) return null;
   const slug = route.split("/")[1];
-  const name = route === "" ? labels[locale].home : isProductSlug(slug) ? productModels[slug] : labels[locale][route as typeof sections[number]];
+  const name = route === "" ? labels[locale].home : isProductSlug(slug) ? productName(locale, slug) : labels[locale][route as typeof sections[number]];
   const brand = locale === "en" ? "HAiF" : "超流智能";
   return { page_location: window.location.origin + path, page_title: `${name} | ${brand}`, page_referrer: "" };
 }

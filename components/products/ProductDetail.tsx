@@ -50,7 +50,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
           <section className="pearl-surface titanium-section light-copy" aria-labelledby="field-video-title">
             <AuroraBackground tone="pearl" />
             <div className="section-shell">
-              <h2 id="field-video-title" className="text-3xl font-bold md:text-4xl">{["FORCEO1 in action", "FORCEO1 实拍演示", "FORCEO1 實拍演示"][language]}</h2>
+              <h2 id="field-video-title" className="text-3xl font-bold md:text-4xl">{["FORCEO1 in action", "原力一号实拍演示", "原力一號實拍演示"][language]}</h2>
               <div className="mt-10 grid gap-8 md:grid-cols-2">
                 <figure>
                   <FieldVideo file="stairs" label={["Stair climbing", "楼梯攀爬", "樓梯攀爬"][language]} />

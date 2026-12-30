@@ -14,8 +14,8 @@ const debris = Array.from({ length: 20 }, (_, i) => ({
 
 const labels = {
   en: ["HAiF deployments and testing", "Robots deployed", "Patrol missions", "Testing hours"],
-  "zh-cn": ["HAiF 部署与测试数据", "机器人部署数量", "巡逻任务次数", "测试小时数"],
-  "zh-hk": ["HAiF 部署與測試數據", "機器人部署數量", "巡邏任務次數", "測試小時數"]
+  "zh-cn": ["超流智能部署与测试数据", "机器人部署数量", "巡逻任务次数", "测试小时数"],
+  "zh-hk": ["超流智能部署與測試數據", "機器人部署數量", "巡邏任務次數", "測試小時數"]
 };
 
 export function DeploymentStats({ locale }: { locale: Locale }) {

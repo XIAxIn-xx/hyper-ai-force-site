@@ -8,7 +8,7 @@ export const resourceCopy: Record<Locale, { company: string; download: string; z
 
 export const resources = ([
   { id: "company-en", group: "company", title: "HAiF Company Profile", language: "en", size: "4.1 MB" },
-  { id: "haif-trifold", group: "company", title: "HAiF 三折页", titleHK: "HAiF 三摺頁", language: "zh", size: "4.7 MB" },
+  { id: "haif-trifold", group: "company", title: "超流智能三折页", titleHK: "超流智能三摺頁", language: "zh", size: "4.7 MB" },
   { id: "force-01-en", group: "force-01", title: "FORCEO1 Brochure", language: "en", size: "6.0 MB" },
   { id: "force-01-zh", group: "force-01", title: "原力一号宣传册", titleHK: "原力一號宣傳冊", language: "zh", size: "5.5 MB" },
   { id: "force-01-specifications", group: "force-01", title: "FORCEO1 Product Specifications", language: "en", size: "1.7 MB" },

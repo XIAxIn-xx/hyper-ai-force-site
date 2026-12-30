@@ -3,7 +3,7 @@ import { SocialLinks } from "@/components/layout/SocialLinks";
 
 import Script from "next/script";
 import Link from "next/link";
-import { isProductSlug, productModels } from "@/data/products";
+import { isProductSlug, productName } from "@/data/products";
 import { contactEmail, labels, localizedPath } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
@@ -72,8 +72,7 @@ function ContactProductSync({ defaultProduct, onProduct }: { defaultProduct?: st
 function ContactForm({ content, defaultProduct }: ContactSectionProps) {
   const locale = content.lang === "en" ? "en" : content.lang === "zh-CN" ? "zh-cn" : "zh-hk";
   const [requestedProduct, setRequestedProduct] = useState<string | null>(defaultProduct ?? null);
-  const requestedModel = isProductSlug(requestedProduct) ? productModels[requestedProduct] : "";
-  const initialInterest = requestedModel ? content.contact.options.find((option) => option.startsWith(requestedModel)) ?? "" : "";
+  const initialInterest = isProductSlug(requestedProduct) ? productName(locale, requestedProduct) : "";
   const [interest, setInterest] = useState<string>(initialInterest);
   useEffect(() => { setInterest(initialInterest); }, [initialInterest]);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");

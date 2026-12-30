@@ -1,5 +1,7 @@
 "use client";
 
+import { productName } from "@/data/products";
+import type { Locale } from "@/data/hyper";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { Headset, RadioTower } from "lucide-react";
@@ -17,7 +19,7 @@ export function LabField({paused = false}: {paused?: boolean}) {
   </div>;
 }
 
-export function SystemFlow({operator}:{operator:string}) {
+export function SystemFlow({ operator, locale }: { operator: string; locale: Locale }) {
   const host = useRef<HTMLDivElement>(null);
   const visible = useInView(host, {margin:"100px"});
   const dog = useRef<HTMLSpanElement>(null);
@@ -27,7 +29,7 @@ export function SystemFlow({operator}:{operator:string}) {
   const path = {containerRef:host,pathColor:"#95c8ec",pathOpacity:.34,pathWidth:2,duration:2.35,
     gradientStartColor:"#55c5ff",gradientStopColor:"#eefaff"};
   return <div ref={host} className="system-flow">
-    <span ref={dog}>FORCEO1</span><span ref={ball}>FORCEO5</span>
+    <span ref={dog}>{productName(locale, "force-01")}</span><span ref={ball}>{productName(locale, "force-05")}</span>
     <span ref={rsp}><RadioTower size={17}/>RSP{visible && <BorderBeam colorFrom="#79d8ff" colorTo="#ff7d34" size={38} duration={4}/>}</span>
     <span ref={crew}><Headset size={18}/>{operator}</span>
     {visible && <>

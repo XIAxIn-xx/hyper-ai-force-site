@@ -1,4 +1,5 @@
 import { BrochureSection } from "@/components/sections/BrochureSection";
+import { productName } from "@/data/products";
 import Image from "next/image";
 import { homeCopy, venueCase } from "@/data/home";
 import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
@@ -62,7 +63,7 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
         <CaseStudySection content={content} />
         <section className="section-summary">
           <div className="section-shell">
-            <p className="mb-3 text-sm font-semibold">FORCEO5</p>
+            <p className="mb-3 text-sm font-semibold">{productName(locale, "force-05")}</p>
             <h2>{venue.title}</h2>
             <p className="max-w-3xl">{venue.intro}</p>
             <Image unoptimized src="/images/products/force-05-venue.webp" alt={venue.alt} width={2048} height={682}

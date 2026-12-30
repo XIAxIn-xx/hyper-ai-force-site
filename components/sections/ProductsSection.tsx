@@ -17,14 +17,13 @@ export function ProductLineup({ locale, home = false }: { locale: Locale; home?:
     {productSlugs.map((slug, index) => {
       const product = productOverview(locale, slug);
       const intro = copy.items[slug];
-      const name = product.model;
+      const name = product.name;
       const learn = slug === "force-06" ? getForce06(locale).learn : catalogue.learnMore;
       return <article key={slug} id={home ? undefined : slug}>
-        <StudioImage slug={slug} scanIndex={index} />
+        <StudioImage slug={slug} locale={locale} scanIndex={index} />
         <p className="editorial-kicker">{home ? intro.category : product.category}</p>
         <h3>{name}</h3>
         <div>
-          {!home && locale !== "en" && product.name && <p>{product.name}</p>}
           <p>{home ? intro.body : product.tagline}</p>
         </div>
         {home ? <InstrumentReadout items={product.highlights.map(({ value }, i) => ({ value, label: intro.metrics[i] }))} />

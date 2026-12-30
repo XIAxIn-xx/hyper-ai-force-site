@@ -53,7 +53,7 @@ export function ProductVisual({ product, selected, onSelect, label, priority = f
           />
         ))}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-xs tracking-widest text-white"><span>{product.model}</span><span>0{selected + 1} / 0{product.views.length}</span></div>
+        <div aria-hidden="true" className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-xs tracking-widest text-white"><span>{product.name}</span><span>0{selected + 1} / 0{product.views.length}</span></div>
       </motion.div>
       </div>
       <p className="mb-3 mt-5 text-xs text-slate-400">{label}</p>

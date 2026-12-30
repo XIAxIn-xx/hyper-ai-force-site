@@ -8,22 +8,22 @@ import { ModelStudio } from "./ModelStudio";
 import { Button } from "@/components/ui/button";
 import { LabField, SpecValue } from "@/components/site/LabVisuals";
 import type { Locale } from "@/data/hyper";
-import { getProducts, productModels, type ProductSlug } from "@/data/products";
+import { getProducts, productName, type ProductSlug } from "@/data/products";
 import { force06Image, getForce06 } from "@/data/force06";
 import { localizedPath } from "@/lib/site";
 
-export function StudioImage({ slug, priority = false, scanIndex }: { slug: ProductSlug; priority?: boolean; scanIndex?: number }) {
+export function StudioImage({ slug, locale, priority = false, scanIndex }: { slug: ProductSlug; locale: Locale; priority?: boolean; scanIndex?: number }) {
   const scan = scanIndex !== undefined && <ScanLayer index={scanIndex} />;
   return <div className="studio-frame">
     {slug === "force-06" ? (
       <div className="studio-vehicle">
-        <Image src={force06Image("platform")} unoptimized priority={priority} alt={productModels[slug]} width={1804} height={800} />
+        <Image src={force06Image("platform")} unoptimized priority={priority} alt={productName(locale, slug)} width={1804} height={800} />
         {scan}
       </div>
     ) : (
       <div className="studio-model">
         <Image src={slug === "force-01" ? "/models/legged.webp" : "/models/sphere.webp"}
-          unoptimized priority={priority} alt={productModels[slug]} width={slug === "force-01" ? 448 : 386} height={slug === "force-01" ? 385 : 386} />
+          unoptimized priority={priority} alt={productName(locale, slug)} width={slug === "force-01" ? 448 : 386} height={slug === "force-01" ? 385 : 386} />
         {scan}
       </div>
     )}
@@ -35,7 +35,7 @@ export function productOverview(locale: Locale, slug: ProductSlug) {
   if (slug !== "force-06") return getProducts(locale).items.find(item => item.slug === slug)!;
   const cargo = getForce06(locale);
   return {
-    ...cargo, model: productModels[slug], name: "",
+    ...cargo, name: productName(locale, slug),
     highlights: cargo.highlights.map(([label, value]) => ({ label, value }))
   };
 }
@@ -53,11 +53,10 @@ export function ProductHero({ locale, slug }: { locale: Locale; slug: ProductSlu
       <div className="grid gap-y-6 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-0">
         <div className="lg:col-start-2 lg:self-end">
           <p className="text-sm font-semibold text-orange-300">{product.category}</p>
-          <h1 className="mt-4">{product.model}</h1>
-          {locale !== "en" && product.name && <p className="mt-3 text-2xl font-semibold">{product.name}</p>}
+          <h1 className="mt-4">{product.name}</h1>
         </div>
         <div className="mx-auto w-full max-w-xl self-center lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:max-w-none">
-          <StudioImage slug={slug} priority />
+          <StudioImage slug={slug} locale={locale} priority />
           <div className="mt-4"><ModelStudio slug={slug} locale={locale} /></div>
         </div>
         <div className="lg:col-start-2 lg:self-start">

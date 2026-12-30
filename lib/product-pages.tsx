@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Force06Page } from "@/components/products/Force06Page";
-import { force06Image, force06Model, getForce06 } from "@/data/force06";
+import { force06Image, getForce06 } from "@/data/force06";
 import { ProductDetail } from "@/components/products/ProductDetail";
 import type { Locale } from "@/data/hyper";
-import { getProducts, productPath } from "@/data/products";
+import { getProducts, productName, productPath } from "@/data/products";
 
 function findProduct(locale: Locale, slug: string) {
   const product = getProducts(locale).items.find((item) => item.slug === slug);
@@ -14,10 +14,10 @@ function findProduct(locale: Locale, slug: string) {
 
 export function productMetadata(locale: Locale, slug: string): Metadata {
   const product = slug === "force-06"
-    ? { slug: "force-06" as const, model: force06Model, name: force06Model, description: getForce06(locale).description, views: [{ src: force06Image("platform") }] }
+    ? { slug: "force-06" as const, name: productName(locale, slug), description: getForce06(locale).description, views: [{ src: force06Image("platform") }] }
     : findProduct(locale, slug);
   const brand = locale === "en" ? "HAiF" : "超流智能";
-  const title = `${product.model}${product.name === product.model ? "" : ` ${product.name}`} | ${brand}`;
+  const title = `${product.name} | ${brand}`;
   return {
     title, description: product.description,
     alternates: {

@@ -5,6 +5,15 @@ export type ProductSlug = (typeof productSlugs)[number];
 export const productModels: Record<ProductSlug, string> = {
   "force-01": "FORCEO1", "force-05": "FORCEO5", "force-06": "FORCEO6"
 };
+const chineseProductNames = {
+  "zh-cn": { "force-01": "原力一号", "force-05": "原力五号", "force-06": "原力六号" },
+  "zh-hk": { "force-01": "原力一號", "force-05": "原力五號", "force-06": "原力六號" }
+} satisfies Record<Exclude<Locale, "en">, Record<ProductSlug, string>>;
+
+export function productName(locale: Locale, slug: ProductSlug) {
+  return locale === "en" ? productModels[slug] : chineseProductNames[locale][slug];
+}
+
 export function isProductSlug(value: string | null): value is ProductSlug {
   return productSlugs.some(slug => slug === value);
 }
@@ -192,7 +201,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ],
     items: [
       {
-        slug: "force-01", model: "FORCEO1", name: "原力一号", category: "360°全景超远距遥操机器人",
+        slug: "force-01", model: "FORCEO1", name: productName("zh-cn", "force-01"), category: "360°全景超远距遥操机器人",
         tagline: "灵活抵达，全景掌握。",
         description: "点足或轮足本体，集成全景遥操背包，支持超远距遥操（Ultra-range Teleoperation）。通过网络跨场地开展 BVLOS（Beyond Visual Line of Sight，超视距）观察与移动控制，靠近目标、核查异常。操作范围取决于通信覆盖与配置。",
         views: sceneViews("zh-cn", "force-01"),
@@ -234,7 +243,7 @@ const catalogues: Record<Locale, Catalogue> = {
         payloads: ["PRO版将配备热成像、超声波障碍物检测功能，并支持模块化配件。"]
       },
       {
-        slug: "force-05", model: "FORCEO5", name: "原力五号", category: "球形移动巡检机器人",
+        slug: "force-05", model: "FORCEO5", name: productName("zh-cn", "force-05"), category: "球形移动巡检机器人",
         tagline: "滚动深入，替你探查。",
         description: "面向复杂环境的球形移动机器人，以内部重摆驱动与飞轮主动稳定，实现稳定滚动、现场感知和远程探查。",
         views: sceneViews("zh-cn", "force-05"),
@@ -299,7 +308,7 @@ const catalogues: Record<Locale, Catalogue> = {
     ],
     items: [
       {
-        slug: "force-01", model: "FORCEO1", name: "原力一號", category: "360°全景超遠距遙操機器人",
+        slug: "force-01", model: "FORCEO1", name: productName("zh-hk", "force-01"), category: "360°全景超遠距遙操機器人",
         tagline: "靈活抵達，全景掌握。",
         description: "點足或輪足本體，集成全景遙操背包，支援超遠距遙操（Ultra-range Teleoperation）。透過網絡跨場地進行 BVLOS（Beyond Visual Line of Sight，超視距）觀察與移動控制，靠近目標、核查異常。操作範圍取決於通訊覆蓋與配置。",
         views: sceneViews("zh-hk", "force-01"),
@@ -341,7 +350,7 @@ const catalogues: Record<Locale, Catalogue> = {
         payloads: ["PRO版將配備熱成像、超聲波障礙物檢測功能，並支持模塊化配件。"]
       },
       {
-        slug: "force-05", model: "FORCEO5", name: "原力五號", category: "球形移動巡檢機器人",
+        slug: "force-05", model: "FORCEO5", name: productName("zh-hk", "force-05"), category: "球形移動巡檢機器人",
         tagline: "滾動深入，替你探查。",
         description: "面向複雜環境的球形移動機器人，以內部重擺驅動與飛輪主動穩定，實現穩定滾動、現場感知和遠程探查。",
         views: sceneViews("zh-hk", "force-05"),

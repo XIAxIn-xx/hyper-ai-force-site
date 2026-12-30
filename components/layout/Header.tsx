@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { HyperContent } from "@/data/hyper";
-import { productModels, productPath, productSlugs, type ProductSlug } from "@/data/products";
+import { productName, productPath, productSlugs, type ProductSlug } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 type HeaderProps = {
@@ -35,7 +35,7 @@ export function Header({ content, home = false }: HeaderProps) {
   const currentPage = pathname.replace(/^\/zh-(cn|hk)(?=\/|$)/, "").replace(/^\//, "");
   const copy = labels[locale];
   const menus: Record<string, { href: string; label: string }[]> = {
-    products: productSlugs.map(slug => ({ href: productPath(locale, slug), label: productModels[slug] })),
+    products: productSlugs.map(slug => ({ href: productPath(locale, slug), label: productName(locale, slug) })),
     solutions: [{ href: localizedPath(locale, "applications"), label: copy.applications }],
     about: [{ href: localizedPath(locale, "collaboration"), label: copy.collaboration }]
   };
@@ -173,7 +173,7 @@ export function Header({ content, home = false }: HeaderProps) {
         <Link href={homeHref} className="group flex flex-col items-start justify-center">
           <img
             src="/images/logo/ai-force-logo-light.png"
-            alt="HAiF"
+            alt={locale === "en" ? "HAiF" : "超流智能"}
             className="h-11 w-auto object-contain"
           />
         </Link>

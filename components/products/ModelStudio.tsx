@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Images, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
 import Image from "next/image";
-import { productModels, type ProductSlug } from "@/data/products";
+import { productName, type ProductSlug } from "@/data/products";
 import { force06Applications, force06Image, getForce06 } from "@/data/force06";
 import type { Locale } from "@/data/hyper";
 import styles from "./ModelStudio.module.css";
@@ -97,7 +97,7 @@ function Viewer({ name, words }: { name: string; words: string[] }) {
   </>;
 }
 
-export function ModelStudio({slug, locale, launchLabel, displayName = productModels[slug]}: {
+export function ModelStudio({slug, locale, launchLabel, displayName = productName(locale, slug)}: {
   slug: ProductSlug;
   locale: Locale;
   launchLabel?: string;
