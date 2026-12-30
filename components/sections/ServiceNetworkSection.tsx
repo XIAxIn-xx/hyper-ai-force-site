@@ -31,6 +31,8 @@ export function ServiceNetworkSection({ content }: ServiceNetworkSectionProps) {
             className="max-w-4xl"
           />
         </Reveal>
+        <Image unoptimized src="/images/brochures/partner.webp" alt="" width={1672} height={941}
+          className="mt-8 h-auto w-full rounded-[var(--card-radius)]" />
         <Reveal delay={0.1}>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {serviceItems.map((item) => {

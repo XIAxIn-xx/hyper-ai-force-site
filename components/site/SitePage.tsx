@@ -1,3 +1,4 @@
+import { BrochureSection } from "@/components/sections/BrochureSection";
 import { DeploymentStats } from "@/components/sections/DeploymentStats";
 import Image from "next/image";
 import { homeCopy, venueCase } from "@/data/home";
@@ -57,7 +58,9 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
         <CapabilitySystemSection content={content} platform />
         <StackOverviewSection content={content} />
       </>}
-      {section === "applications" && <><ApplicationsSection content={content} /><CaseStudySection content={content} />
+      {section === "applications" && <><ApplicationsSection content={content} />
+        <BrochureSection topic="applications" locale={locale} />
+        <CaseStudySection content={content} />
         <section className="section-summary">
           <div className="section-shell">
             <p className="mb-3 text-sm font-semibold">FORCEO5</p>
@@ -74,6 +77,8 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
       {section === "about" && <><AboutSection content={content} /><DeploymentStats locale={locale} /></>}
       {section === "contact" && <ContactSection content={content} />}
       {section === "resources" && <ResourceLibrary locale={locale} />}
+      {(section === "about" || section === "technology" || section === "solutions") &&
+        <BrochureSection topic={section} locale={locale} />}
       {summary && <section className="section-summary">
         <div className="section-shell">
           <h2>{summary.title}</h2>
@@ -88,11 +93,10 @@ export function SitePage({ locale, section }: { locale: Locale; section: Section
       </section>}
       {section === "about" && <section className="section-summary">
         <div className="section-shell grid gap-8 md:grid-cols-2">
-          <div><h2>{home.philosophy.title}</h2><p>{home.philosophy.body}</p></div>
-          <div className="space-y-8">
-            {[home.philosophy.mission, home.philosophy.vision].map(item =>
-              <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>
-            )}
+          <h2>{home.philosophy.title}</h2>
+          <div>
+            <h3 lang="en">AI Force Be With You</h3>
+            <p>{home.philosophy.body}</p>
           </div>
         </div>
       </section>}

@@ -23,7 +23,7 @@ type HomeCopy = {
   technology: Overview & { items: Item[]; note: string; imageAlt: string; solutions: string };
   value: Omit<Overview, "cta"> & { items: (Item & { label: string })[] };
   field: Overview & { name: string; description: string; outcome: string; imageAlt: string };
-  philosophy: { eyebrow: string; title: string; pillars: { word: string; label: string; verbs: string }[]; lines: string[]; body: string; mission: Item; vision: Item; missionLabel: string; visionLabel: string };
+  philosophy: Item;
   cooperation: Overview & { items: Item[]; secondary: string };
 };
 
@@ -85,15 +85,8 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "PROVEN IN THE FIELD", title: "Proven in Practice.", body: "Real-world deployment. Operational insight.", name: "GLP Logistics Park Robotic Inspection", description: "At GLP Logistics Park, the site team uses RSP to schedule inspections and verify anomalies remotely.", outcome: "Operators track each FORCE O1 along its route and compare live video with inspection records before sending staff to the site.", cta: "View Case Study", imageAlt: "Robot at the Global Logistic Properties logistics park, a still from the existing site deployment video"
     },
     philosophy: {
-      eyebrow: "OUR PHILOSOPHY", title: "Our Philosophy", pillars: [
-        { word: "AI.", label: "The Mind.", verbs: "Perceive. Understand. Decide." },
-        { word: "Force.", label: "The Action.", verbs: "Move. Reach. Act." },
-        { word: "You.", label: "The Purpose.", verbs: "Empower. Protect. Control." }
-      ],
-      lines: ["Intelligence that understands.", "Force that acts.", "Technology that stands with you."],
-      body: "At Hyper AIForce, intelligence is not the destination. It is the beginning of action. We believe technology finds its true purpose when it empowers people.",
-      missionLabel: "OUR MISSION", mission: { title: "Extending Human Capabilities.", body: "Through intelligent robotics, we extend the reach of human perception and action." },
-      visionLabel: "OUR VISION", vision: { title: "A World Without Boundaries.", body: "A future where distance and danger no longer define the limits of human capability." }
+      title: "Our Philosophy",
+      body: "Guided by “AI Force Be With You,” HAiF develops AI that works alongside people to extend human capabilities and create a safer, more efficient and more intelligent future."
     },
     cooperation: {
       eyebrow: "WORK WITH US", title: "Deployment.\nIntegration. Partnership.", body: "Discuss robotic platform requirements, system integration and project delivery with Hyper AIForce.", cta: "Discuss Your Project", secondary: "Contact Us",
@@ -149,13 +142,8 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     ] },
     field: { eyebrow: "实践验证", title: "在实践中验证。", body: "实际部署，连接现场运营。", name: "GLP物流园机器人巡检", description: "在 GLP 物流园，HAiF 部署了 FORCE O1 四足机器人，按计划执行自主巡检。", outcome: "园区团队通过 RSP 分配路线、跟踪进度，发现异常时远程查看现场画面，并调取巡检记录复核。", cta: "查看项目案例", imageAlt: "普洛斯物流园现场机器人，截取自现有部署视频" },
     philosophy: {
-      eyebrow: "我们的理念", title: "我们的理念", pillars: [
-        { word: "AI.", label: "思考之力。", verbs: "感知。理解。决策。" },
-        { word: "Force.", label: "行动之力。", verbs: "移动。触达。行动。" },
-        { word: "You.", label: "价值所在。", verbs: "赋能。保护。掌握。" }
-      ], lines: ["理解现场的智能。", "付诸实践的力量。", "始终与你并肩的技术。"], body: "在超流智能，智能是行动的起点。我们相信，技术在赋能人的时候，才真正找到自身的意义。",
-      missionLabel: "我们的使命", mission: { title: "延伸人类能力。", body: "通过智能机器人，延伸人的感知与行动范围。" },
-      visionLabel: "我们的愿景", vision: { title: "一个没有边界的世界。", body: "让距离与危险，不再定义人类能力的边界。" }
+      title: "我们的理念",
+      body: "秉承“AI Force Be With You”的品牌理念，HAiF 让人工智能成为与人类并肩同行的力量，拓展人类能力边界，创造更加安全、高效、智能的未来。"
     },
     cooperation: { eyebrow: "携手合作", title: "部署、集成\n与项目合作。", body: "围绕机器人选型、系统集成与项目交付，建立清晰的合作路径。", cta: "沟通项目需求", secondary: "联系我们", items: [
       { title: "直接采购", body: "为长期作业提供机器人平台与配套系统。" },
@@ -208,13 +196,8 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     ] },
     field: { eyebrow: "實踐驗證", title: "在實踐中驗證。", body: "實際部署，連接現場營運。", name: "GLP物流園機器人巡檢", description: "在 GLP 物流園，HAiF 部署了 FORCE O1 四足機器人，按計劃執行自主巡檢。", outcome: "園區團隊透過 RSP 分配路線、跟蹤進度，發現異常時遠程查看現場畫面，並調取巡檢紀錄覆核。", cta: "查看項目案例", imageAlt: "普洛斯物流園現場機械人，截取自現有部署影片" },
     philosophy: {
-      eyebrow: "我們的理念", title: "我們的理念", pillars: [
-        { word: "AI.", label: "思考之力。", verbs: "感知。理解。決策。" },
-        { word: "Force.", label: "行動之力。", verbs: "移動。觸達。行動。" },
-        { word: "You.", label: "價值所在。", verbs: "賦能。保護。掌握。" }
-      ], lines: ["理解現場的智能。", "付諸實踐的力量。", "始終與你並肩的技術。"], body: "在超流智能，智能是行動的起點。我們相信，技術在賦能人的時候，才真正找到自身的意義。",
-      missionLabel: "我們的使命", mission: { title: "延伸人類能力。", body: "透過智能機械人，延伸人的感知與行動範圍。" },
-      visionLabel: "我們的願景", vision: { title: "一個沒有邊界的世界。", body: "讓距離與危險，不再定義人類能力的邊界。" }
+      title: "我們的理念",
+      body: "秉承「AI Force Be With You」的品牌理念，HAiF 讓人工智能成為與人類並肩同行的力量，拓展人類能力邊界，創造更加安全、高效、智能的未來。"
     },
     cooperation: { eyebrow: "攜手合作", title: "部署、整合\n與項目合作。", body: "圍繞機器人選型、系統整合與項目交付，建立清晰的合作路徑。", cta: "溝通項目需求", secondary: "聯絡我們", items: [
       { title: "直接採購", body: "為長期作業提供機械人平台與配套系統。" },

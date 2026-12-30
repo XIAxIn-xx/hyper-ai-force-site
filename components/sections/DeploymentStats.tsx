@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Locale } from "@/data/hyper";
 
 const labels = {
@@ -10,6 +11,8 @@ export function DeploymentStats({ locale }: { locale: Locale }) {
   const [heading, ...metrics] = labels[locale];
   return <div className="section-shell relative">
     <h2 className="mb-5 text-sm font-semibold text-[var(--brand-link-light)]">{heading}</h2>
+    <Image unoptimized src="/images/brochures/testing.webp" alt={heading} width={1672} height={941}
+      className="mb-6 h-auto w-full rounded-[var(--card-radius)]" />
     <dl className="mb-12 grid grid-cols-3 gap-3 border-y border-slate-300 py-6 md:gap-8">
       {metrics.map((label, index) => <div key={label} className="flex flex-col-reverse justify-end gap-2">
         <dt className="text-xs text-slate-600 md:text-base">{label}</dt>

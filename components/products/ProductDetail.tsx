@@ -1,3 +1,4 @@
+import { BrochureSection } from "@/components/sections/BrochureSection";
 import { AuroraBackground } from "@/components/ui/lab/AuroraBackground";
 import { ProductHero } from "./ProductHero";
 import { FieldVideo } from "@/components/site/FieldVideo";
@@ -63,6 +64,7 @@ export function ProductDetail({ locale, slug }: { locale: Locale; slug: ProductS
             </div>
           </section>
         )}
+        {slug !== "force-06" && <BrochureSection topic={slug} locale={locale} />}
         <section id="product-applications" className="pearl-surface titanium-section light-copy">
           <AuroraBackground tone="pearl" />
           <div className="section-shell">

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "./Reveal";
 import type { HyperContent } from "@/data/hyper";
 import { CaseStudyMedia } from "@/components/sections/CaseStudyMedia";
@@ -19,6 +20,8 @@ export function CaseStudySection({ content }: CaseStudySectionProps) {
           <CaseStudyMedia alt={caseStudy.mediaAlt} className="inset-0" />
         </div>
       </div>
+      <Image unoptimized src="/images/brochures/glp.webp" alt={caseStudy.title} width={1800} height={692}
+        className="mt-8 h-auto w-full rounded-[var(--card-radius)]" />
       <CaseMetrics metrics={caseStudy.metrics} />
     </Reveal>
   </section>;
