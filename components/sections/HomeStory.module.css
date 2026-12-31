@@ -15,6 +15,9 @@
 .eyebrow { color: var(--brand-link-light); font-size: var(--type-label); font-weight: 600; letter-spacing: var(--label-spacing); }
 .heading { margin-top: 14px; font-size: var(--type-section); line-height: var(--heading-height); letter-spacing: var(--heading-spacing); font-weight: 600; }
 .support { margin-top: 16px; color: var(--home-muted); line-height: var(--body-height); }
+@media (width > 920px) {
+  .section:global(#home-products) .intro > .support { align-self: start; margin-top: 0; }
+}
 .textLink { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--brand-link-light); }
 .textLink:hover { text-decoration: underline; }
 .caseGrid { align-items: center; }

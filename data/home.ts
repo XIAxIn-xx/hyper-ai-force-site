@@ -28,13 +28,13 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     products: {
       eyebrow: "OUR PRODUCTS",
       title: "Engineering Intelligence for the Physical World",
-      body: "A new generation of intelligent robots, designed to extend human capabilities in remote observation, inspection and on-site operations.",
+      body: "A new generation of intelligent robots, designed to extend human capabilities in remote patrol, inspection and on-site operations.",
       modelButton: "View 3D Model",
       galleryButton: "View Gallery",
       items: {
         "force-01": {
           category: "QUADRUPED ROBOT", cta: "Explore FORCEO1",
-          body: "A versatile quadruped robot designed for remote observation, inspection and on-site operations in challenging environments.",
+          body: "A versatile quadruped robot designed for remote patrol, inspection and on-site operations in challenging environments.",
           metrics: ["Surrounding Views", "Video Encoding, up to 60 fps", "Remote Connectivity"]
         },
         "force-05": {

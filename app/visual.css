@@ -45,6 +45,7 @@
   display: flex; align-items: center; gap: 14px; text-transform: uppercase;
   color: #ff975b; font: 600 13px/1.5 var(--mono); letter-spacing: .16em;
 }
+.home-hero .signal-label { text-transform: none; }
 .signal-label::before, .interior-hero .text-orange-300::before {
   content: ""; width: 32px; height: 12px; transform: skewX(-25deg); background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px);
 }
